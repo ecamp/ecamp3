@@ -6,6 +6,7 @@ import { decode } from 'html-entities'
 import { h } from 'vue'
 
 const BLOCK_TAGS = [
+  'img',
   'p',
   'h1',
   'h2',
@@ -79,6 +80,25 @@ function renderInlineChildren(node, context) {
 }
 
 function renderParagraph(nodes, context, className = 'p') {
+  const parts = nodes.flatMap(splitImageParents)
+  if (parts.some((node) => isTag(node, ['img']))) {
+    const blocks = []
+    let text = []
+    const flush = () => {
+      if (text.length) blocks.push(renderParagraph(text, context, className))
+      text = []
+    }
+    for (const node of parts) {
+      if (isTag(node, ['img'])) {
+        flush()
+        blocks.push(renderImage(node, context))
+      } else {
+        text.push(node)
+      }
+    }
+    flush()
+    return blocks
+  }
   const children = nodes.map((node) => renderInline(node, context))
   if (!nodes.length || endsWithBreak(nodes)) children.push(NBSP)
   const compactClassName = context.compact ? className + '-compact' : ''
@@ -98,7 +118,9 @@ function renderBlocks(nodes, context) {
     }
     inlineRun = []
   }
-  for (const node of nodes) {
+  for (const node of nodes.flatMap((node) =>
+    isBlock(node) ? [node] : splitImageParents(node)
+  )) {
     if (isBlock(node)) {
       flushInlineRun()
       blocks.push(renderBlock(node, context))
@@ -111,6 +133,9 @@ function renderBlocks(nodes, context) {
 }
 
 function renderBlock(node, context) {
+  if (isTag(node, ['img'])) {
+    return renderImage(node, context)
+  }
   if (isTag(node, ['p'])) {
     return renderParagraph(node.children, context)
   }
@@ -123,9 +148,40 @@ function renderBlock(node, context) {
   return h('View', {}, renderBlocks(node.children, context))
 }
 
+function splitImageParents(node) {
+  if (node.type !== 'tag' || node.name === 'img') return [node]
+  const result = []
+  let children = []
+  const flush = () => {
+    if (children.length) result.push({ ...node, children })
+    children = []
+  }
+  for (const child of (node.children ?? []).flatMap(splitImageParents)) {
+    if (isTag(child, ['img'])) {
+      flush()
+      result.push(child)
+    } else {
+      children.push(child)
+    }
+  }
+  flush()
+  return result.length ? result : [node]
+}
+
+function renderImage(node, context) {
+  const src = context.images[node.attrs.src]
+  if (!src) throw new Error('Image is missing from PDF preparation')
+  const width = Math.min(Number(node.attrs.width) || 400, 400) * 0.75
+  return h('Image', {
+    src,
+    style: { width, maxWidth: '100%', maxHeight: 400, objectFit: 'contain' },
+  })
+}
+
 export default {
   name: 'RichText',
   extends: PdfComponent,
+  inject: { pdfImages: { default: () => ({}) } },
   props: {
     richText: { type: String, default: '' },
     fontSize: { type: Number, default: 10 },
@@ -140,6 +196,7 @@ export default {
       fontSize: this.fontSize,
       depth: 0,
       compact: this.compact,
+      images: this.pdfImages,
     })
   },
 }
