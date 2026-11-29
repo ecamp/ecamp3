@@ -26,6 +26,21 @@ featureToggle:
   comments: {{ .Environment.Values | getOrNil "FEATURE_COMMENTS" | default false }}
   hitobito: {{ .Environment.Values | getOrNil "FEATURE_HITOBITO" | default false }}
 
+s3Mirror:
+  enabled: {{ .Environment.Values | get "S3_MIRROR_ENABLED" false }}
+  dryRun: {{ .Environment.Values | get "S3_MIRROR_DRY_RUN" true }}
+  source: {{ .Environment.Values | getOrNil "S3_MIRROR_SOURCE" | default "" | quote }}
+  destination: {{ .Environment.Values | getOrNil "S3_MIRROR_DESTINATION" | default "" | quote }}
+  credentialsSecret: {{ .Environment.Values | getOrNil "S3_MIRROR_CREDENTIALS_SECRET" | default "" | quote }}
+  image:
+    repository: "docker.io/{{ $dockerUser }}/ecamp3-s3-mirror"
+    pullPolicy: IfNotPresent
+    tag:
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "256Mi"
+
 api:
   imageCleanup:
     enabled: {{ .Environment.Values | getOrNil "IMAGE_CLEANUP_ENABLED" | default false }}
