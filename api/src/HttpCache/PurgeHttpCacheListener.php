@@ -23,7 +23,6 @@ use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Resource\Factory\ResourceMetadataCollectionFactoryInterface;
 use ApiPlatform\Metadata\ResourceClassResolverInterface;
 use ApiPlatform\Metadata\UrlGeneratorInterface;
-use ApiPlatform\Metadata\Util\ClassInfoTrait;
 use App\Entity\BaseEntity;
 use App\Entity\HasId;
 use Doctrine\ORM\EntityManagerInterface;
@@ -40,8 +39,6 @@ use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
  * Purges responses containing modified entities from the proxy cache.
  */
 final readonly class PurgeHttpCacheListener {
-    use ClassInfoTrait;
-
     public function __construct(
         private IriConverterInterface $iriConverter,
         private ResourceClassResolverInterface $resourceClassResolver,
@@ -168,7 +165,7 @@ final readonly class PurgeHttpCacheListener {
      * (e.g. for updating period on a ScheduleEntry and the IRI changes from /periods/1/schedule_entries to /periods/2/schedule_entries)
      */
     private function gatherResourceTags(object $entity, ?object $oldEntity = null): void {
-        $entityClass = $this->getObjectClass($entity);
+        $entityClass = $entity::class;
         if (!$this->resourceClassResolver->isResourceClass($entityClass)) {
             return;
         }
@@ -293,7 +290,7 @@ final readonly class PurgeHttpCacheListener {
     }
 
     private function addTagForItem(mixed $value, ?string $property = null): void {
-        if (!$this->resourceClassResolver->isResourceClass($this->getObjectClass($value))) {
+        if (!$this->resourceClassResolver->isResourceClass($value::class)) {
             return;
         }
 
@@ -304,7 +301,7 @@ final readonly class PurgeHttpCacheListener {
                 $iri = $this->iriConverter->getIriFromResource($value);
             }
             if ($iri && $property) {
-                $iri = $this->relationTagResolver->createRelationTag($iri, $this->getObjectClass($value), $property);
+                $iri = $this->relationTagResolver->createRelationTag($iri, $value::class, $property);
             }
             if ($iri) {
                 $this->cacheManager->invalidateTags([$iri]);

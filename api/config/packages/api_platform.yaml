@@ -30,18 +30,3 @@ api_platform:
         securityPostDenormalizeMessage: 'Access Denied.'
         stateless: true
         pagination_enabled: false
-        itemOperations: ['get', 'patch', 'delete']
-        collection_operations:
-            get: ~
-            post:
-                input_formats: ['jsonld', 'jsonapi', 'json']
-
-    # On API-Platform Update - test, if this config is still needed.
-    # See PR 5948: https://github.com/ecamp/ecamp3/pull/5948
-    exception_to_status:
-        # Default
-        Symfony\Component\Serializer\Exception\ExceptionInterface: 400
-        ApiPlatform\Metadata\Exception\InvalidArgumentException: 400
-        ApiPlatform\ParameterValidator\Exception\ValidationExceptionInterface: 400
-        Doctrine\ORM\OptimisticLockException: 409
-        \DateMalformedStringException: 400

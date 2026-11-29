@@ -17,7 +17,6 @@ use App\Repository\CategoryRepository;
 use App\State\CategoryCreateProcessor;
 use App\State\CategoryRemoveProcessor;
 use App\State\CategoryUpdateProcessor;
-use App\Util\ClassInfoTrait;
 use App\Util\EntityMap;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -87,7 +86,6 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ApiFilter(filterClass: SearchFilter::class, properties: ['camp'])]
 #[ORM\Entity(repositoryClass: CategoryRepository::class)]
 class Category extends BaseEntity implements BelongsToCampInterface, CopyFromPrototypeInterface {
-    use ClassInfoTrait;
     use HasRootContentNodeTrait;
 
     public const CAMP_SUBRESOURCE_URI_TEMPLATE = '/camps/{campId}/categories{._format}';
@@ -294,7 +292,7 @@ class Category extends BaseEntity implements BelongsToCampInterface, CopyFromPro
         // copy rootContentNode
         $rootContentNodePrototype = $prototype->getRootContentNode();
         if (null != $rootContentNodePrototype) {
-            $rootContentNodeClass = $this->getObjectClass($rootContentNodePrototype);
+            $rootContentNodeClass = $rootContentNodePrototype::class;
             $rootContentNode = new $rootContentNodeClass();
 
             $this->setRootContentNode($rootContentNode);
