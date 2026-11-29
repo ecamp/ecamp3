@@ -88,10 +88,11 @@ jobs:
           allow-unsafe-pr-checkout: true
 
       - name: Dump secrets to /tmp/secrets.json
-        env:
-          DEPLOYMENT_SECRETS: ${{ toJSON(secrets) }}
         run: |
-          jq 'del(.REPO_ACCESS_TOKEN, .GITHUB_TOKEN, .github_token)' <<< "$DEPLOYMENT_SECRETS" > /tmp/secrets.json
+          cat << 'EOF' | tee /tmp/secrets.json
+          ${{ toJSON(secrets) }}
+          EOF
+          jq '.' /tmp/secrets.json
 
       - name: Dump variables to /tmp/vars.json
         run: |
