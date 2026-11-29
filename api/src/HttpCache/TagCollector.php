@@ -8,7 +8,7 @@ use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Serializer\TagCollectorInterface;
 use App\Entity\HasId;
-use Doctrine\Common\Util\ClassUtils;
+use App\Util\ClassInfoTrait;
 
 /**
  * Collects cache tags during normalization.
@@ -16,6 +16,8 @@ use Doctrine\Common\Util\ClassUtils;
  * @author Urban Suppiger <urban@suppiger.net>
  */
 class TagCollector implements TagCollectorInterface {
+    use ClassInfoTrait;
+
     public function __construct(
         private readonly ResponseTagger $responseTagger,
         private readonly RelationTagResolver $relationTagResolver,
@@ -67,7 +69,7 @@ class TagCollector implements TagCollectorInterface {
             return;
         }
 
-        $tag = $this->relationTagResolver->createRelationTag($iri, ClassUtils::getClass($object), $context['api_attribute']);
+        $tag = $this->relationTagResolver->createRelationTag($iri, $this->getObjectClass($context['object']), $context['api_attribute']);
         if (null !== $tag) {
             $this->responseTagger->addTags([$tag]);
         }
