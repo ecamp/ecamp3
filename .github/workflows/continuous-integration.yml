@@ -234,6 +234,14 @@ jobs:
 
       - run: sudo apt-get update && sudo apt-get install --no-install-recommends -y librsvg2-bin fonts-dejavu-core util-linux
 
+      - name: Install FrankenPHP for Caddy integration tests
+        env:
+          # renovate: datasource=github-releases depName=php/frankenphp
+          FRANKENPHP_VERSION: 1.13.0
+        run: |
+          curl --fail --location --retry 3 "https://github.com/php/frankenphp/releases/download/v${FRANKENPHP_VERSION}/frankenphp-linux-x86_64-gnu" --output "$RUNNER_TEMP/frankenphp"
+          sudo install -m 755 "$RUNNER_TEMP/frankenphp" /usr/local/bin/frankenphp
+
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.5.13'
