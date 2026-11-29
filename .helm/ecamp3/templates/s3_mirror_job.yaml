@@ -1,0 +1,70 @@
+{{- if .Values.s3Mirror.enabled }}
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "app.name" . }}-s3-mirror
+  labels:
+    {{- include "app.commonLabels" . | nindent 4 }}
+spec:
+  schedule: "0 * * * *"
+  timeZone: "Etc/UTC"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 300
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 3300
+      template:
+        spec:
+          {{- with .Values.imagePullSecrets }}
+          imagePullSecrets:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          automountServiceAccountToken: false
+          enableServiceLinks: false
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            fsGroup: 1000
+          containers:
+            - name: s3-mirror
+              image: "{{ .Values.s3Mirror.image.repository }}:{{ .Values.s3Mirror.image.tag | default .Values.imageTag }}"
+              imagePullPolicy: {{ .Values.s3Mirror.image.pullPolicy }}
+              command: ["node", "/app/mirror.mjs"]
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              env:
+                - name: S3_MIRROR_SOURCE
+                  value: {{ required "S3_MIRROR_SOURCE is required" .Values.s3Mirror.source | quote }}
+                - name: S3_MIRROR_DESTINATION
+                  value: {{ required "S3_MIRROR_DESTINATION is required" .Values.s3Mirror.destination | quote }}
+                - name: S3_MIRROR_DRY_RUN
+                  value: {{ .Values.s3Mirror.dryRun | quote }}
+                - name: RCLONE_CONFIG
+                  value: /etc/rclone/rclone.conf
+              resources:
+                {{- toYaml .Values.s3Mirror.resources | nindent 16 }}
+              volumeMounts:
+                - name: credentials
+                  mountPath: /etc/rclone
+                  readOnly: true
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: credentials
+              secret:
+                secretName: {{ required "S3_MIRROR_CREDENTIALS_SECRET is required" .Values.s3Mirror.credentialsSecret | quote }}
+                defaultMode: 288
+                items:
+                  - key: rclone.conf
+                    path: rclone.conf
+            - name: tmp
+              emptyDir: {}
+{{- end }}

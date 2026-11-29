@@ -4,6 +4,12 @@ We currently use AWS S3 for additional DB Backups.
 Because AWS is a little complicated, we use the aws-cli and [Pulumi](https://www.pulumi.com) to provision
 the setup for aws.
 
+The optional `enableS3Mirror` Pulumi setting provisions a separate private bucket and
+credentials for the hourly Spaces mirror. It defaults to `false`. The mirror bucket has
+no versioning, Object Lock or object expiration and is protected against removal by Pulumi.
+Outputs are `mirrorBucketName`, `mirrorAccessKeyId` and the secret `mirrorSecretAccessKey`.
+See the S3 mirror configuration in `.helm/ecamp3/files/s3_mirror_job/README.md` for deployment.
+
 ## Initial setup
 
 1. Make a personal user with the ecampCore Amazon User of the KeePass

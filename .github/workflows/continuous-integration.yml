@@ -131,6 +131,15 @@ jobs:
 
       - run: |
           npm run lint:check:prettier
+          npm run lint:check:s3-mirror
+
+  s3-mirror-tests:
+    name: 'Tests: S3 mirror'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - run: docker compose -f .helm/ecamp3/files/s3_mirror_job/docker-compose.yml build
 
   frontend-eslint:
     name: 'Lint: Frontend (ESLint)'
@@ -445,6 +454,7 @@ jobs:
   workflow-success:
     name: workflow-success
     needs:
+      - s3-mirror-tests
       - api-cs-check
       - frontend-eslint
       - e2e-lint

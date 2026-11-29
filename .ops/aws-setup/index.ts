@@ -8,6 +8,8 @@ import {
 } from '@pulumi/aws/s3'
 import { Config, interpolate } from '@pulumi/pulumi'
 
+export { mirrorBucketName, mirrorAccessKeyId, mirrorSecretAccessKey } from './s3-mirror'
+
 const config = new Config()
 const environment = config.require('env') || 'dev'
 
