@@ -4,15 +4,12 @@ namespace App\Validator\ContentNode;
 
 use App\Entity\ContentNode;
 use App\Entity\ContentType;
-use App\Util\ClassInfoTrait;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 use Symfony\Component\Validator\Exception\UnexpectedValueException;
 
 class AssertContentTypeCompatibleValidator extends ConstraintValidator {
-    use ClassInfoTrait;
-
     public function validate($value, Constraint $constraint): void {
         if (!$constraint instanceof AssertContentTypeCompatible) {
             throw new UnexpectedTypeException($constraint, AssertContentTypeCompatible::class);
@@ -27,10 +24,10 @@ class AssertContentTypeCompatibleValidator extends ConstraintValidator {
             throw new UnexpectedValueException($value, ContentType::class);
         }
 
-        if ($value->entityClass !== $this->getObjectClass($object)) {
+        if ($value->entityClass !== $object::class) {
             $this->context->buildViolation($constraint->message)
                 ->setParameter('{{ contentTypeName }}', $value->name)
-                ->setParameter('{{ givenEntityClass }}', $this->getObjectClass($object))
+                ->setParameter('{{ givenEntityClass }}', $object::class)
                 ->setParameter('{{ expectedEntityClass }}', $value->entityClass)
                 ->addViolation()
             ;
