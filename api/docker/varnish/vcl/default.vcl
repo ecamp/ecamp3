@@ -53,6 +53,10 @@ sub cache_reset_internal_headers {
 }
 
 sub cache_exclude_uncacheable_requests {
+  if (req.url ~ "^/images(/|[?]|$)") {
+    return(pass);
+  }
+
   # exclude API documentation, profiler and graphql endpoint
   if (var.get("originalUrl") ~ "^/api/docs"
     || var.get("originalUrl") ~ "^/api/graphql"

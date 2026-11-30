@@ -9,6 +9,7 @@ use App\Entity\ContentNode\ColumnLayout;
 use App\Entity\ContentType;
 use App\Entity\Period;
 use App\HttpCache\CacheTag;
+use App\Service\Image\CampImageCopyService;
 use App\State\Util\AbstractPersistProcessor;
 use App\Util\EntityMap;
 use App\Util\GetPeriodsFromActivityTrait;
@@ -25,6 +26,7 @@ class ActivityCreateProcessor extends AbstractPersistProcessor {
         ProcessorInterface $decorated,
         private readonly EntityManagerInterface $em,
         private readonly CacheManager $cacheManager,
+        private readonly CampImageCopyService $campImageCopyService,
     ) {
         parent::__construct($decorated);
     }
@@ -61,6 +63,7 @@ class ActivityCreateProcessor extends AbstractPersistProcessor {
         // deep copy from category root node
         $entityMap = new EntityMap($targetCamp);
         $rootContentNode->copyFromPrototype($rootContentNodePrototype, $entityMap);
+        $this->campImageCopyService->copy($entityMap);
 
         return $data;
     }

@@ -52,6 +52,7 @@ export default {
     }
   },
   props: {
+    images: { type: Object, default: () => ({}) },
     config: { type: Object, required: true },
   },
   computed: {

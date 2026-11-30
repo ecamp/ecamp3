@@ -1,0 +1,6 @@
+services:
+  s3-mirror:
+    image: ${CONTAINER_REGISTRY:-docker.io}/${REPO_OWNER:-ecamp}/ecamp3-s3-mirror:${VERSION:-local}
+    build:
+      context: .
+      dockerfile: Dockerfile

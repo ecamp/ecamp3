@@ -31,3 +31,7 @@ export VERSION=${version}
 db_backup_restore_docker_compose_path="$REPO_DIR"/.helm/ecamp3/files/db-backup-restore-image/docker-compose.yml
 docker compose -f "$db_backup_restore_docker_compose_path" build
 docker compose -f "$db_backup_restore_docker_compose_path" push
+
+s3_mirror_docker_compose_path="$REPO_DIR"/.helm/ecamp3/files/s3_mirror_job/docker-compose.yml
+docker compose -f "$s3_mirror_docker_compose_path" build
+docker compose -f "$s3_mirror_docker_compose_path" push

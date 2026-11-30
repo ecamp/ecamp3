@@ -39,6 +39,7 @@
     "@tiptap/extension-hard-break": "3.35.0",
     "@tiptap/extension-heading": "3.35.0",
     "@tiptap/extension-history": "3.35.0",
+    "@tiptap/extension-image": "3.35.0",
     "@tiptap/extension-italic": "3.35.0",
     "@tiptap/extension-list-item": "3.35.0",
     "@tiptap/extension-ordered-list": "3.35.0",

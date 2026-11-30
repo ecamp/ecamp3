@@ -3,6 +3,7 @@ import { cloneDeep } from 'lodash-es'
 import { proxy } from 'comlink'
 import { endpointSymbol } from 'vite-plugin-comlink/symbol'
 import jsonStringifyReactiveValue from '@/components/print/jsonStringifyReactiveValue.js'
+import { prepareImages } from '@/pdf/prepareImages.js'
 
 export const generatePdf = async (data, onProgress, signal) => {
   signal?.throwIfAborted()
@@ -10,6 +11,12 @@ export const generatePdf = async (data, onProgress, signal) => {
   signal?.throwIfAborted()
 
   const serializableData = prepareDataForSerialization(data)
+  serializableData.images = await prepareImages(
+    serializableData.storeData.api,
+    undefined,
+    serializableData.config.camp
+  )
+  signal?.throwIfAborted()
   return dispatchRenderPdf(data, serializableData, onProgress, signal)
 }
 
