@@ -71,7 +71,7 @@
     "api-platform/hydra": "5.0.9",
     "api-platform/json-schema": "5.0.9",
     "api-platform/test": "5.0.8",
-    "brianium/paratest": "7.29.0",
+    "brianium/paratest": "7.30.0",
     "friendsofphp/php-cs-fixer": "3.95.32",
     "hautelook/alice-bundle": "2.17.3",
     "justinrainbow/json-schema": "6.14.0",
