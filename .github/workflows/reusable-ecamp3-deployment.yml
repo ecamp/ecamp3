@@ -42,7 +42,7 @@ jobs:
       pull-requests: write
     environment:
       name: ${{ inputs.env }}
-      deployment: ${{ inputs.env != 'feature-branch' }}
+      deployment: false
     env:
       NAME: ${{ vars.NAME || inputs.name }}
       IMAGE_TAG: ${{ inputs.sha }}
