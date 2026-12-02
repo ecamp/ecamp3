@@ -83,7 +83,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ inputs.sha }}
-          persist-credentials: ${{ inputs.env != 'feature-branch' }}
+          persist-credentials: ${{ inputs.env == 'prod' }}
           allow-unsafe-pr-checkout: true
 
       - name: Dump secrets to /tmp/secrets.json
