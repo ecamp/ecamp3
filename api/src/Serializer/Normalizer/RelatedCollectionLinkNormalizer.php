@@ -14,7 +14,6 @@ use ApiPlatform\Metadata\UrlGeneratorInterface;
 use App\Entity\BaseEntity;
 use App\Metadata\Resource\Factory\UriTemplateFactory;
 use App\Metadata\Resource\OperationHelper;
-use App\Util\ClassInfoTrait;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Mapping\AssociationMapping;
 use Doctrine\ORM\Mapping\ClassMetadata;
@@ -82,7 +81,6 @@ use Symfony\Component\Serializer\SerializerInterface;
  */
 class RelatedCollectionLinkNormalizer implements NormalizerInterface, SerializerAwareInterface {
     use PropertyHelperTrait;
-    use ClassInfoTrait;
 
     /**
      * @var (Operation|string)[]
@@ -146,7 +144,7 @@ class RelatedCollectionLinkNormalizer implements NormalizerInterface, Serializer
     }
 
     protected function getRelatedCollectionHref($object, $rel, array $context, &$href): bool {
-        $resourceClass = $this->getObjectClass($object);
+        $resourceClass = $object::class;
 
         // @phpstan-ignore instanceof.alwaysTrue
         if ($this->nameConverter instanceof NameConverterInterface) {

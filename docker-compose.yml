@@ -87,8 +87,15 @@ services:
       - ./api/docker/varnish/vcl/:/etc/varnish/:ro
       - varnish_data:/var/lib/varnish
     command: -a :8081,HTTP -p http_max_hdr=96
+    # the purge port is only published to purge the cache before e2e tests
+    ports:
+      - target: 8081
+        published: 3005
+        host_ip: 127.0.0.1
+        protocol: tcp
     environment:
       - COOKIE_PREFIX=localhost_
+      - ENABLE_PURGE_ALL=true
       - SEND_XKEY_HEADERS_DOWNSTREAM=${SEND_XKEY_HEADERS_DOWNSTREAM:-true}
       - VARNISH_HTTP_PORT=8080
 
@@ -155,7 +162,7 @@ services:
     restart: on-failure
 
   e2e:
-    image: mcr.microsoft.com/playwright:v1.65.1-noble
+    image: mcr.microsoft.com/playwright:v1.65.2-noble
     profiles: ['e2e']
     container_name: 'ecamp3-e2e'
     user: ${USER_ID:-1000}
@@ -175,7 +182,7 @@ services:
       SERVER_PORT: 8080
 
   reverse-proxy:
-    image: traefik:v3.7.19
+    image: traefik:v3.8.0
     container_name: 'ecamp3-reverse-proxy'
     volumes:
       - ./dev-setup/traefik/.:/etc/traefik/.:ro

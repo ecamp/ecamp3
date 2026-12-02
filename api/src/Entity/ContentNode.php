@@ -13,7 +13,6 @@ use App\Doctrine\Filter\ContentNodePeriodFilter;
 use App\Entity\ContentNode\ColumnLayout;
 use App\InputFilter;
 use App\Repository\ContentNodeRepository;
-use App\Util\ClassInfoTrait;
 use App\Util\EntityMap;
 use App\Util\JsonMergePatch;
 use App\Validator\AssertNoLoop;
@@ -58,8 +57,6 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\UniqueConstraint(name: 'contentnode_parentid_slot_position_unique', columns: ['parentid', 'slot', 'position'])]
 #[ORM\Index(columns: ['id'], options: ['where' => '((strategy)::text = \'checklistnode\'::text)'])]
 abstract class ContentNode extends BaseEntity implements BelongsToCampInterface, BelongsToContentNodeTreeInterface, CopyFromPrototypeInterface, HasParentInterface {
-    use ClassInfoTrait;
-
     /**
      * The content node that is the root of the content node tree. Refers to itself in case this
      * content node is the root.
@@ -274,7 +271,7 @@ abstract class ContentNode extends BaseEntity implements BelongsToCampInterface,
 
         // deep copy children
         foreach ($prototype->getChildren() as $childPrototype) {
-            $childClass = $this->getObjectClass($childPrototype);
+            $childClass = $childPrototype::class;
 
             /** @var ContentNode $childContentNode */
             $childContentNode = new $childClass();
