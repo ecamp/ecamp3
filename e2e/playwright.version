@@ -2,4 +2,4 @@
 PLAYWRIGHT_VERSION=1.65.1
 
 # renovate: datasource=docker depName=mcr.microsoft.com/playwright
-PLAYWRIGHT_DOCKER_VERSION=1.65.1-noble
+PLAYWRIGHT_DOCKER_VERSION=1.65.2-noble
