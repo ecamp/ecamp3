@@ -1,8 +1,8 @@
 diff --git a/node_modules/@react-pdf/layout/lib/index.js b/node_modules/@react-pdf/layout/lib/index.js
-index 18c2618..17b47df 100644
+index 428a454..5d80265 100644
 --- a/node_modules/@react-pdf/layout/lib/index.js
 +++ b/node_modules/@react-pdf/layout/lib/index.js
-@@ -3235,6 +3235,7 @@ const resolveDynamicPage = (props, page, fontStore, yoga) => {
+@@ -3245,6 +3245,7 @@ const resolveDynamicPage = (props, page, fontStore, yoga) => {
      return page;
  };
  const splitPage$1 = (page, pageNumber, fontStore, yoga) => {
