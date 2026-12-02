@@ -61,7 +61,6 @@ jobs:
         id: deployment
         with:
           step: start
-          token: ${{ inputs.env == 'feature-branch' && github.token || secrets.REPO_ACCESS_TOKEN }}
           env: ${{ inputs.env == 'feature-branch' && env.NAME || inputs.env }}
           ref: ${{ inputs.env == 'feature-branch' && inputs.sha || github.ref }}
           logs: ${{ steps.job-url.outputs.html_url }}
@@ -179,7 +178,6 @@ jobs:
         if: always()
         with:
           step: finish
-          token: ${{ inputs.env == 'feature-branch' && github.token || secrets.REPO_ACCESS_TOKEN }}
           status: ${{ job.status }}
           deployment_id: ${{ steps.deployment.outputs.deployment_id }}
           env_url: ${{ format('https://{0}.{1}', env.NAME, vars.DOMAIN) }}
