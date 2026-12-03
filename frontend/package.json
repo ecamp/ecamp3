@@ -141,7 +141,7 @@
     "js-beautify": {
       "glob": "14.0.6"
     },
-    "png-js": "2.0.0"
+    "png-js": "3.0.0"
   },
   "postcss": {
     "plugins": {
