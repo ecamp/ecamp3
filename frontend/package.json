@@ -140,8 +140,7 @@
     "uri-js": "npm:uri-js-replace",
     "js-beautify": {
       "glob": "14.0.6"
-    },
-    "png-js": "2.0.0"
+    }
   },
   "postcss": {
     "plugins": {
