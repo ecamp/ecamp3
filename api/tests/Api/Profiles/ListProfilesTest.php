@@ -46,6 +46,25 @@ class ListProfilesTest extends ECampApiTestCase {
         ], $response->toArray()['_links']['items']);
     }
 
+    public function testListProfilesFilteredByUserDoesNotShowUnrelatedProfiles() {
+        $ownUser = static::getFixture('user1manager');
+        $unrelatedUser = static::getFixture('user4unrelated');
+        $response = static::createClientWithCredentials()
+            ->request('GET', '/profiles?user[]=%2Fusers%2F'.$ownUser->getId().'&user[]=%2Fusers%2F'.$unrelatedUser->getId())
+        ;
+        $this->assertResponseStatusCodeSame(200);
+        $this->assertJsonContains(['totalItems' => 1]);
+        $this->assertEqualsCanonicalizing([
+            ['href' => $this->getIriFor('profile1manager')],
+        ], $response->toArray()['_links']['items']);
+    }
+
+    public function testListProfilesFilteredByUnknownUserIsEmpty() {
+        static::createClientWithCredentials()->request('GET', '/profiles?user=%2Fusers%2Funknown');
+        $this->assertResponseStatusCodeSame(200);
+        $this->assertJsonContains(['totalItems' => 0]);
+    }
+
     public function testListProfilesFilteredByCampIsAllowedForCollaborator() {
         $camp = static::getFixture('camp1');
         $response = static::createClientWithCredentials()->request('GET', '/profiles?user.collaborations.camp=%2Fcamps%2F'.$camp->getId());

@@ -10,6 +10,6 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@types/k6": "2.4.0"
+    "@types/k6": "2.4.1"
   }
 }

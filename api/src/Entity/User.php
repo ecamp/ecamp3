@@ -238,25 +238,6 @@ class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUse
         return $this->profile;
     }
 
-    /**
-     * Returning a salt is only needed if you are not using a modern
-     * hashing algorithm (e.g. bcrypt or sodium) in your security.yaml.
-     *
-     * @see UserInterface
-     */
-    #[ApiProperty(readable: false, writable: false)]
-    public function getSalt(): ?string {
-        return null;
-    }
-
-    /**
-     * @see UserInterface
-     */
-    #[\Deprecated]
-    public function eraseCredentials(): void {
-        $this->prepareForSerialization();
-    }
-
     public function getEmail(): ?string {
         return $this->profile->email;
     }
