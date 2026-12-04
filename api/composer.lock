@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bb2a74402e1800a1c7963b8e45408754",
+    "content-hash": "b73ff6014cf0ab0aaab5b1f1c858f951",
     "packages": [
         {
             "name": "api-platform/doctrine-common",
@@ -7343,16 +7343,16 @@
         },
         {
             "name": "symfony/expression-language",
-            "version": "v8.1.12",
+            "version": "v8.1.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/expression-language.git",
-                "reference": "991a07de8dee3739cdf89c130ba376f1ce566df1"
+                "reference": "a0de446b024696ddb9d34f0dd8612ccfb76f2855"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/expression-language/zipball/991a07de8dee3739cdf89c130ba376f1ce566df1",
-                "reference": "991a07de8dee3739cdf89c130ba376f1ce566df1",
+                "url": "https://api.github.com/repos/symfony/expression-language/zipball/a0de446b024696ddb9d34f0dd8612ccfb76f2855",
+                "reference": "a0de446b024696ddb9d34f0dd8612ccfb76f2855",
                 "shasum": ""
             },
             "require": {
@@ -7386,7 +7386,7 @@
             "description": "Provides an engine that can compile and evaluate expressions",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/expression-language/tree/v8.1.12"
+                "source": "https://github.com/symfony/expression-language/tree/v8.1.13"
             },
             "funding": [
                 {
@@ -7406,8 +7406,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T18:01:43+00:00",
-            "published-time": "2026-11-25T09:28:29+00:00"
+            "time": "2026-11-27T14:07:58+00:00",
+            "published-time": "2026-11-27T14:50:32+00:00"
         },
         {
             "name": "symfony/filesystem",
@@ -7770,16 +7770,16 @@
         },
         {
             "name": "symfony/http-client",
-            "version": "v8.1.12",
+            "version": "v8.1.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/http-client.git",
-                "reference": "f9d980e61181c3d642f630d082e89f9e1266c4ec"
+                "reference": "8ca86a4c1ccc90e077706ce99fd447dcbe7a13b9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/http-client/zipball/f9d980e61181c3d642f630d082e89f9e1266c4ec",
-                "reference": "f9d980e61181c3d642f630d082e89f9e1266c4ec",
+                "url": "https://api.github.com/repos/symfony/http-client/zipball/8ca86a4c1ccc90e077706ce99fd447dcbe7a13b9",
+                "reference": "8ca86a4c1ccc90e077706ce99fd447dcbe7a13b9",
                 "shasum": ""
             },
             "require": {
@@ -7844,7 +7844,7 @@
                 "http"
             ],
             "support": {
-                "source": "https://github.com/symfony/http-client/tree/v8.1.12"
+                "source": "https://github.com/symfony/http-client/tree/v8.1.13"
             },
             "funding": [
                 {
@@ -7864,8 +7864,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-25T07:24:17+00:00",
-            "published-time": "2026-11-25T09:28:49+00:00"
+            "time": "2026-11-27T13:27:33+00:00",
+            "published-time": "2026-11-27T14:51:22+00:00"
         },
         {
             "name": "symfony/http-client-contracts",
@@ -7952,16 +7952,16 @@
         },
         {
             "name": "symfony/http-foundation",
-            "version": "v8.1.12",
+            "version": "v8.1.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/http-foundation.git",
-                "reference": "8061f6d6b6ec8fc5075b5f39c8ddca83110da9c6"
+                "reference": "d747c8ca49be1b4a7bdae31edbeefdb5d398e030"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/http-foundation/zipball/8061f6d6b6ec8fc5075b5f39c8ddca83110da9c6",
-                "reference": "8061f6d6b6ec8fc5075b5f39c8ddca83110da9c6",
+                "url": "https://api.github.com/repos/symfony/http-foundation/zipball/d747c8ca49be1b4a7bdae31edbeefdb5d398e030",
+                "reference": "d747c8ca49be1b4a7bdae31edbeefdb5d398e030",
                 "shasum": ""
             },
             "require": {
@@ -8009,7 +8009,7 @@
             "description": "Defines an object-oriented layer for the HTTP specification",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/http-foundation/tree/v8.1.12"
+                "source": "https://github.com/symfony/http-foundation/tree/v8.1.13"
             },
             "funding": [
                 {
@@ -8029,8 +8029,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T18:01:43+00:00",
-            "published-time": "2026-11-25T09:30:44+00:00"
+            "time": "2026-11-27T14:07:58+00:00",
+            "published-time": "2026-11-27T14:49:52+00:00"
         },
         {
             "name": "symfony/http-kernel",
@@ -9218,16 +9218,16 @@
         },
         {
             "name": "symfony/property-access",
-            "version": "v8.1.12",
+            "version": "v8.1.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/property-access.git",
-                "reference": "9fa222376100d95cf2fbd3219bbf2c66e2165461"
+                "reference": "feb1be8b51598b548cb18abe7f473980a3dbf80b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/property-access/zipball/9fa222376100d95cf2fbd3219bbf2c66e2165461",
-                "reference": "9fa222376100d95cf2fbd3219bbf2c66e2165461",
+                "url": "https://api.github.com/repos/symfony/property-access/zipball/feb1be8b51598b548cb18abe7f473980a3dbf80b",
+                "reference": "feb1be8b51598b548cb18abe7f473980a3dbf80b",
                 "shasum": ""
             },
             "require": {
@@ -9275,7 +9275,7 @@
                 "reflection"
             ],
             "support": {
-                "source": "https://github.com/symfony/property-access/tree/v8.1.12"
+                "source": "https://github.com/symfony/property-access/tree/v8.1.13"
             },
             "funding": [
                 {
@@ -9295,8 +9295,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-23T20:28:13+00:00",
-            "published-time": "2026-11-25T09:30:42+00:00"
+            "time": "2026-11-27T13:27:33+00:00",
+            "published-time": "2026-11-27T14:50:15+00:00"
         },
         {
             "name": "symfony/property-info",
@@ -9744,16 +9744,16 @@
         },
         {
             "name": "symfony/security-core",
-            "version": "v8.1.12",
+            "version": "v8.1.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/security-core.git",
-                "reference": "2f5e9de7f0ce6525d5614caa4f030e09027dea5a"
+                "reference": "552d9789caa4e6cfe1b0f2409ae04249343bac93"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/security-core/zipball/2f5e9de7f0ce6525d5614caa4f030e09027dea5a",
-                "reference": "2f5e9de7f0ce6525d5614caa4f030e09027dea5a",
+                "url": "https://api.github.com/repos/symfony/security-core/zipball/552d9789caa4e6cfe1b0f2409ae04249343bac93",
+                "reference": "552d9789caa4e6cfe1b0f2409ae04249343bac93",
                 "shasum": ""
             },
             "require": {
@@ -9803,7 +9803,7 @@
             "description": "Symfony Security Component - Core Library",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/security-core/tree/v8.1.12"
+                "source": "https://github.com/symfony/security-core/tree/v8.1.13"
             },
             "funding": [
                 {
@@ -9823,8 +9823,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-25T08:05:05+00:00",
-            "published-time": "2026-11-25T09:29:54+00:00"
+            "time": "2026-11-25T12:51:26+00:00",
+            "published-time": "2026-11-27T14:50:28+00:00"
         },
         {
             "name": "symfony/security-csrf",
@@ -9993,16 +9993,16 @@
         },
         {
             "name": "symfony/serializer",
-            "version": "v8.1.12",
+            "version": "v8.1.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/serializer.git",
-                "reference": "0d8d656317c5213a0858ad7868fe19e0072f094f"
+                "reference": "64876a1e359955e31b7de07d795249e49bc4e7d0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/serializer/zipball/0d8d656317c5213a0858ad7868fe19e0072f094f",
-                "reference": "0d8d656317c5213a0858ad7868fe19e0072f094f",
+                "url": "https://api.github.com/repos/symfony/serializer/zipball/64876a1e359955e31b7de07d795249e49bc4e7d0",
+                "reference": "64876a1e359955e31b7de07d795249e49bc4e7d0",
                 "shasum": ""
             },
             "require": {
@@ -10068,7 +10068,7 @@
             "description": "Handles serializing and deserializing data structures, including object graphs, into array structures or other formats like XML and JSON.",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/serializer/tree/v8.1.12"
+                "source": "https://github.com/symfony/serializer/tree/v8.1.13"
             },
             "funding": [
                 {
@@ -10088,8 +10088,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T18:01:43+00:00",
-            "published-time": "2026-11-25T09:30:34+00:00"
+            "time": "2026-11-27T14:07:58+00:00",
+            "published-time": "2026-11-27T14:50:29+00:00"
         },
         {
             "name": "symfony/service-contracts",
@@ -10181,16 +10181,16 @@
         },
         {
             "name": "symfony/stopwatch",
-            "version": "v8.1.12",
+            "version": "v8.1.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/stopwatch.git",
-                "reference": "15c98c1a4693c5579e87f313bfff90d3a68e6b49"
+                "reference": "68b2fb16c40f6f4b103966aaa7c5c52c033a4620"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/stopwatch/zipball/15c98c1a4693c5579e87f313bfff90d3a68e6b49",
-                "reference": "15c98c1a4693c5579e87f313bfff90d3a68e6b49",
+                "url": "https://api.github.com/repos/symfony/stopwatch/zipball/68b2fb16c40f6f4b103966aaa7c5c52c033a4620",
+                "reference": "68b2fb16c40f6f4b103966aaa7c5c52c033a4620",
                 "shasum": ""
             },
             "require": {
@@ -10223,7 +10223,7 @@
             "description": "Provides a way to profile code",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/stopwatch/tree/v8.1.12"
+                "source": "https://github.com/symfony/stopwatch/tree/v8.1.13"
             },
             "funding": [
                 {
@@ -10243,8 +10243,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T15:06:41+00:00",
-            "published-time": "2026-11-25T09:30:22+00:00"
+            "time": "2026-11-27T13:27:33+00:00",
+            "published-time": "2026-11-27T14:50:44+00:00"
         },
         {
             "name": "symfony/string",
@@ -10875,16 +10875,16 @@
         },
         {
             "name": "symfony/validator",
-            "version": "v8.1.12",
+            "version": "v8.1.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/validator.git",
-                "reference": "840a10ad8c0c7d77c922043b4bae22201f441926"
+                "reference": "97b6f185ada4de7f8da1e03b9bb2a3aa69e2dedf"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/validator/zipball/840a10ad8c0c7d77c922043b4bae22201f441926",
-                "reference": "840a10ad8c0c7d77c922043b4bae22201f441926",
+                "url": "https://api.github.com/repos/symfony/validator/zipball/97b6f185ada4de7f8da1e03b9bb2a3aa69e2dedf",
+                "reference": "97b6f185ada4de7f8da1e03b9bb2a3aa69e2dedf",
                 "shasum": ""
             },
             "require": {
@@ -10948,7 +10948,7 @@
             "description": "Provides tools to validate values",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/validator/tree/v8.1.12"
+                "source": "https://github.com/symfony/validator/tree/v8.1.13"
             },
             "funding": [
                 {
@@ -10968,8 +10968,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-25T08:05:05+00:00",
-            "published-time": "2026-11-25T09:30:16+00:00"
+            "time": "2026-11-25T12:51:26+00:00",
+            "published-time": "2026-11-27T14:50:56+00:00"
         },
         {
             "name": "symfony/var-dumper",
@@ -11236,16 +11236,16 @@
         },
         {
             "name": "symfony/yaml",
-            "version": "v8.1.12",
+            "version": "v8.1.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/yaml.git",
-                "reference": "deb300ddc3ef3eab0476569fd88d14e3b194881a"
+                "reference": "644371830ee15c591d6ee184738723cc58ca3de6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/yaml/zipball/deb300ddc3ef3eab0476569fd88d14e3b194881a",
-                "reference": "deb300ddc3ef3eab0476569fd88d14e3b194881a",
+                "url": "https://api.github.com/repos/symfony/yaml/zipball/644371830ee15c591d6ee184738723cc58ca3de6",
+                "reference": "644371830ee15c591d6ee184738723cc58ca3de6",
                 "shasum": ""
             },
             "require": {
@@ -11288,7 +11288,7 @@
             "description": "Loads and dumps YAML files",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/yaml/tree/v8.1.12"
+                "source": "https://github.com/symfony/yaml/tree/v8.1.13"
             },
             "funding": [
                 {
@@ -11308,8 +11308,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-16T12:51:10+00:00",
-            "published-time": "2026-11-25T09:28:53+00:00"
+            "time": "2026-11-27T13:27:33+00:00",
+            "published-time": "2026-11-27T14:50:18+00:00"
         },
         {
             "name": "tijsverkoyen/css-to-inline-styles",
@@ -15709,16 +15709,16 @@
         },
         {
             "name": "symfony/browser-kit",
-            "version": "v8.1.12",
+            "version": "v8.1.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/browser-kit.git",
-                "reference": "83c6dff186ae026da1f179e5bfe0371c102205eb"
+                "reference": "78aed113b669d931a521af20b749d91367246bbc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/browser-kit/zipball/83c6dff186ae026da1f179e5bfe0371c102205eb",
-                "reference": "83c6dff186ae026da1f179e5bfe0371c102205eb",
+                "url": "https://api.github.com/repos/symfony/browser-kit/zipball/78aed113b669d931a521af20b749d91367246bbc",
+                "reference": "78aed113b669d931a521af20b749d91367246bbc",
                 "shasum": ""
             },
             "require": {
@@ -15758,7 +15758,7 @@
             "description": "Simulates the behavior of a web browser, allowing you to make requests, click on links and submit forms programmatically",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/browser-kit/tree/v8.1.12"
+                "source": "https://github.com/symfony/browser-kit/tree/v8.1.13"
             },
             "funding": [
                 {
@@ -15778,8 +15778,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-12T10:29:11+00:00",
-            "published-time": "2026-11-25T09:29:24+00:00"
+            "time": "2026-11-27T14:07:58+00:00",
+            "published-time": "2026-11-27T14:50:01+00:00"
         },
         {
             "name": "symfony/debug-bundle",
