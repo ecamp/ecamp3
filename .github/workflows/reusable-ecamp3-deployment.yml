@@ -38,9 +38,11 @@ jobs:
     permissions:
       contents: write
       actions: read
+      deployments: write
       pull-requests: write
     environment:
       name: ${{ inputs.env }}
+      deployment: false
     env:
       NAME: ${{ vars.NAME || inputs.name }}
       IMAGE_TAG: ${{ inputs.sha }}
@@ -59,8 +61,9 @@ jobs:
         id: deployment
         with:
           step: start
-          token: ${{ secrets.REPO_ACCESS_TOKEN }}
-          env: ${{ inputs.env }}
+          env: ${{ inputs.env == 'feature-branch' && env.NAME || inputs.env }}
+          ref: ${{ inputs.env == 'feature-branch' && inputs.sha || github.ref }}
+          logs: ${{ steps.job-url.outputs.html_url }}
 
       - name: Comment progress on PR
         uses: thollander/actions-comment-pull-request@v3
@@ -80,6 +83,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ inputs.sha }}
+          persist-credentials: ${{ inputs.env == 'prod' }}
           allow-unsafe-pr-checkout: true
 
       - name: Dump secrets to /tmp/secrets.json
@@ -174,11 +178,11 @@ jobs:
         if: always()
         with:
           step: finish
-          token: ${{ secrets.REPO_ACCESS_TOKEN }}
           status: ${{ job.status }}
           deployment_id: ${{ steps.deployment.outputs.deployment_id }}
           env_url: ${{ format('https://{0}.{1}', env.NAME, vars.DOMAIN) }}
           env: ${{ steps.deployment.outputs.env }}
+          logs: ${{ steps.job-url.outputs.html_url }}
 
       - name: Get current time
         uses: josStorer/get-current-time@v2
