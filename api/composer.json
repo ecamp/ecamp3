@@ -68,7 +68,7 @@
   "require-dev": {
     "ext-intl": "*",
     "api-platform/graphql": "5.0.9",
-    "api-platform/hydra": "5.0.9",
+    "api-platform/hydra": "5.0.11",
     "api-platform/json-schema": "5.0.9",
     "api-platform/test": "5.0.9",
     "brianium/paratest": "7.30.0",

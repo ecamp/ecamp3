@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b07cd1a8c0f2bbfcab5501566ab0ab6d",
+    "content-hash": "97cb79c34a7c3f9f58f853b4e4994c89",
     "packages": [
         {
             "name": "api-platform/doctrine-common",
@@ -416,7 +416,7 @@
         },
         {
             "name": "api-platform/hydra",
-            "version": "v5.0.9",
+            "version": "v5.0.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/hydra.git",
@@ -497,10 +497,10 @@
                 "rest"
             ],
             "support": {
-                "source": "https://github.com/api-platform/hydra/tree/v5.0.9"
+                "source": "https://github.com/api-platform/hydra/tree/v5.0.11"
             },
             "time": "2026-11-06T08:24:20+00:00",
-            "published-time": "2026-11-20T12:24:47+00:00"
+            "published-time": "2026-12-04T18:30:57+00:00"
         },
         {
             "name": "api-platform/json-api",
