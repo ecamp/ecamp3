@@ -25391,7 +25391,8 @@ components:
         creating or updating periods, and are not writable through the API directly.
       properties:
         cacheTags:
-          items: []
+          items:
+            type: string
           readOnly: true
           type: array
         dayOffset:
@@ -25876,7 +25877,8 @@ components:
               readOnly: true
               type: string
             cacheTags:
-              items: []
+              items:
+                type: string
               readOnly: true
               type: array
             dayOffset:
@@ -41232,7 +41234,8 @@ components:
               type: 'null'
           readOnly: true
         cacheTags:
-          items: []
+          items:
+            type: string
           readOnly: true
           type: array
         day:
@@ -41970,7 +41973,8 @@ components:
               type: 'null'
           readOnly: true
         cacheTags:
-          items: []
+          items:
+            type: string
           readOnly: true
           type: array
         day:
@@ -42828,7 +42832,8 @@ components:
               type: 'null'
           readOnly: true
         cacheTags:
-          items: []
+          items:
+            type: string
           readOnly: true
           type: array
         day:
@@ -42993,7 +42998,8 @@ components:
                 - 'null'
                 - string
             cacheTags:
-              items: []
+              items:
+                type: string
               readOnly: true
               type: array
             dayNumber:
@@ -43122,7 +43128,8 @@ components:
                 - 'null'
                 - string
             cacheTags:
-              items: []
+              items:
+                type: string
               readOnly: true
               type: array
             dayNumber:
@@ -43254,7 +43261,8 @@ components:
                 - 'null'
                 - string
             cacheTags:
-              items: []
+              items:
+                type: string
               readOnly: true
               type: array
             dayNumber:
@@ -47916,7 +47924,8 @@ components:
             - string
           writeOnly: true
         roles:
-          items: []
+          items:
+            type: string
           readOnly: true
           type: array
         userCamps:
@@ -48299,7 +48308,8 @@ components:
             - string
           writeOnly: true
         roles:
-          items: []
+          items:
+            type: string
           readOnly: true
           type: array
         userCamps:
@@ -48735,7 +48745,8 @@ components:
             - string
           writeOnly: true
         roles:
-          items: []
+          items:
+            type: string
           readOnly: true
           type: array
         userCamps:
@@ -48856,7 +48867,8 @@ components:
                 - string
               writeOnly: true
             roles:
-              items: []
+              items:
+                type: string
               readOnly: true
               type: array
             userCamps:
@@ -48956,7 +48968,8 @@ components:
                 - string
               writeOnly: true
             roles:
-              items: []
+              items:
+                type: string
               readOnly: true
               type: array
             userCamps:
@@ -49062,7 +49075,8 @@ components:
                 - string
               writeOnly: true
             roles:
-              items: []
+              items:
+                type: string
               readOnly: true
               type: array
             userCamps:
@@ -49163,7 +49177,8 @@ components:
                 - string
               writeOnly: true
             roles:
-              items: []
+              items:
+                type: string
               readOnly: true
               type: array
             userCamps:
