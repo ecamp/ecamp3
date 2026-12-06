@@ -782,7 +782,7 @@ class CreateCampTest extends ECampApiTestCase {
                         'key' => 'symfony.component.validator.constraints.length',
                         'parameters' => [
                             'value' => '"This camp name has 33 characters!"',
-                            'limit' => '32',
+                            'limit' => 32,
                         ],
                         'translations' => [
                             'en' => 'This value is too long. It should have 32 characters or less.',
