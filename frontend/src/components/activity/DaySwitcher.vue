@@ -57,11 +57,7 @@
         </template>
         <template #append>
           <AvatarRow
-            :camp-collaborations="
-              daySelection
-                .dayResponsibles()
-                .items.map((responsible) => responsible.campCollaboration())
-            "
+            :camp-collaborations="responsibleCampCollaborations(daySelection)"
             min-size="28"
             max-size="28"
           />
@@ -78,11 +74,7 @@
         </template>
         <template #append>
           <AvatarRow
-            :camp-collaborations="
-              item.raw
-                .dayResponsibles()
-                .items.map((responsible) => responsible.campCollaboration())
-            "
+            :camp-collaborations="responsibleCampCollaborations(item.raw)"
             min-size="28"
             max-size="28"
           />
@@ -95,6 +87,7 @@
 import AvatarRow from '@/components/generic/AvatarRow.vue'
 import { toRaw } from 'vue'
 import { reduce, sortBy } from 'lodash-es'
+import { filterDayResponsiblesByDay } from '@/helpers/dayResponsibles.js'
 
 export default {
   name: 'DaySwitcher',
@@ -131,6 +124,11 @@ export default {
     },
   },
   methods: {
+    responsibleCampCollaborations(day) {
+      return filterDayResponsiblesByDay(day).map((responsible) =>
+        responsible.campCollaboration()
+      )
+    },
     changeDay(value) {
       this.$emit('changeDay', toRaw(value))
     },
