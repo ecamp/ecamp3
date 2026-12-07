@@ -1,29 +1,39 @@
 import { describe, expect, it, vi } from 'vitest'
 import { shallowMount } from '@vue/test-utils'
 import flushPromises from 'flush-promises'
-import dayjs from '@/common/helpers/dayjs.js'
+import dayjs from '@/helpers/dayjs.js'
 import DialogPeriodDateEdit from '@/components/campAdmin/DialogPeriodDateEdit.vue'
 
-function createPeriod() {
-  const scheduleEntries = { _meta: { self: '/schedule_entries?period=/periods/1' } }
-  const days = { _meta: { self: '/days?period=/periods/1' } }
-  const dayResponsibles = { _meta: { self: '/day_responsibles?day.period=/periods/1' } }
+function createPeriod(id, start, end, camp) {
+  const scheduleEntries = { _meta: { self: `/schedule_entries?period=/periods/${id}` } }
+  const days = { _meta: { self: `/days?period=/periods/${id}` } }
   return {
-    _meta: { self: '/periods/1' },
-    description: 'Hauptlager',
-    start: '2024-07-01',
-    end: '2024-07-07',
+    _meta: { self: `/periods/${id}` },
+    description: `Period ${id}`,
+    start,
+    end,
+    camp: () => camp,
     scheduleEntries: () => scheduleEntries,
     days: () => days,
-    dayResponsibles: () => dayResponsibles,
   }
+}
+
+function createCamp() {
+  const periods = { items: [] }
+  const camp = { periods: () => periods }
+  periods.items.push(
+    createPeriod(1, '2024-07-01', '2024-07-07', camp),
+    createPeriod(2, '2024-08-01', '2024-08-07', camp)
+  )
+  return camp
 }
 
 async function mountDialog({
   mode = 'move',
   patch = vi.fn().mockResolvedValue({}),
 } = {}) {
-  const period = createPeriod()
+  const camp = createCamp()
+  const [period, otherPeriod] = camp.periods().items
   const api = {
     get: () => ({
       _meta: {
@@ -54,7 +64,7 @@ async function mountDialog({
   })
   wrapper.vm.open()
   await flushPromises()
-  return { wrapper, period, api }
+  return { wrapper, period, otherPeriod, api }
 }
 
 async function submit(wrapper) {
@@ -63,19 +73,18 @@ async function submit(wrapper) {
 }
 
 describe('DialogPeriodDateEdit', () => {
-  // The dates of schedule entries and days are derived from the period start on the server,
-  // so the cached collections are stale after the period dates changed (#5283).
   it.each([['move'], ['changeStart'], ['changeEnd']])(
-    'reloads the schedule entries, days and day responsibles of the period after saving in mode %s',
+    'reloads the schedule entries and days of all periods in the camp after saving in mode %s',
     async (mode) => {
-      const { wrapper, period, api } = await mountDialog({ mode })
+      const { wrapper, period, otherPeriod, api } = await mountDialog({ mode })
 
       await submit(wrapper)
 
       expect(api.patch).toHaveBeenCalledOnce()
       expect(api.reload).toHaveBeenCalledWith(period.scheduleEntries())
       expect(api.reload).toHaveBeenCalledWith(period.days())
-      expect(api.reload).toHaveBeenCalledWith(period.dayResponsibles())
+      expect(api.reload).toHaveBeenCalledWith(otherPeriod.scheduleEntries())
+      expect(api.reload).toHaveBeenCalledWith(otherPeriod.days())
     }
   )
 
