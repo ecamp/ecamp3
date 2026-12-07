@@ -10,7 +10,6 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\QueryParameter;
 use App\Doctrine\Filter\ProfileSearchFilter;
-use App\Doctrine\Filter\ProfileUserFilter;
 use App\InputFilter;
 use App\Repository\ProfileRepository;
 use App\State\ProfileUpdateProcessor;
@@ -36,7 +35,7 @@ use Symfony\Component\Validator\Constraints as Assert;
         new GetCollection(
             security: 'is_authenticated()',
             parameters: [
-                'user' => new QueryParameter(filter: new ProfileUserFilter()),
+                'user' => new QueryParameter(filter: new IriFilter()),
                 'user.collaborations.camp' => new QueryParameter(filter: new IriFilter(), property: 'user.collaborations.camp'),
                 'search' => new QueryParameter(filter: new ProfileSearchFilter()),
             ],
