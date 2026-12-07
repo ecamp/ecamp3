@@ -35,7 +35,7 @@ import Picasso from '@/components/program/picasso/Picasso.vue'
 import SideBar from '@/components/navigation/SideBar.vue'
 import ScheduleEntries from '@/components/program/ScheduleEntries.vue'
 
-import { HTML5_FMT } from '@/common/helpers/dateFormat.js'
+import { HTML5_FMT } from '@/helpers/dateFormat.js'
 import DaySwitcher from '@/components/activity/DaySwitcher.vue'
 import { firstActivityScheduleEntry } from '@/router.js'
 import scheduleEntryRouteChange from '@/helpers/scheduleEntryRouteChange.js'
@@ -43,8 +43,8 @@ import scheduleEntryRouteChange from '@/helpers/scheduleEntryRouteChange.js'
 export default {
   name: 'SideBarProgram',
   components: { DaySwitcher, SideBar, Picasso, ScheduleEntries },
-  async beforeRouteUpdate(to, from, next) {
-    return scheduleEntryRouteChange(this.activityId, to, from, next)
+  async beforeRouteUpdate(to, from) {
+    return scheduleEntryRouteChange(this.activityId, to, from)
   },
   props: {
     camp: { type: Object, required: true },

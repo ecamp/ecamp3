@@ -2,8 +2,7 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
+use ApiPlatform\Doctrine\Orm\Filter\IriFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -11,16 +10,19 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\QueryParameter;
 use App\Doctrine\Filter\CampCollaboratorFilter;
 use App\InputFilter;
 use App\Repository\PeriodRepository;
 use App\Serializer\Normalizer\RelatedCollectionLink;
 use App\State\PeriodPersistProcessor;
+use App\State\PeriodRemoveProcessor;
 use App\Validator\Period\AssertGreaterThanOrEqualToLastScheduleEntryEnd;
 use App\Validator\Period\AssertLessThanOrEqualToEarliestScheduleEntryStart;
 use App\Validator\Period\AssertNotOverlappingWithOtherPeriods;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Context;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -46,10 +48,18 @@ use Symfony\Component\Validator\Constraints as Assert;
         new Delete(
             security: 'is_granted("CAMP_MEMBER", object) or is_granted("CAMP_MANAGER", object)',
             validationContext: ['groups' => ['delete', 'Period:delete']],
-            validate: true
+            validate: true,
+            processor: PeriodRemoveProcessor::class
         ),
         new GetCollection(
-            security: 'is_authenticated()'
+            security: 'is_authenticated()',
+            parameters: [
+                'camp' => new QueryParameter(filter: new IriFilter()),
+                'campCollaborator' => new QueryParameter(filter: CampCollaboratorFilter::class),
+            ],
+            extraProperties: [
+                'scoping_filters' => ['camp', 'campCollaborator'],
+            ]
         ),
         new Post(
             denormalizationContext: ['groups' => ['write', 'create']],
@@ -61,10 +71,11 @@ use Symfony\Component\Validator\Constraints as Assert;
     denormalizationContext: ['groups' => ['write']],
     order: ['start']
 )]
-#[ApiFilter(filterClass: SearchFilter::class, properties: ['camp'])]
-#[ApiFilter(filterClass: CampCollaboratorFilter::class)]
 #[ORM\Entity(repositoryClass: PeriodRepository::class)]
 class Period extends BaseEntity implements BelongsToCampInterface {
+    /** Custom cache tag on a period for the numbers of all of its schedule entries. */
+    public const string SCHEDULE_ENTRY_NUMBERS_CACHE_TAG = 'scheduleEntryNumbers';
+
     public const ITEM_NORMALIZATION_CONTEXT = [
         'groups' => ['read', 'Period:Camp', 'Period:Days'],
         'swagger_definition_name' => 'read',
@@ -80,7 +91,7 @@ class Period extends BaseEntity implements BelongsToCampInterface {
     )]
     #[Groups(['read'])]
     #[ORM\OneToMany(targetEntity: Day::class, mappedBy: 'period', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['dayOffset' => 'ASC'])]
+    #[ORM\OrderBy(['dayOffset' => \SortDirection::Ascending])]
     public Collection $days;
 
     /**
@@ -96,7 +107,7 @@ class Period extends BaseEntity implements BelongsToCampInterface {
     )]
     #[Groups(['read'])]
     #[ORM\OneToMany(targetEntity: ScheduleEntry::class, mappedBy: 'period')]
-    #[ORM\OrderBy(['startOffset' => 'ASC', 'left' => 'ASC', 'endOffset' => 'DESC', 'createTime' => 'ASC'])]
+    #[ORM\OrderBy(['startOffset' => \SortDirection::Ascending, 'left' => \SortDirection::Ascending, 'endOffset' => \SortDirection::Descending, 'createTime' => \SortDirection::Ascending])]
     public Collection $scheduleEntries;
 
     /**
@@ -104,7 +115,7 @@ class Period extends BaseEntity implements BelongsToCampInterface {
      * activities.
      */
     #[ORM\OneToMany(targetEntity: MaterialItem::class, mappedBy: 'period')]
-    #[ORM\OrderBy(['article' => 'ASC', 'createTime' => 'ASC'])]
+    #[ORM\OrderBy(['article' => \SortDirection::Ascending, 'createTime' => \SortDirection::Ascending])]
     public Collection $materialItems;
 
     /**
@@ -151,8 +162,8 @@ class Period extends BaseEntity implements BelongsToCampInterface {
         denormalizationContext: [DateTimeNormalizer::FORMAT_KEY => '!Y-m-d']
     )]
     #[Groups(['read', 'write'])]
-    #[ORM\Column(type: 'date')]
-    public ?\DateTimeInterface $start = null;
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+    public ?\DateTimeImmutable $start = null;
 
     /**
      * The (inclusive) day at the end of which the period ends, as an ISO date string. Should
@@ -168,8 +179,23 @@ class Period extends BaseEntity implements BelongsToCampInterface {
         denormalizationContext: [DateTimeNormalizer::FORMAT_KEY => '!Y-m-d']
     )]
     #[Groups(['read', 'write'])]
-    #[ORM\Column(name: '`end`', type: 'date')]
-    public ?\DateTimeInterface $end = null;
+    #[ORM\Column(name: '`end`', type: Types::DATE_IMMUTABLE)]
+    public ?\DateTimeImmutable $end = null;
+
+    /**
+     * The id of the corresponding event date in Hitobito, if this period was created from one.
+     * May only be set when creating a period, and only if the camp is linked to a Hitobito event.
+     */
+    #[Assert\Expression(
+        'value == null or (this.camp != null and this.camp.hitobitoEventId != null)',
+        message: 'hitobitoId may only be set on periods of a camp that is linked to a Hitobito event.'
+    )]
+    #[InputFilter\Trim]
+    #[Assert\Length(max: 255)]
+    #[ApiProperty(example: '5678')]
+    #[Groups(['read', 'create'])]
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    public ?string $hitobitoId = null;
 
     /**
      * If the start date of the period is changing, moveScheduleEntries defines what happens
@@ -369,14 +395,11 @@ class Period extends BaseEntity implements BelongsToCampInterface {
     /**
      * returns the end time of the last day of the period.
      */
-    public function getEndOfLastDay(): ?\DateTime {
+    public function getEndOfLastDay(): ?\DateTimeImmutable {
         if (null === $this->end) {
             return null;
         }
 
-        $endTime = \DateTime::createFromInterface($this->end);
-        $endTime->modify('+1 day');
-
-        return $endTime;
+        return $this->end->modify('+1 day');
     }
 }

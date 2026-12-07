@@ -59,7 +59,6 @@ services:
         decorates: 'api_platform.hal.normalizer.item'
         arguments:
             - '@.inner'
-            - '@api_platform.filter_locator'
             - '@serializer.name_converter.metadata_aware'
             - '@Rize\UriTemplate'
 
@@ -72,6 +71,11 @@ services:
     App\Serializer\Normalizer\CollectionItemsNormalizer:
         decorates: 'api_platform.hal.normalizer.collection'
 
+    App\State\DenormalizationViolationFactory:
+        decorates: 'api_platform.state.denormalization_violation_factory'
+        arguments:
+            - '@.inner'
+
     App\State\ValidationErrorProvider:
         decorates: 'api_platform.validator.state.error_provider'
         arguments:
@@ -80,17 +84,11 @@ services:
             - '@service.translation_to_all_locales'
             - '@serializer.name_converter.metadata_aware'
 
-    App\State\ContentNodeCollectionProvider:
+    App\State\RequireCollectionFilterProvider:
+        decorates: 'api_platform.doctrine.orm.state.collection_provider'
         arguments:
-            - '@api_platform.doctrine.orm.state.collection_provider'
-
-    App\State\ChecklistItemCollectionProvider:
-        arguments:
-            - '@api_platform.doctrine.orm.state.collection_provider'
-
-    App\State\MaterialItemCollectionProvider:
-        arguments:
-            - '@api_platform.doctrine.orm.state.collection_provider'
+            - '@.inner'
+            - '@request_stack'
 
     App\Serializer\SerializerContextBuilder:
         decorates: 'api_platform.serializer.context_builder'
@@ -146,6 +144,23 @@ services:
             - '@lexik_jwt_authentication.handler.authentication_success'
             - '%env(COOKIE_PREFIX)%'
 
+    App\Service\Hitobito\AccessTokenProvider:
+        arguments:
+            - '%env(COOKIE_PREFIX)%'
+            - '%env(HITOBITO_TOKEN_ENCRYPTION_KEY)%'
+            - '%env(bool:COOKIE_SECURE)%'
+
+    App\Controller\HitobitoAPIOAuthController:
+        arguments:
+            - '%env(COOKIE_PREFIX)%'
+            - '%env(FRONTEND_BASE_URL)%'
+            - '%env(csv:HITOBITO_API_OAUTH_SCOPES)%'
+
+    App\Service\Hitobito\ClientProvider:
+        arguments:
+            $pbsmidataBaseUrl: '%env(HITOBITO_PBSMIDATA_API_BASE_URL)%'
+            $useMockClient: false
+
     App\Security\ReCaptcha\ReCaptchaWrapper:
         public: true # necessary to be able to mock ReCaptcha in the container in Api tests
         arguments:
@@ -183,9 +198,9 @@ services:
 
     App\HttpCache\PurgeHttpCacheListener:
         arguments:
-            - '@api_platform.iri_converter'
-            - '@api_platform.resource_class_resolver'
-            - '@api_platform.property_accessor'
+            $iriConverter: '@api_platform.iri_converter'
+            $resourceClassResolver: '@api_platform.resource_class_resolver'
+            $propertyAccessor: '@api_platform.property_accessor'
         tags:
             - { name: doctrine.event_listener, event: preUpdate }
             - { name: doctrine.event_listener, event: onFlush }
@@ -193,6 +208,10 @@ services:
 
     api_platform.http_cache.tag_collector:
         class: App\HttpCache\TagCollector
+
+    App\HttpCache\RelationTagResolver:
+        arguments:
+            $nameConverter: '@serializer.name_converter.metadata_aware'
 
     App\HttpCache\AddCollectionTagsListener:
         tags:
@@ -202,6 +221,15 @@ services:
                   method: onKernelResponse,
                   priority: 12,
               }
+
+    App\HttpCache\CacheableResponseListener:
+        tags:
+            - {
+                  name: kernel.event_listener,
+                  event: kernel.response,
+                  method: onKernelResponse,
+                  priority: 5,
+              } # priority 5, executed after FOSHttpCacheBundle Listeners, which set the defaults
 
     App\HttpCache\CacheControlListener:
         arguments:
@@ -220,10 +248,6 @@ services:
         arguments:
             $apiCacheEnabled: '%env(API_CACHE_ENABLED)%'
             $varnishApiUrl: '%env(VARNISH_API_URL)%'
-
-    App\HttpCache\ResponseTagger:
-        arguments:
-            $matchPath: '%app.httpCache.matchPath%'
 
     # Entity Filter
     App\Doctrine\FilterByCurrentUserExtension:
@@ -279,3 +303,27 @@ services:
     api_platform.cache.metadata.identifier:
         parent: cache.adapter.array
         tags: [cache.pool]
+
+# when running the dev environment (locally) or testing, mock Hitobito client
+
+when@dev:
+    services:
+        _defaults:
+            autowire: true # Automatically injects dependencies in your services.
+            autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+        App\Service\Hitobito\ClientProvider:
+            arguments:
+                $pbsmidataBaseUrl: '%env(HITOBITO_PBSMIDATA_API_BASE_URL)%'
+                $useMockClient: true
+
+when@test:
+    services:
+        _defaults:
+            autowire: true # Automatically injects dependencies in your services.
+            autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+        App\Service\Hitobito\ClientProvider:
+            arguments:
+                $pbsmidataBaseUrl: '%env(HITOBITO_PBSMIDATA_API_BASE_URL)%'
+                $useMockClient: true

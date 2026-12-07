@@ -3,7 +3,6 @@ import {
   bipiUser,
   bruceWayneUser,
   castorUser,
-  felicitySmoakUser,
   grgrCampId,
   loremIpsumCampId,
 } from '@/utils/constants'
@@ -13,10 +12,13 @@ import {
   expectCacheMiss,
   waitForCacheMiss,
   apiGet,
+  apiCheckAccess,
+  purgeCache,
   apiPatch,
   apiPost,
   apiDelete,
   getAuthContext,
+  getCacheInfo,
 } from '@/utils/helpers'
 import collectionResponse from '@/test-data/httpCache/categories_collection.json'
 
@@ -26,102 +28,116 @@ const collectionXKeys =
   /* campCollaboration for bipiUser */
   'b0bdb7202a9d ' +
   /* Category ES */
-  'ebfd46a1c181 ebfd46a1c181#camp ebfd46a1c181#preferredContentTypes ebfd46a1c181#rootContentNode ebfd46a1c181#embeddedPreferredContentTypes ebfd46a1c181#emptyContentNodesForIriGeneration ' +
+  'ebfd46a1c181 ebfd46a1c181#preferredContentTypes ' +
   /* Category LA */
-  '1a869b162875 1a869b162875#camp 1a869b162875#preferredContentTypes 1a869b162875#rootContentNode f17470519474 1a0f84e322c8 3ef17bd1df72 4f0c657fecef a4211c112939 44dcc7493c65 cfccaecd4bad 318e064ea0c9 1a869b162875#embeddedPreferredContentTypes 1a869b162875#emptyContentNodesForIriGeneration ' +
+  '1a869b162875 1a869b162875#preferredContentTypes f17470519474 1a0f84e322c8 3ef17bd1df72 4f0c657fecef a4211c112939 44dcc7493c65 cfccaecd4bad 318e064ea0c9 ' +
   /* Category LP */
-  'dfa531302823 dfa531302823#camp dfa531302823#preferredContentTypes dfa531302823#rootContentNode dfa531302823#embeddedPreferredContentTypes dfa531302823#emptyContentNodesForIriGeneration ' +
+  'dfa531302823 dfa531302823#preferredContentTypes ' +
   /* Category LS */
-  'a023e85227ac a023e85227ac#camp a023e85227ac#preferredContentTypes a023e85227ac#rootContentNode a023e85227ac#embeddedPreferredContentTypes a023e85227ac#emptyContentNodesForIriGeneration ' +
+  'a023e85227ac a023e85227ac#preferredContentTypes ' +
   /* collection URI (for detecting addition of new categories) */
   '/api/camps/3c79b99ab424/categories'
 
-test.describe('cache test: /camps/{campId}/categories', { tag: '@mature' }, () => {
+test.describe('cache test: /camps/{campId}/categories', () => {
   test.describe.configure({ mode: 'serial' })
 
-  test('caches /camps/{campId}/categories separately for each login', async () => {
-    const uri = `/api/camps/${grgrCampId}/categories`
+  test.beforeEach(purgeCache)
 
-    const bipiApi = await getAuthContext(bipiUser)
+  test(
+    'caches /camps/{campId}/categories separately for each login',
+    { tag: '@mature' },
+    async () => {
+      const uri = `/api/camps/${grgrCampId}/categories`
 
-    // first request is a cache miss
-    const res1 = await apiGet(bipiApi, uri)
-    const headers = res1.headers()
-    expect(headers['xkey']).toBe(collectionXKeys)
-    expect(headers['x-cache']).toBe('MISS')
-    expect(await res1.json()).toEqual(collectionResponse)
+      const bipiApi = await getAuthContext(bipiUser)
 
-    // second request is a cache hit
-    await expectCacheHit(bipiApi, uri)
+      // first request is a cache miss
+      const res1 = await apiGet(bipiApi, uri)
+      const headers = res1.headers()
+      expect(headers['xkey']).toBe(collectionXKeys)
+      expect(headers['x-cache']).toBe('MISS')
+      expect(await res1.json()).toEqual(collectionResponse)
 
-    // request with a new user is a cache miss
-    const castorApi = await getAuthContext(castorUser)
-    await expectCacheMiss(castorApi, uri)
-  })
+      // second request is a cache hit
+      await expectCacheHit(bipiApi, uri)
 
-  test('invalidates /camps/{campId}/categories for all users on category patch', async () => {
-    const uri = `/api/camps/${loremIpsumCampId}/categories`
+      // request with another user with access is a cache miss, as the response is cached per user
+      const castorApi = await getAuthContext(castorUser)
+      await expectCacheMiss(castorApi, uri)
+      await expectCacheHit(castorApi, uri)
 
-    // bring data into defined state
-    const bruceApi = await getAuthContext(bruceWayneUser)
-    const felicityApi = await getAuthContext(felicitySmoakUser)
-    await apiPatch(bruceApi, '/api/categories/c5e1bc565094', {
-      name: 'old_name',
-    })
+      // a user without access to the camp does not get a cached response
+      const outsiderApi = await getAuthContext(bruceWayneUser)
+      expect(await getCacheInfo(outsiderApi, uri)).toMatchObject({
+        status: 404,
+        cache: 'PASS',
+      })
+    }
+  )
 
-    // warm up cache (bruce)
-    await apiGet(bruceApi, uri)
-    await expectCacheHit(bruceApi, uri)
+  test(
+    'invalidates /camps/{campId}/categories on category patch',
+    { tag: '@mature' },
+    async () => {
+      const uri = `/api/camps/${loremIpsumCampId}/categories`
 
-    // warm up cache (felicity)
-    await apiGet(felicityApi, uri)
-    await expectCacheHit(felicityApi, uri)
+      // bring data into defined state
+      const bruceApi = await getAuthContext(bruceWayneUser)
+      await apiPatch(bruceApi, '/api/categories/c5e1bc565094', {
+        name: 'old_name',
+      })
 
-    // touch category (bruce)
-    await apiPatch(bruceApi, '/api/categories/c5e1bc565094', {
-      name: 'new_name',
-    })
+      // warm up cache
+      await apiGet(bruceApi, uri)
+      await expectCacheHit(bruceApi, uri)
 
-    // ensure cache was invalidated
-    await waitForCacheMiss(felicityApi, uri)
-    await expectCacheHit(felicityApi, uri)
+      // touch category
+      await apiPatch(bruceApi, '/api/categories/c5e1bc565094', {
+        name: 'new_name',
+      })
 
-    await expectCacheMiss(bruceApi, uri)
-  })
+      // ensure cache was invalidated
+      await waitForCacheMiss(bruceApi, uri)
+      await expectCacheHit(bruceApi, uri)
+    }
+  )
 
-  test('invalidates /camps/{campId}/categories for new category', async () => {
-    const uri = `/api/camps/${grgrCampId}/categories`
-    const bipiApi = await getAuthContext(bipiUser)
+  test(
+    'invalidates /camps/{campId}/categories for new category',
+    { tag: '@mature' },
+    async () => {
+      const uri = `/api/camps/${grgrCampId}/categories`
+      const bipiApi = await getAuthContext(bipiUser)
 
-    // warm up cache
-    await apiGet(bipiApi, uri)
-    await expectCacheHit(bipiApi, uri)
+      // warm up cache
+      await apiGet(bipiApi, uri)
+      await expectCacheHit(bipiApi, uri)
 
-    // add new category to camp
-    const postRes = await apiPost(bipiApi, '/api/categories', {
-      camp: `/api/camps/${grgrCampId}`,
-      short: 'new',
-      name: 'new Category',
-      color: '#000000',
-      numberingStyle: '1',
-    })
-    const body = await postRes.json()
-    const newContentNodeUri = body._links.self.href
+      // add new category to camp
+      const postRes = await apiPost(bipiApi, '/api/categories', {
+        camp: `/api/camps/${grgrCampId}`,
+        short: 'new',
+        name: 'new Category',
+        color: '#000000',
+        numberingStyle: '1',
+      })
+      const body = await postRes.json()
+      const newContentNodeUri = body._links.self.href
 
-    // ensure cache was invalidated
-    await waitForCacheMiss(bipiApi, uri)
-    await expectCacheHit(bipiApi, uri)
+      // ensure cache was invalidated
+      await waitForCacheMiss(bipiApi, uri)
+      await expectCacheHit(bipiApi, uri)
 
-    // delete newly created contentNode
-    await apiDelete(bipiApi, newContentNodeUri)
+      // delete newly created contentNode
+      await apiDelete(bipiApi, newContentNodeUri)
 
-    // ensure cache was invalidated
-    await waitForCacheMiss(bipiApi, uri)
-    await expectCacheHit(bipiApi, uri)
-  })
+      // ensure cache was invalidated
+      await waitForCacheMiss(bipiApi, uri)
+      await expectCacheHit(bipiApi, uri)
+    }
+  )
 
-  // eslint-disable-next-line playwright/no-skipped-test
-  test.skip('invalidates cached data when user leaves a camp', async ({ browser }) => {
+  test('invalidates cached data when user leaves a camp', async ({ browser }) => {
     const castorContext = await browser.newContext()
     const bipiContext = await browser.newContext()
     const castorPage = await castorContext.newPage()
@@ -139,7 +155,7 @@ test.describe('cache test: /camps/{campId}/categories', { tag: '@mature' }, () =
 
     // deactivate Castor
     await bipiPage.goto(`/camps/${grgrCampId}/GRGR/admin/collaborators`)
-    await bipiPage.locator('.v-list-item__title', { hasText: 'Castor' }).click()
+    await bipiPage.locator('.v-list-item-title', { hasText: 'Castor' }).click()
     await bipiPage.getByRole('button', { name: 'Deaktivieren' }).first().click()
     await Promise.all([
       bipiPage.waitForResponse(
@@ -156,12 +172,16 @@ test.describe('cache test: /camps/{campId}/categories', { tag: '@mature' }, () =
     // ensure cache was invalidated
     const notFoundRes = await apiGet(castorApi, uri)
     expect(notFoundRes.status()).toBe(404)
+    expect(notFoundRes.headers()['x-cache']).toBe('PASS')
+    const accessRes = await apiCheckAccess(castorApi, `/api/camps/${grgrCampId}`)
+    expect(accessRes.status()).toBe(404)
 
     // delete old emails
-    await apiDelete(bipiApi, '/mail/email/all')
+    const deleteMailsRes = await bipiApi.delete('/mail/api/email/all')
+    expect(deleteMailsRes.status()).toBe(200)
 
     // invite Castor
-    await bipiPage.locator('.v-list-item__title', { hasText: 'Castor' }).click()
+    await bipiPage.locator('.v-list-item-title', { hasText: 'Castor' }).click()
     await Promise.all([
       bipiPage.waitForResponse(
         (res) =>
@@ -172,9 +192,24 @@ test.describe('cache test: /camps/{campId}/categories', { tag: '@mature' }, () =
     ])
 
     // accept invitation as Castor
-    const emailRes = await castorApi.get('/mail/email')
-    const emails = await emailRes.json()
-    const emailHtmlContent = emails[0].html
+    let emailHtmlContent = ''
+    await expect
+      .poll(
+        async () => {
+          const emailRes = await castorApi.get('/mail/api/email')
+          const emails = (await emailRes.json()) as Array<{
+            to: Array<{ address: string }>
+            html: string
+          }>
+          const castorEmails = emails.filter((email) =>
+            email.to.some((recipient) => recipient.address === castorUser)
+          )
+          emailHtmlContent = castorEmails.at(-1)?.html ?? ''
+          return emailHtmlContent
+        },
+        { timeout: 10000 }
+      )
+      .toBeTruthy()
     await castorPage.setContent(emailHtmlContent)
     const [newPage] = await Promise.all([
       castorContext.waitForEvent('page'),
@@ -193,7 +228,7 @@ test.describe('cache test: /camps/{campId}/categories', { tag: '@mature' }, () =
     await expect(newPage.locator('body')).toContainText('GRGR')
   })
 
-  test.describe('invalidates /camps/{campId}/categories', () => {
+  test.describe('invalidates /camps/{campId}/categories', { tag: '@mature' }, () => {
     // @ts-expect-error we can type this later
     let categoryBefore
     let bipiApi: APIRequestContext
@@ -227,7 +262,7 @@ test.describe('cache test: /camps/{campId}/categories', { tag: '@mature' }, () =
       expect(res.status()).toBe(200)
     })
 
-    test('when preferredContentTypes are removed', async () => {
+    test('when preferredContentTypes are removed', { tag: '@mature' }, async () => {
       const uri = `/api/camps/${grgrCampId}/categories`
 
       // warm up cache
@@ -244,7 +279,7 @@ test.describe('cache test: /camps/{campId}/categories', { tag: '@mature' }, () =
       await expectCacheHit(bipiApi, uri)
     })
 
-    test('when preferredContentType is added', async () => {
+    test('when preferredContentType is added', { tag: '@mature' }, async () => {
       const uri = `/api/camps/${grgrCampId}/categories`
 
       // warm up cache

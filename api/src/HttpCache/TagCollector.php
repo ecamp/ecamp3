@@ -15,9 +15,10 @@ use App\Entity\HasId;
  * @author Urban Suppiger <urban@suppiger.net>
  */
 class TagCollector implements TagCollectorInterface {
-    public const IRI_RELATION_DELIMITER = '#';
-
-    public function __construct(private readonly ResponseTagger $responseTagger) {}
+    public function __construct(
+        private readonly ResponseTagger $responseTagger,
+        private readonly RelationTagResolver $relationTagResolver,
+    ) {}
 
     /**
      * Collect cache tags for cache invalidation.
@@ -37,7 +38,7 @@ class TagCollector implements TagCollectorInterface {
         }
 
         if (isset($context['property_metadata'])) {
-            $this->addCacheTagsForRelation($context, $iri, $context['property_metadata']);
+            $this->addCacheTagForRelation($context, $iri);
 
             return;
         }
@@ -59,18 +60,16 @@ class TagCollector implements TagCollectorInterface {
         $this->responseTagger->addTags([$iri]);
     }
 
-    private function addCacheTagsForRelation(array $context, string $iri, ApiProperty $propertyMetadata): void {
-        if (isset($propertyMetadata->getExtraProperties()['cacheDependencies'])) {
-            foreach ($propertyMetadata->getExtraProperties()['cacheDependencies'] as $dependency) {
-                $cacheTag = $iri.PurgeHttpCacheListener::IRI_RELATION_DELIMITER.$dependency;
-                $this->responseTagger->addTags([$cacheTag]);
-            }
-
+    private function addCacheTagForRelation(array $context, string $iri): void {
+        $object = $context['object'] ?? null;
+        if (!$object) {
             return;
         }
 
-        $cacheTag = $iri.PurgeHttpCacheListener::IRI_RELATION_DELIMITER.$context['api_attribute'];
-        $this->responseTagger->addTags([$cacheTag]);
+        $tag = $this->relationTagResolver->createRelationTag($iri, $object::class, $context['api_attribute']);
+        if (null !== $tag) {
+            $this->responseTagger->addTags([$tag]);
+        }
     }
 
     /**

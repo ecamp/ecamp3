@@ -18,11 +18,17 @@ spec:
       labels:
         {{- include "api.selectorLabels" . | nindent 8 }}
     spec:
+      automountServiceAccountToken: false
       restartPolicy: Never
       containers:
         - name: db-migrate-job
           {{ template "api.container" . }}
           command: ["migrate-database"]
+          resources:
+            requests:
+              memory: 256Mi
+            limits:
+              memory: 1Gi
       volumes:
       - name: php-socket
         emptyDir: {}

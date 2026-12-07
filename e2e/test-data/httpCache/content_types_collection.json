@@ -26,6 +26,12 @@
         "href": "/api/content_types/4f0c657fecef"
       },
       {
+        "href": "/api/content_types/bd916d78ceea"
+      },
+      {
+        "href": "/api/content_types/3656a8e17c4c"
+      },
+      {
         "href": "/api/content_types/a4211c112939"
       },
       {
@@ -36,10 +42,16 @@
       },
       {
         "href": "/api/content_types/318e064ea0c9"
+      },
+      {
+        "href": "/api/content_types/c9a61096ef01"
+      },
+      {
+        "href": "/api/content_types/e87751a6291b"
       }
     ]
   },
-  "totalItems": 11,
+  "totalItems": 15,
   "_embedded": {
     "items": [
       {
@@ -136,6 +148,32 @@
       {
         "_links": {
           "self": {
+            "href": "/api/content_types/bd916d78ceea"
+          },
+          "contentNodes": {
+            "href": "/api/content_node/multi_selects?contentType=%2Fapi%2Fcontent_types%2Fbd916d78ceea"
+          }
+        },
+        "name": "PBSMethods",
+        "active": true,
+        "id": "bd916d78ceea"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "/api/content_types/3656a8e17c4c"
+          },
+          "contentNodes": {
+            "href": "/api/content_node/multi_selects?contentType=%2Fapi%2Fcontent_types%2F3656a8e17c4c"
+          }
+        },
+        "name": "PBSRelations",
+        "active": true,
+        "id": "3656a8e17c4c"
+      },
+      {
+        "_links": {
+          "self": {
             "href": "/api/content_types/a4211c112939"
           },
           "contentNodes": {
@@ -184,6 +222,32 @@
         "name": "Storycontext",
         "active": true,
         "id": "318e064ea0c9"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "/api/content_types/c9a61096ef01"
+          },
+          "contentNodes": {
+            "href": "/api/content_node/multi_selects?contentType=%2Fapi%2Fcontent_types%2Fc9a61096ef01"
+          }
+        },
+        "name": "YSActivityCharacteristics",
+        "active": true,
+        "id": "c9a61096ef01"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "/api/content_types/e87751a6291b"
+          },
+          "contentNodes": {
+            "href": "/api/content_node/no_datas?contentType=%2Fapi%2Fcontent_types%2Fe87751a6291b"
+          }
+        },
+        "name": "YSPhysicalActivityDuration",
+        "active": true,
+        "id": "e87751a6291b"
       }
     ]
   }

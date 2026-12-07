@@ -55,9 +55,6 @@
     "doctrine/collections": {
         "version": "1.6.7"
     },
-    "doctrine/common": {
-        "version": "3.1.2"
-    },
     "doctrine/data-fixtures": {
         "version": "1.5.0"
     },
@@ -656,9 +653,6 @@
     },
     "symfony/polyfill-intl-idn": {
         "version": "v1.23.0"
-    },
-    "symfony/polyfill-uuid": {
-        "version": "v1.25.0"
     },
     "symfony/process": {
         "version": "v5.2.4"

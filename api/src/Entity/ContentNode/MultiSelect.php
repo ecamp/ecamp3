@@ -2,6 +2,7 @@
 
 namespace App\Entity\ContentNode;
 
+use ApiPlatform\Doctrine\Orm\Filter\IriFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -9,11 +10,14 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\QueryParameter;
+use App\Doctrine\Filter\ContentNodeCampFilter;
+use App\Doctrine\Filter\ContentNodeIsRootFilter;
+use App\Doctrine\Filter\ContentNodePeriodFilter;
 use App\Entity\ContentNode;
 use App\Repository\MultiSelectRepository;
 use App\State\ContentNode\ContentNodePersistProcessor;
 use App\State\ContentNode\MultiSelectCreateProcessor;
-use App\State\ContentNodeCollectionProvider;
 use App\Validator\AssertJsonSchema;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -36,7 +40,16 @@ use Symfony\Component\Validator\Constraints as Assert;
         ),
         new GetCollection(
             security: 'is_authenticated()',
-            provider: ContentNodeCollectionProvider::class
+            parameters: [
+                'contentType' => new QueryParameter(filter: new IriFilter()),
+                'root' => new QueryParameter(filter: new IriFilter()),
+                'camp' => new QueryParameter(filter: ContentNodeCampFilter::class),
+                'period' => new QueryParameter(filter: ContentNodePeriodFilter::class),
+                'isRoot' => new QueryParameter(filter: new ContentNodeIsRootFilter()),
+            ],
+            extraProperties: [
+                'scoping_filters' => ['root', 'camp', 'period'],
+            ]
         ),
         new Post(
             denormalizationContext: ['groups' => ['write', 'create']],

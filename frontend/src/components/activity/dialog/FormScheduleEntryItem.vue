@@ -48,8 +48,9 @@
         }"
       >
         <template #item="{ item }">
-          <span class="tabular-nums">{{ item.label }}</span
-          >&nbsp;<span class="opacity-60">({{ item.duration }})</span>
+          <span class="tabular-nums">{{ item.label }}</span>&nbsp;<span class="opacity-60"
+            >({{ item.duration }})</span
+          >
         </template>
       </e-time-dropdown>
     </div>
@@ -86,7 +87,7 @@
   </div>
 </template>
 <script>
-import dayjs from '@/common/helpers/dayjs.js'
+import dayjs from '@/helpers/dayjs.js'
 
 import ButtonDelete from '@/components/buttons/ButtonDelete.vue'
 import { dateHelperUTCFormatted } from '@/mixins/dateHelperUTCFormatted.js'

@@ -1,13 +1,13 @@
 <template>
   <div class="px-md-4 flex-grow-1 d-flex flex-column justify-content-between">
     <e-select
+      v-if="periods.length !== 1"
       v-model="options.periods"
       path="periods"
       :items="periods"
       :label="$t('print.config.periods')"
       multiple
-      :variant="periods.length === 1 ? 'plain' : 'underlined'"
-      :readonly="periods.length === 1"
+      variant="underlined"
       @update:model-value="$emit('update:modelValue', modelValue)"
     />
     <div class="flex-grow-1"></div>
@@ -23,7 +23,7 @@
 
 <script>
 import DialogScheduleEntryFilter from './DialogScheduleEntryFilter.vue'
-import { filterMatchScheduleEntry } from '@/common/helpers/filterMatchScheduleEntry.js'
+import { filterMatchScheduleEntry } from '@/helpers/filterMatchScheduleEntry.js'
 import repairFilterConfig from '../../program/repairFilterConfig.js'
 
 export default {

@@ -168,6 +168,10 @@ export default {
       type: Boolean,
       default: true,
     },
+    autofocus: {
+      type: [Boolean, String, Number],
+      default: false,
+    },
   },
   emits: ['tiptapUpdate', 'focus', 'blur'],
   data() {
@@ -210,6 +214,7 @@ export default {
         onFocus: (e) => this.$emit('focus', e),
         onBlur: (e) => this.$emit('blur', e),
         editable: this.editable,
+        autofocus: this.autofocus,
       }),
       placeholderExtension: placeholder,
       regex: {
@@ -263,21 +268,11 @@ export default {
       },
     }
   },
-  computed: {
-    html() {
-      // Replace some Tags, to be compatible with backend HTMLPurifier
-      return this.editor
-        .getHTML()
-        .replace(this.regex.emptyParagraph, '')
-        .replace(this.regex.lineBreak1, '<br />')
-        .replace(this.regex.lineBreak2, '<br />')
-    },
-  },
   watch: {
     modelValue(val) {
       // Be careful to only use setContent when absolutely necessary, because it resets the user's cursor to the end
       // of the input field
-      if (val !== this.html && !isSillyThingThatHappensWithTipTap(val)) {
+      if (val !== this.getHtml() && !isSillyThingThatHappensWithTipTap(val)) {
         // we do not want to trigger onUpdate when modelValue is updated from outside
         this.editor.commands.setContent(val, { emitUpdate: false })
       }
@@ -304,8 +299,16 @@ export default {
     focus() {
       this.editor.commands.focus()
     },
+    getHtml() {
+      // Replace some Tags, to be compatible with backend HTMLPurifier
+      return this.editor
+        .getHTML()
+        .replace(this.regex.emptyParagraph, '')
+        .replace(this.regex.lineBreak1, '<br />')
+        .replace(this.regex.lineBreak2, '<br />')
+    },
     onUpdate() {
-      this.$emit('tiptapUpdate', this.html)
+      this.$emit('tiptapUpdate', this.getHtml())
     },
     specialKeyListeners(event) {
       this.hoverCursor = event.metaKey || event.ctrlKey
@@ -377,6 +380,7 @@ div.editor:deep(.editor__content .ProseMirror) {
   color: rgba(0, 0, 0, 0.87);
   line-height: 1.5;
   overflow-wrap: anywhere;
+  font-feature-settings: inherit;
 }
 
 .v-theme--light.v-input--is-disabled div.editor:deep(.editor__content .ProseMirror) {

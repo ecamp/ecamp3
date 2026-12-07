@@ -2,6 +2,7 @@
 
 namespace App\Entity\ContentNode;
 
+use ApiPlatform\Doctrine\Orm\Filter\IriFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -9,12 +10,15 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\QueryParameter;
+use App\Doctrine\Filter\ContentNodeCampFilter;
+use App\Doctrine\Filter\ContentNodeIsRootFilter;
+use App\Doctrine\Filter\ContentNodePeriodFilter;
 use App\Entity\Checklist;
 use App\Entity\ChecklistItem;
 use App\Entity\ContentNode;
 use App\Repository\ChecklistNodeRepository;
 use App\State\ContentNode\ChecklistNodePersistProcessor;
-use App\State\ContentNodeCollectionProvider;
 use App\Util\EntityMap;
 use App\Validator\ChecklistItem\AssertBelongsToSameCamp;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -39,7 +43,16 @@ use Symfony\Component\Serializer\Attribute\Groups;
         ),
         new GetCollection(
             security: 'is_authenticated()',
-            provider: ContentNodeCollectionProvider::class
+            parameters: [
+                'contentType' => new QueryParameter(filter: new IriFilter()),
+                'root' => new QueryParameter(filter: new IriFilter()),
+                'camp' => new QueryParameter(filter: ContentNodeCampFilter::class),
+                'period' => new QueryParameter(filter: ContentNodePeriodFilter::class),
+                'isRoot' => new QueryParameter(filter: new ContentNodeIsRootFilter()),
+            ],
+            extraProperties: [
+                'scoping_filters' => ['root', 'camp', 'period'],
+            ]
         ),
         new Post(
             denormalizationContext: ['groups' => ['write', 'create']],
@@ -66,7 +79,7 @@ class ChecklistNode extends ContentNode {
     #[ORM\JoinTable(name: 'checklistnode_checklistitem')]
     #[ORM\JoinColumn(name: 'checklistnode_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     #[ORM\InverseJoinColumn(name: 'checklistitem_id', referencedColumnName: 'id', onDelete: 'RESTRICT')]
-    #[ORM\OrderBy(['position' => 'ASC'])]
+    #[ORM\OrderBy(['position' => \SortDirection::Ascending, 'id' => \SortDirection::Ascending])]
     public Collection $checklistItems;
 
     #[AssertBelongsToSameCamp(groups: ['update'])]

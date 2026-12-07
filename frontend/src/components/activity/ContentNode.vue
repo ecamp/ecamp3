@@ -17,26 +17,32 @@ import ColumnLayout from './content/ColumnLayout.vue'
 import ResponsiveLayout from './content/ResponsiveLayout.vue'
 import Notes from './content/Notes.vue'
 import Material from './content/Material.vue'
-import LAThematicArea from './content/LAThematicArea.vue'
+import LocalizedMultiSelect from './content/LocalizedMultiSelect.vue'
+import YSActivityCharacteristics from './content/YSActivityCharacteristics.vue'
 import LearningObjectives from './content/LearningObjectives.vue'
 import LearningTopics from './content/LearningTopics.vue'
 import SafetyConsiderations from './content/SafetyConsiderations.vue'
 import Storyboard from './content/Storyboard.vue'
 import Storycontext from './content/Storycontext.vue'
 import Checklist from './content/Checklist.vue'
+import YSPhysicalActivityDuration from './content/YSPhysicalActivityDuration.vue'
 
 const contentNodeComponents = {
   ColumnLayout,
   ResponsiveLayout,
   Notes,
   Material,
-  LAThematicArea,
+  LAThematicArea: LocalizedMultiSelect,
+  PBSMethods: LocalizedMultiSelect,
+  PBSRelations: LocalizedMultiSelect,
+  YSActivityCharacteristics,
   LearningObjectives,
   LearningTopics,
   SafetyConsiderations,
   Storyboard,
   Storycontext,
   Checklist,
+  YSPhysicalActivityDuration,
 }
 
 export default {

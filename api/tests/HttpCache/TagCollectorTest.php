@@ -4,6 +4,7 @@ namespace App\Tests\HttpCache;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Serializer\TagCollectorInterface;
+use App\HttpCache\RelationTagResolver;
 use App\HttpCache\ResponseTagger;
 use App\HttpCache\TagCollector;
 use App\Tests\HttpCache\Entity\Dummy;
@@ -11,7 +12,6 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
-use function PHPUnit\Framework\exactly;
 use function PHPUnit\Framework\never;
 use function PHPUnit\Framework\once;
 
@@ -22,11 +22,16 @@ use function PHPUnit\Framework\once;
 class TagCollectorTest extends TestCase {
     private TagCollectorInterface $tagCollector;
     private MockObject&ResponseTagger $responseTagger;
+    private MockObject&RelationTagResolver $relationTagResolver;
 
     protected function setUp(): void {
         // given
         $this->responseTagger = $this->createMock(ResponseTagger::class);
-        $this->tagCollector = new TagCollector($this->responseTagger);
+        $this->relationTagResolver = $this->createMock(RelationTagResolver::class);
+        $this->relationTagResolver->method('createRelationTag')->willReturnCallback(
+            fn (string $id, string $class, string $property) => $id.'#'.$property
+        );
+        $this->tagCollector = new TagCollector($this->responseTagger, $this->relationTagResolver);
     }
 
     public function testNoTagForEmptyContext() {
@@ -89,40 +94,27 @@ class TagCollectorTest extends TestCase {
         ]);
     }
 
-    public function testWithExtraCacheDependency() {
+    public function testNoTagForRelationNotTagged() {
         // given
         $object = new Dummy();
         $object->setId('123');
+        $relationTagResolver = $this->createMock(RelationTagResolver::class);
+        $relationTagResolver->expects($this->once())->method('createRelationTag')->with('123', Dummy::class, 'propertyName')->willReturn(null);
+        $tagCollector = new TagCollector($this->responseTagger, $relationTagResolver);
 
         // then
-        $seen = [];
         $this->responseTagger
-            ->expects(exactly(2))
+            ->expects(never())
             ->method('addTags')
-            ->willReturnCallback(function (array $tags) use (&$seen) {
-                $valid = $tags === ['123#PROPERTY_NAME'] || $tags === ['123#OTHER_DEPENDENCY'];
-                if ($valid) {
-                    $seen[] = $tags[0];
-                }
-
-                return $valid;
-            })
         ;
 
         // when
-        $this->tagCollector->collect([
+        $tagCollector->collect([
             'iri' => '/dummy/123',
             'object' => $object,
-            'property_metadata' => new ApiProperty(
-                extraProperties: [
-                    'cacheDependencies' => ['PROPERTY_NAME', 'OTHER_DEPENDENCY'],
-                ]
-            ),
+            'property_metadata' => new ApiProperty(),
             'api_attribute' => 'propertyName',
         ]);
-
-        $this->assertContains('123#PROPERTY_NAME', $seen);
-        $this->assertContains('123#OTHER_DEPENDENCY', $seen);
     }
 
     public function testNoTagForHalLinks() {

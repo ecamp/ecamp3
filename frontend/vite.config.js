@@ -41,7 +41,7 @@ const plugins = [
     autoImport: {
       labs: true,
     },
-    styles: { configFile: 'src/scss/settings.scss' },
+    styles: process.env.VITEST ? 'none' : { configFile: 'src/scss/settings.scss' },
   }),
 ]
 const sentryAuthToken = process.env.SENTRY_AUTH_TOKEN
@@ -81,7 +81,6 @@ export default defineConfig(({ mode }) => ({
       '@leeoniya/ufuzzy',
       '@react-pdf/font',
       '@react-pdf/layout',
-      '@react-pdf/pdfkit',
       '@react-pdf/primitives',
       '@react-pdf/render',
       '@sentry/browser',
@@ -96,17 +95,6 @@ export default defineConfig(({ mode }) => ({
       '@zxcvbn-ts/language-it',
       'colorjs.io',
       'comlink',
-      'core-js/modules/es.array.concat.js',
-      'core-js/modules/es.array.find.js',
-      'core-js/modules/es.array.push.js',
-      'core-js/modules/es.array.slice.js',
-      'core-js/modules/es.array.splice.js',
-      'core-js/modules/es.function.name.js',
-      'core-js/modules/es.object.to-string.js',
-      'core-js/modules/es.regexp.exec.js',
-      'core-js/modules/es.regexp.test.js',
-      'core-js/modules/es.symbol.description.js',
-      'core-js/modules/es.symbol.js',
       'dayjs',
       'dayjs/locale/de',
       'dayjs/locale/de-ch',
@@ -121,6 +109,7 @@ export default defineConfig(({ mode }) => ({
       'dayjs/plugin/utc',
       'file-saver',
       'linkify-it',
+      'pdfkit',
       'runes',
       'vee-validate',
       'vite-plugin-comlink/symbol',
@@ -143,27 +132,34 @@ export default defineConfig(({ mode }) => ({
       // webpack alias @ (import in Vue files)
       {
         find: '~@',
-        replacement: path.resolve(__dirname, 'src'),
+        replacement: path.resolve(import.meta.dirname, 'src'),
       },
       {
         find: '@',
-        replacement: path.resolve(__dirname, 'src'),
+        replacement: path.resolve(import.meta.dirname, 'src'),
       },
 
       // individual webpack aliases for ~ (node modules)
       {
         find: '~@mdi',
-        replacement: path.resolve(__dirname, 'node_modules', '@mdi'),
+        replacement: path.resolve(import.meta.dirname, 'node_modules', '@mdi'),
       },
       {
         find: '~inter-ui',
-        replacement: path.resolve(__dirname, 'node_modules', 'inter-ui'),
+        replacement: path.resolve(import.meta.dirname, 'node_modules', 'inter-ui'),
+      },
+      {
+        find: /^vue$/,
+        replacement: path.resolve(
+          import.meta.dirname,
+          'node_modules/vue/dist/vue.runtime.esm-bundler.js'
+        ),
       },
 
       // find dayjs from commons
       {
         find: 'dayjs',
-        replacement: path.resolve(__dirname, 'node_modules', 'dayjs'),
+        replacement: path.resolve(import.meta.dirname, 'node_modules', 'dayjs'),
       },
     ],
     preserveSymlinks: true,

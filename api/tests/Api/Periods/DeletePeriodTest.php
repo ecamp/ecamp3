@@ -74,6 +74,44 @@ class DeletePeriodTest extends ECampApiTestCase {
         $this->assertNull($this->getEntityManager()->getRepository(Period::class)->find($period->getId()));
     }
 
+    public function testDeletePeriodPurgesCacheTags() {
+        $client = static::createClientWithCredentials();
+        $cacheManager = $this->mockCacheManager();
+
+        $period = static::getFixture('period1');
+        $client->request('DELETE', '/periods/'.$period->getId());
+
+        $this->assertResponseStatusCodeSame(204);
+
+        $camp = static::getFixture('camp1');
+        $campCollaboration = static::getFixture('campCollaboration1manager');
+        $day1 = static::getFixture('day1period1');
+        $day2 = static::getFixture('day2period1');
+        $day3 = static::getFixture('day3period1');
+        $dayResponsible1 = static::getFixture('dayResponsible1');
+        $dayResponsible2 = static::getFixture('dayResponsible1day2period1');
+        self::assertEqualsCanonicalizing([
+            '/periods',
+            '/days',
+            '/day_responsibles',
+            '/periods/'.$period->getId().'/days',
+            '/days/'.$day1->getId().'/day_responsibles',
+            '/days/'.$day2->getId().'/day_responsibles',
+            $period->getId(),
+            $period->getId().'#days',
+            $camp->getId().'#periods',
+            $camp->getId().'^dayNumbers',
+            $campCollaboration->getId().'#dayResponsibles',
+            $day1->getId(),
+            $day1->getId().'#dayResponsibles',
+            $day2->getId(),
+            $day2->getId().'#dayResponsibles',
+            $day3->getId(),
+            $dayResponsible1->getId(),
+            $dayResponsible2->getId(),
+        ], $cacheManager->getInvalidatedTags());
+    }
+
     public function testDeletePeriodFromCampPrototypeIsDeniedForUnrelatedUser() {
         $period = static::getFixture('period1campPrototype');
         static::createClientWithCredentials()->request('DELETE', '/periods/'.$period->getId());

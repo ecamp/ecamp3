@@ -1,24 +1,45 @@
 <template>
-  <div class="px-md-4 flex-grow-1 d-flex flex-column justify-content-between">
+  <div class="px-md-4 flex-grow-1 d-flex flex-column ga-2 justify-content-between">
     <e-select
+      v-if="periods.length !== 1"
       v-model="options.periods"
       :label="$t('print.config.periods')"
       :items="periods"
       path="periods"
       multiple
-      :variant="periods.length === 1 ? 'plain' : 'underlined'"
-      :readonly="periods.length === 1"
-      @update:model-value="$emit('update:modelValue', modelValue)"
-    />
-    <e-select
-      v-model="options.orientation"
-      :label="$t('components.print.config.picassoConfig.orientation')"
-      :items="orientations"
-      path="orientation"
       variant="underlined"
       @update:model-value="$emit('update:modelValue', modelValue)"
     />
-    <div class="flex-grow-1"></div>
+    <div class="d-flex gap-x-4 flex-column flex-md-row align-md-baseline flex-wrap">
+      <e-select
+        v-if="!hideOrientation"
+        v-model="options.orientation"
+        :label="$t('components.print.config.picassoConfig.orientation')"
+        :items="orientations"
+        path="orientation"
+        variant="underlined"
+        class="flex-grow-1"
+        @update:model-value="$emit('update:modelValue', modelValue)"
+      />
+      <e-select
+        v-model="options.responsibles"
+        :label="$t('components.print.config.picassoConfig.responsibles')"
+        :items="responsiblesDisplays"
+        path="responsibles"
+        variant="underlined"
+        class="flex-grow-1 mt-0"
+        @update:model-value="$emit('update:modelValue', modelValue)"
+      />
+    </div>
+    <e-checkbox
+      v-if="hasYSPhysicalActivityDuration"
+      v-model="options.showYSPhysicalActivityDuration"
+      path="showYSPhysicalActivityDuration"
+      input-class="ml-n2"
+      density="comfortable"
+      :label="$t('entity.scheduleEntry.fields.ysPhysicalActivityDuration')"
+      @update:model-value="$emit('update:modelValue', modelValue)"
+    />
     <DialogScheduleEntryFilter
       :camp="camp"
       :filter-fn="filterFn()"
@@ -31,7 +52,7 @@
 
 <script>
 import DialogScheduleEntryFilter from './DialogScheduleEntryFilter.vue'
-import { filterMatchScheduleEntry } from '@/common/helpers/filterMatchScheduleEntry.js'
+import { filterMatchScheduleEntry } from '@/helpers/filterMatchScheduleEntry.js'
 import repairFilterConfig from '../../program/repairFilterConfig.js'
 
 export default {
@@ -40,6 +61,7 @@ export default {
   props: {
     modelValue: { type: Object, required: true },
     camp: { type: Object, required: true },
+    hideOrientation: Boolean,
   },
   emits: ['update:modelValue'],
   data() {
@@ -54,6 +76,16 @@ export default {
           text: this.$t('components.print.config.picassoConfig.portrait'),
         },
       ],
+      responsiblesDisplays: [
+        {
+          value: 'names',
+          text: this.$t('components.print.config.picassoConfig.responsiblesNames'),
+        },
+        {
+          value: 'avatars',
+          text: this.$t('components.print.config.picassoConfig.responsiblesAvatars'),
+        },
+      ],
     }
   },
   computed: {
@@ -64,6 +96,9 @@ export default {
       set(v) {
         this.$emit('update:modelValue', v)
       },
+    },
+    landscape() {
+      return this.options.orientation === 'L'
     },
     periods() {
       return this.camp.periods().items.map((p) => ({
@@ -79,6 +114,11 @@ export default {
     },
     selectedScheduleEntries() {
       return this.selectedPeriods.flatMap((period) => period.scheduleEntries().items)
+    },
+    hasYSPhysicalActivityDuration() {
+      return this.selectedScheduleEntries.some(
+        (scheduleEntry) => scheduleEntry.ysPhysicalActivityDurationMinutes !== null
+      )
     },
   },
   methods: {
@@ -98,11 +138,14 @@ export default {
       periods:
         camp.periods().items.length === 1 ? [camp.periods().items[0]._meta.self] : [],
       orientation: 'L',
+      showYSPhysicalActivityDuration: false,
+      responsibles: 'names',
       filter: repairFilterConfig(null, camp),
     }
   },
   design: {
     multiple: false,
+    orientation: true,
   },
   repairConfig(config, camp) {
     if (!config.options) config.options = {}
@@ -118,8 +161,13 @@ export default {
     if (!['L', 'P'].includes(config.options.orientation)) {
       config.options.orientation = 'L'
     }
+    if (!['names', 'avatars'].includes(config.options.responsibles)) {
+      config.options.responsibles = 'names'
+    }
     config.options.filter = repairFilterConfig(config.options.filter, camp)
     return config
   },
 }
 </script>
+
+<style scoped></style>

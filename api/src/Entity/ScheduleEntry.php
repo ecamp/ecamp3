@@ -2,8 +2,7 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
+use ApiPlatform\Doctrine\Orm\Filter\IriFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -12,9 +11,13 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\QueryParameter;
 use App\Doctrine\Filter\ExpressionDateTimeFilter;
+use App\HttpCache\CacheTag;
 use App\HttpCache\CanGenerateTagsInterface;
 use App\Repository\ScheduleEntryRepository;
+use App\State\ScheduleEntryPersistProcessor;
+use App\State\ScheduleEntryRemoveProcessor;
 use App\Util\DateTimeUtil;
 use App\Validator\AssertBelongsToSameCamp;
 use App\Validator\ScheduleEntryPostGroupSequence;
@@ -36,15 +39,32 @@ use Symfony\Component\Validator\Constraints as Assert;
         ),
         new Patch(
             normalizationContext: self::ITEM_NORMALIZATION_CONTEXT,
-            security: 'is_granted("CAMP_MEMBER", object) or is_granted("CAMP_MANAGER", object)'
+            security: 'is_granted("CAMP_MEMBER", object) or is_granted("CAMP_MANAGER", object)',
+            processor: ScheduleEntryPersistProcessor::class
         ),
         new Delete(
             security: 'is_granted("CAMP_MEMBER", object) or is_granted("CAMP_MANAGER", object)',
             validationContext: ['groups' => ['delete', 'ScheduleEntry:delete']],
-            validate: true
+            validate: true,
+            processor: ScheduleEntryRemoveProcessor::class
         ),
         new GetCollection(
-            security: 'is_authenticated()'
+            security: 'is_authenticated()',
+            parameters: [
+                'period' => new QueryParameter(filter: new IriFilter()),
+                'activity' => new QueryParameter(filter: new IriFilter()),
+                'start' => new QueryParameter(
+                    filter: new ExpressionDateTimeFilter(),
+                    filterContext: 'DATE_ADD({period.start}, {}.startOffset, \'minute\')',
+                ),
+                'end' => new QueryParameter(
+                    filter: new ExpressionDateTimeFilter(),
+                    filterContext: 'DATE_ADD({period.start}, {}.endOffset, \'minute\')',
+                ),
+            ],
+            extraProperties: [
+                'scoping_filters' => ['period', 'activity'],
+            ]
         ),
         new GetCollection(
             uriTemplate: self::PERIOD_SUBRESOURCE_URI_TEMPLATE,
@@ -59,23 +79,20 @@ use Symfony\Component\Validator\Constraints as Assert;
             security: 'is_fully_authenticated()',
             extraProperties: [
                 'filter_by_current_user' => false,
+                'http_cache' => ['mode' => 'shared', 'security_delegate' => 'period.getCamp()'],
             ]
         ),
         new Post(
             normalizationContext: self::ITEM_NORMALIZATION_CONTEXT,
             denormalizationContext: ['groups' => ['write', 'create']],
             securityPostDenormalize: 'is_granted("CAMP_MEMBER", object) or is_granted("CAMP_MANAGER", object) or object.activity === null',
-            validationContext: ['groups' => ScheduleEntryPostGroupSequence::class]
+            validationContext: ['groups' => ScheduleEntryPostGroupSequence::class],
+            processor: ScheduleEntryPersistProcessor::class
         ),
     ],
     normalizationContext: ['groups' => ['read']],
     denormalizationContext: ['groups' => ['write']],
 )]
-#[ApiFilter(filterClass: SearchFilter::class, properties: ['period', 'activity'])]
-#[ApiFilter(filterClass: ExpressionDateTimeFilter::class, properties: [
-    'start' => 'DATE_ADD({period.start}, {}.startOffset, \'minute\')',
-    'end' => 'DATE_ADD({period.start}, {}.endOffset, \'minute\')',
-])]
 #[ORM\Entity(repositoryClass: ScheduleEntryRepository::class)]
 #[ORM\Index(columns: ['startOffset'])]
 #[ORM\Index(columns: ['endOffset'])]
@@ -86,6 +103,8 @@ class ScheduleEntry extends BaseEntity implements BelongsToCampInterface, CanGen
         'groups' => ['read', 'ScheduleEntry:Activity'],
         'swagger_definition_name' => 'read',
     ];
+
+    public const YS_PHYSICAL_ACTIVITY_DURATION_CHOICES = [30, 45, 60, 75, 90, 105, 120];
 
     /**
      * The time period which this schedule entry is part of. Must belong to the same camp as the activity.
@@ -149,6 +168,18 @@ class ScheduleEntry extends BaseEntity implements BelongsToCampInterface, CanGen
     public ?float $width = 1;
 
     /**
+     * The J+S physical activity duration ("Bewegungszeit") in minutes during this schedule entry. Null
+     * if not specified. Each schedule entry of an activity has its own value, because e.g. a repeated
+     * activity or an activity split into multiple schedule entries may contain different amounts of
+     * physical activity.
+     */
+    #[Assert\Choice(choices: self::YS_PHYSICAL_ACTIVITY_DURATION_CHOICES)]
+    #[ApiProperty(example: 60)]
+    #[Groups(['read', 'write'])]
+    #[ORM\Column(type: 'integer', nullable: true)]
+    public ?int $ysPhysicalActivityDurationMinutes = null;
+
+    /**
      * internal cache of 'start' and 'end' property during denormalization
      * this is necessary in case period is denormalized after 'start' or 'end'.
      */
@@ -188,10 +219,7 @@ class ScheduleEntry extends BaseEntity implements BelongsToCampInterface, CanGen
             return $this->_start;
         }
 
-        $start = \DateTime::createFromInterface($this->period->start);
-        $start->modify("{$this->startOffset} minutes");
-
-        return $start;
+        return $this->period->start->modify("{$this->startOffset} minutes");
     }
 
     #[Groups(['write'])]
@@ -215,10 +243,7 @@ class ScheduleEntry extends BaseEntity implements BelongsToCampInterface, CanGen
             return $this->_end;
         }
 
-        $end = \DateTime::createFromInterface($this->period->start);
-        $end->modify("{$this->endOffset} minutes");
-
-        return $end;
+        return $this->period->start->modify("{$this->endOffset} minutes");
     }
 
     #[Groups(['write'])]
@@ -357,7 +382,11 @@ class ScheduleEntry extends BaseEntity implements BelongsToCampInterface, CanGen
     }
 
     public function getCacheTags(): array {
-        return [$this->getPeriod()->getId()];
+        return [
+            $this->getPeriod()->getId(),
+            CacheTag::forCustomTag($this->getPeriod(), Period::SCHEDULE_ENTRY_NUMBERS_CACHE_TAG),
+            CacheTag::forCustomTag($this->getPeriod()->camp, Camp::DAY_NUMBERS_CACHE_TAG),
+        ];
     }
 
     /**

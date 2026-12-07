@@ -2,13 +2,14 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
+use ApiPlatform\Doctrine\Orm\Filter\IriFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
+use ApiPlatform\Metadata\QueryParameter;
+use App\HttpCache\CacheTag;
 use App\HttpCache\CanGenerateTagsInterface;
 use App\Repository\DayRepository;
 use App\Serializer\Normalizer\RelatedCollectionLink;
@@ -34,7 +35,14 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
         ),
         new GetCollection(
             normalizationContext: self::COLLECTION_NORMALIZATION_CONTEXT,
-            security: 'is_authenticated()'
+            security: 'is_authenticated()',
+            parameters: [
+                'period' => new QueryParameter(filter: new IriFilter()),
+                'period.camp' => new QueryParameter(filter: new IriFilter(), property: 'period.camp'),
+            ],
+            extraProperties: [
+                'scoping_filters' => ['period', 'period.camp'],
+            ]
         ),
         new GetCollection(
             uriTemplate: self::PERIOD_SUBRESOURCE_URI_TEMPLATE,
@@ -50,6 +58,7 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
             security: 'is_fully_authenticated()',
             extraProperties: [
                 'filter_by_current_user' => false,
+                'http_cache' => ['mode' => 'shared', 'security_delegate' => 'period.getCamp()'],
             ]
         ),
     ],
@@ -57,7 +66,6 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
     denormalizationContext: ['groups' => ['write']],
     order: ['period.start', 'dayOffset']
 )]
-#[ApiFilter(filterClass: SearchFilter::class, properties: ['period', 'period.camp'])]
 #[UniqueEntity(fields: ['period', 'dayOffset'])]
 #[ORM\Entity(repositoryClass: DayRepository::class)]
 #[ORM\UniqueConstraint(name: 'offset_period_idx', columns: ['periodId', 'dayOffset'])]
@@ -89,7 +97,7 @@ class Day extends BaseEntity implements BelongsToCampInterface, CanGenerateTagsI
     )]
     #[Groups(['read'])]
     #[ORM\OneToMany(targetEntity: DayResponsible::class, mappedBy: 'day', orphanRemoval: true)]
-    #[ORM\OrderBy(['createTime' => 'ASC'])]
+    #[ORM\OrderBy(['createTime' => \SortDirection::Ascending])]
     public Collection $dayResponsibles;
 
     /**
@@ -153,12 +161,9 @@ class Day extends BaseEntity implements BelongsToCampInterface, CanGenerateTagsI
      */
     #[ApiProperty(example: '2022-01-02T00:00:00+00:00', openapiContext: ['format' => 'date'])]
     #[Groups(['read'])]
-    public function getStart(): ?\DateTime {
+    public function getStart(): ?\DateTimeImmutable {
         try {
-            $start = $this->period?->start ? \DateTime::createFromInterface($this->period->start) : null;
-            $start?->add(new \DateInterval('P'.$this->dayOffset.'D'));
-
-            return $start;
+            return $this->period?->start?->add(new \DateInterval('P'.$this->dayOffset.'D'));
         } catch (\Exception) {
             return null;
         }
@@ -169,12 +174,9 @@ class Day extends BaseEntity implements BelongsToCampInterface, CanGenerateTagsI
      */
     #[ApiProperty(example: '2022-01-03T00:00:00+00:00', openapiContext: ['format' => 'date'])]
     #[Groups(['read'])]
-    public function getEnd(): ?\DateTime {
+    public function getEnd(): ?\DateTimeImmutable {
         try {
-            $end = $this->period?->start ? \DateTime::createFromInterface($this->period->start) : null;
-            $end?->add(new \DateInterval('P'.($this->dayOffset + 1).'D'));
-
-            return $end;
+            return $this->period?->start?->add(new \DateInterval('P'.($this->dayOffset + 1).'D'));
         } catch (\Exception) {
             return null;
         }
@@ -190,7 +192,6 @@ class Day extends BaseEntity implements BelongsToCampInterface, CanGenerateTagsI
     #[ApiProperty(
         readableLink: true,
         uriTemplate: DayResponsible::DAY_SUBRESOURCE_URI_TEMPLATE,
-        extraProperties: ['cacheDependencies' => ['dayResponsibles']]
     )]
     #[SerializedName('dayResponsibles')]
     #[Groups(['Day:DayResponsibles'])]
@@ -225,6 +226,6 @@ class Day extends BaseEntity implements BelongsToCampInterface, CanGenerateTagsI
     }
 
     public function getCacheTags(): array {
-        return [$this->period->getId()];
+        return [$this->period->getId(), CacheTag::forCustomTag($this->period->camp, Camp::DAY_NUMBERS_CACHE_TAG)];
     }
 }

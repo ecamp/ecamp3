@@ -2,8 +2,6 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -11,10 +9,13 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\QueryParameter;
 use App\Doctrine\Filter\CampCollaboratorFilter;
+use App\Doctrine\Filter\IsTrueFilter;
 use App\InputFilter;
 use App\Repository\CampRepository;
 use App\Serializer\Normalizer\RelatedCollectionLink;
+use App\Service\Hitobito\HitobitoProvider;
 use App\State\CampCreateProcessor;
 use App\State\CampRemoveProcessor;
 use App\State\CampUpdateProcessor;
@@ -22,6 +23,7 @@ use App\Util\EntityMap;
 use App\Validator\AssertContainsAtLeastOneManager;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Serializer\Attribute\SerializedName;
@@ -49,7 +51,14 @@ use Symfony\Component\Validator\Constraints as Assert;
             processor: CampRemoveProcessor::class,
         ),
         new GetCollection(
-            security: 'is_authenticated()'
+            security: 'is_authenticated()',
+            parameters: [
+                'campCollaborator' => new QueryParameter(filter: CampCollaboratorFilter::class),
+                'isPrototype' => new QueryParameter(filter: new IsTrueFilter()),
+            ],
+            extraProperties: [
+                'scoping_filters' => ['campCollaborator', 'isPrototype'],
+            ]
         ),
         new Post(
             normalizationContext: self::ITEM_NORMALIZATION_CONTEXT,
@@ -63,15 +72,17 @@ use Symfony\Component\Validator\Constraints as Assert;
     denormalizationContext: ['groups' => ['write']],
     forceEager: false,
 )]
-#[ApiFilter(filterClass: SearchFilter::class, properties: ['isPrototype'])]
-#[ApiFilter(filterClass: CampCollaboratorFilter::class)]
 #[ORM\Entity(repositoryClass: CampRepository::class)]
+#[ORM\UniqueConstraint(name: 'hitobitoprovider_hitobitoeventid_unique', columns: ['hitobitoProvider', 'hitobitoEventId'])]
 #[ORM\Index(columns: ['isPrototype'])]
 #[ORM\Index(columns: ['isShared'])]
 #[ORM\Index(columns: ['isPublic'])]
 #[ORM\Index(columns: ['randomlyGenerated'])]
 #[ORM\Index(columns: ['updateTime'])] // TODO unclear why this is necessary, but doctrine forgot about this index from BaseEntity...
 class Camp extends BaseEntity implements BelongsToCampInterface, CopyFromPrototypeInterface {
+    /** Custom cache tag on a camp for the numbers of all of its days. */
+    public const string DAY_NUMBERS_CACHE_TAG = 'dayNumbers';
+
     public const ITEM_NORMALIZATION_CONTEXT = [
         'groups' => ['read', 'Camp:Periods', 'Period:Days', 'Camp:CampCollaborations', 'CampCollaboration:User'],
         'swagger_definition_name' => 'read',
@@ -81,7 +92,7 @@ class Camp extends BaseEntity implements BelongsToCampInterface, CopyFromPrototy
     #[SerializedName('campCollaborations')]
     #[Groups(['read'])]
     #[ORM\OneToMany(targetEntity: CampCollaboration::class, mappedBy: 'camp', orphanRemoval: true)]
-    #[ORM\OrderBy(['status' => 'ASC', 'role' => 'ASC', 'createTime' => 'ASC'])]
+    #[ORM\OrderBy(['status' => \SortDirection::Ascending, 'role' => \SortDirection::Ascending, 'createTime' => \SortDirection::Ascending])]
     public Collection $collaborations;
 
     /**
@@ -106,7 +117,7 @@ class Camp extends BaseEntity implements BelongsToCampInterface, CopyFromPrototy
     )]
     #[Groups(['read', 'create'])]
     #[ORM\OneToMany(targetEntity: Period::class, mappedBy: 'camp', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['start' => 'ASC'])]
+    #[ORM\OrderBy(['start' => \SortDirection::Ascending])]
     public Collection $periods;
 
     /**
@@ -119,7 +130,7 @@ class Camp extends BaseEntity implements BelongsToCampInterface, CopyFromPrototy
     )]
     #[Groups(['read'])]
     #[ORM\OneToMany(targetEntity: Category::class, mappedBy: 'camp', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['short' => 'ASC', 'createTime' => 'ASC'])]
+    #[ORM\OrderBy(['short' => \SortDirection::Ascending, 'createTime' => \SortDirection::Ascending])]
     public Collection $categories;
 
     /**
@@ -132,7 +143,7 @@ class Camp extends BaseEntity implements BelongsToCampInterface, CopyFromPrototy
     )]
     #[Groups(['read'])]
     #[ORM\OneToMany(targetEntity: ActivityProgressLabel::class, mappedBy: 'camp', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['position' => 'ASC'])]
+    #[ORM\OrderBy(['position' => \SortDirection::Ascending])]
     public Collection $progressLabels;
 
     /**
@@ -146,7 +157,7 @@ class Camp extends BaseEntity implements BelongsToCampInterface, CopyFromPrototy
     )]
     #[Groups(['read'])]
     #[ORM\OneToMany(targetEntity: Activity::class, mappedBy: 'camp', orphanRemoval: true)]
-    #[ORM\OrderBy(['title' => 'ASC', 'createTime' => 'ASC'])]
+    #[ORM\OrderBy(['title' => \SortDirection::Ascending, 'createTime' => \SortDirection::Ascending])]
     public Collection $activities;
 
     /**
@@ -156,14 +167,14 @@ class Camp extends BaseEntity implements BelongsToCampInterface, CopyFromPrototy
     #[ApiProperty(writable: false, example: '["/material_lists/1a2b3c4d"]')]
     #[Groups(['read'])]
     #[ORM\OneToMany(targetEntity: MaterialList::class, mappedBy: 'camp', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['name' => 'ASC', 'createTime' => 'ASC'])]
+    #[ORM\OrderBy(['name' => \SortDirection::Ascending, 'createTime' => \SortDirection::Ascending])]
     public Collection $materialLists;
 
     /**
      * List of MaterialItems that belong to this Camp.
      */
     #[ORM\OneToMany(targetEntity: MaterialItem::class, mappedBy: 'camp', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['article' => 'ASC', 'createTime' => 'ASC'])]
+    #[ORM\OrderBy(['article' => \SortDirection::Ascending, 'createTime' => \SortDirection::Ascending])]
     public Collection $materialItems;
 
     /**
@@ -172,7 +183,7 @@ class Camp extends BaseEntity implements BelongsToCampInterface, CopyFromPrototy
     #[ApiProperty(writable: false, uriTemplate: Checklist::CAMP_SUBRESOURCE_URI_TEMPLATE)]
     #[Groups(['read'])]
     #[ORM\OneToMany(targetEntity: Checklist::class, mappedBy: 'camp', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['name' => 'ASC', 'createTime' => 'ASC'])]
+    #[ORM\OrderBy(['name' => \SortDirection::Ascending, 'createTime' => \SortDirection::Ascending])]
     public Collection $checklists;
 
     /**
@@ -213,8 +224,8 @@ class Camp extends BaseEntity implements BelongsToCampInterface, CopyFromPrototy
      */
     #[ApiProperty(example: '2025-10-01T00:00:00+00:00', openapiContext: ['format' => 'date-time'])]
     #[Groups(['read'])]
-    #[ORM\Column(type: 'datetime', nullable: true)]
-    public ?\DateTimeInterface $sharedSince = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    public ?\DateTimeImmutable $sharedSince = null;
 
     /**
      * The person who last set the camp to be shared publicly.
@@ -423,6 +434,36 @@ class Camp extends BaseEntity implements BelongsToCampInterface, CopyFromPrototy
     public bool $printYSLogoOnPicasso = false;
 
     /**
+     * The Hitobito provider (such as MiData) this camp was created from, if any.
+     * May only be set when creating a camp, and only together with hitobitoEventId.
+     */
+    #[Assert\Expression(
+        '(this.hitobitoProvider == null) == (this.hitobitoEventId == null)',
+        message: 'hitobitoProvider and hitobitoEventId must be set together.',
+        groups: ['create']
+    )]
+    #[Assert\Expression(
+        'value == null or value.isSupported()',
+        message: 'This Hitobito provider is not supported.',
+        groups: ['create']
+    )]
+    #[ApiProperty(example: HitobitoProvider::PBSMIDATA->value)]
+    #[Groups(['read', 'create'])]
+    #[ORM\Column(type: 'string', length: 16, nullable: true, enumType: HitobitoProvider::class)]
+    public ?HitobitoProvider $hitobitoProvider = null;
+
+    /**
+     * The id of the corresponding event in Hitobito, if this camp was created from one.
+     * May only be set when creating a camp, and only together with hitobitoProvider.
+     */
+    #[InputFilter\Trim]
+    #[Assert\Length(max: 255)]
+    #[ApiProperty(example: '1234')]
+    #[Groups(['read', 'create'])]
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    public ?string $hitobitoEventId = null;
+
+    /**
      * The person that created the camp. This value never changes, even when the person
      * leaves the camp.
      */
@@ -448,7 +489,7 @@ class Camp extends BaseEntity implements BelongsToCampInterface, CopyFromPrototy
      */
     #[ApiProperty(readable: false, writable: false)]
     #[ORM\OneToMany(targetEntity: Comment::class, mappedBy: 'camp', cascade: ['persist', 'remove'], orphanRemoval: true)]
-    #[ORM\OrderBy(['createTime' => 'ASC'])]
+    #[ORM\OrderBy(['createTime' => \SortDirection::Ascending])]
     public Collection $comments;
 
     public function __construct() {

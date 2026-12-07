@@ -38,7 +38,7 @@ class EndpointPerformanceTest extends ECampApiTestCase {
         $collectionEndpoints = self::getCollectionEndpoints();
         foreach ($collectionEndpoints as $collectionEndpoint) {
             if ('/users' !== $collectionEndpoint && !str_contains($collectionEndpoint, '/content_node')) {
-                [$statusCode, $queryCount, $executionTimeSeconds] = $this->measurePerformanceFor($collectionEndpoint);
+                [$statusCode, $queryCount, $executionTimeSeconds] = $this->measurePerformanceFor($collectionEndpoint.self::scopingFilterFor($collectionEndpoint));
                 $responseCodes[$collectionEndpoint] = $statusCode;
                 $numberOfQueries[$collectionEndpoint] = $queryCount;
                 $queryExecutionTime[$collectionEndpoint] = $executionTimeSeconds;
@@ -207,6 +207,8 @@ class EndpointPerformanceTest extends ECampApiTestCase {
             '/content_node/material_nodes/item' => [9, 9],
             '/content_node/multi_selects' => [7, 8],
             '/content_node/multi_selects/item' => [9, 9],
+            '/content_node/no_datas' => [6, 7],
+            '/content_node/no_datas/item' => [9, 9],
             '/content_node/responsive_layouts' => [7, 7],
             '/content_node/responsive_layouts/item' => [9, 9],
             '/content_node/single_texts' => [7, 8],
@@ -269,7 +271,7 @@ class EndpointPerformanceTest extends ECampApiTestCase {
             '/material_items?materialNode=' => urlencode($this->getIriFor('materialNode1')),
             '/material_items?period=' => urlencode($this->getIriFor('period1')),
             '/material_lists?camp=' => urlencode($this->getIriFor('camp1')),
-            '/profiles?user.collaboration.camp=' => urlencode($this->getIriFor('camp1')),
+            '/profiles?user.collaborations.camp=' => urlencode($this->getIriFor('camp1')),
             '/schedule_entries?period=' => urlencode($this->getIriFor('period1')),
         ];
     }
@@ -292,6 +294,10 @@ class EndpointPerformanceTest extends ECampApiTestCase {
             '/periods/{id}/schedule_entries' => $periodId,
             '/activities/{id}/comments' => $this->getFixture('activity1')->getId(),
         ];
+    }
+
+    private static function scopingFilterFor(string $collectionEndpoint): string {
+        return CollectionScopingFilterMap::get($collectionEndpoint, FixtureStore::getFixtures());
     }
 
     private static function getFixtureFor(string $collectionEndpoint) {
