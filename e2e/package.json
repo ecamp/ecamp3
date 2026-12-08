@@ -21,7 +21,7 @@
     "eslint-config-prettier": "10.1.9",
     "eslint-plugin-playwright": "2.12.2",
     "eslint-plugin-prettier": "5.5.7",
-    "globals": "17.14.0",
+    "globals": "17.15.0",
     "pdfjs-dist": "6.5.438",
     "prettier": "3.10.1",
     "typescript": "6.0.3",
