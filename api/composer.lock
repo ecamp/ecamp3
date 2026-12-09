@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0aad6ef947272a2d3828b7e64f94ec59",
+    "content-hash": "1d0161dad21c4b13a58acca76dfbe5bd",
     "packages": [
         {
             "name": "api-platform/doctrine-common",
@@ -11728,16 +11728,16 @@
         },
         {
             "name": "webonyx/graphql-php",
-            "version": "v15.43.0",
+            "version": "v15.44.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webonyx/graphql-php.git",
-                "reference": "46c339b13a6e4e3c3699c88c5e356bd9267ac79f"
+                "reference": "7b1a52a52d0959f06b21212a36fe2c0afdb209aa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webonyx/graphql-php/zipball/46c339b13a6e4e3c3699c88c5e356bd9267ac79f",
-                "reference": "46c339b13a6e4e3c3699c88c5e356bd9267ac79f",
+                "url": "https://api.github.com/repos/webonyx/graphql-php/zipball/7b1a52a52d0959f06b21212a36fe2c0afdb209aa",
+                "reference": "7b1a52a52d0959f06b21212a36fe2c0afdb209aa",
                 "shasum": ""
             },
             "require": {
@@ -11790,7 +11790,7 @@
             ],
             "support": {
                 "issues": "https://github.com/webonyx/graphql-php/issues",
-                "source": "https://github.com/webonyx/graphql-php/tree/v15.43.0"
+                "source": "https://github.com/webonyx/graphql-php/tree/v15.44.3"
             },
             "funding": [
                 {
@@ -11802,8 +11802,8 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2026-11-30T16:07:47+00:00",
-            "published-time": "2026-11-30T16:11:46+00:00"
+            "time": "2026-12-02T16:27:26+00:00",
+            "published-time": "2026-12-02T16:29:25+00:00"
         },
         {
             "name": "willdurand/negotiation",
