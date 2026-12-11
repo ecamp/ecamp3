@@ -12,6 +12,7 @@ function createPeriod(id, start, end, camp) {
     description: `Period ${id}`,
     start,
     end,
+    $toData: () => ({ start, end, moveScheduleEntries: false }),
     camp: () => camp,
     scheduleEntries: () => scheduleEntries,
     days: () => days,
@@ -37,11 +38,7 @@ async function mountDialog({
   const api = {
     get: () => ({
       _meta: {
-        load: Promise.resolve({
-          start: period.start,
-          end: period.end,
-          moveScheduleEntries: false,
-        }),
+        load: Promise.resolve(period),
       },
     }),
     patch,
