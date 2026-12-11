@@ -119,6 +119,16 @@ export default {
     },
   },
   methods: {
+    onSuccess(response) {
+      this.period
+        .camp()
+        .periods()
+        .items.forEach((period) => {
+          this.api.reload(period.scheduleEntries())
+          this.api.reload(period.days())
+        })
+      return DialogBase.methods.onSuccess.call(this, response)
+    },
     updateStartAndNotify(start) {
       this.entityData.start = start
       this.startChanged()
