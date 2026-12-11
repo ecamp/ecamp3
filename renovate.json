@@ -97,12 +97,14 @@
     },
     {
       "groupName": "playwright",
-      "matchPackageNames": ["@playwright/test", "mcr.microsoft.com/playwright"],
+      "matchPackageNames": ["@playwright/test"],
       "automerge": false
     },
     {
+      "description": "mcr does not provide release timestamps, the image tags follow @playwright/test instead",
+      "matchDatasources": ["docker"],
       "matchPackageNames": ["mcr.microsoft.com/playwright"],
-      "minimumReleaseAge": "0 days"
+      "enabled": false
     }
   ],
   "customManagers": [
@@ -110,8 +112,20 @@
       "customType": "regex",
       "managerFilePatterns": ["/^e2e/playwright\\.version$/"],
       "matchStrings": [
-        "# renovate: datasource=(?<datasource>[^\\s]+) depName=(?<depName>[^\\s]+)\\n[A-Z_]+=(?<currentValue>[0-9][\\w.-]*)"
+        "# renovate: datasource=(?<datasource>[^\\s]+) depName=(?<depName>[^\\s]+)\\n[A-Z_]+=(?<currentValue>\\d+\\.\\d+\\.\\d+)"
       ]
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^docker-compose\\.yml$/",
+        "/^\\.agents/\\.ecamp/playwright-cli/Dockerfile$/"
+      ],
+      "matchStrings": [
+        "mcr\\.microsoft\\.com/playwright:v(?<currentValue>\\d+\\.\\d+\\.\\d+)-noble"
+      ],
+      "depNameTemplate": "@playwright/test",
+      "datasourceTemplate": "npm"
     },
     {
       "customType": "regex",
