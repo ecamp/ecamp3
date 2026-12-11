@@ -97,6 +97,19 @@ class CreateCampCollaborationTest extends ECampApiTestCase {
         ]));
     }
 
+    public function testCreateCampCollaborationPurgesCampCollaborationsOfCamp() {
+        $client = static::createClientWithCredentials();
+        $cacheManager = $this->mockCacheManager();
+
+        $client->request('POST', '/camp_collaborations', ['json' => $this->getExampleWritePayload(
+            ['inviteEmail' => 'someone@example.com'],
+            ['user']
+        )]);
+
+        $this->assertResponseStatusCodeSame(201);
+        self::assertContains('/camps/'.static::getFixture('camp1')->getId().'/camp_collaborations', $cacheManager->getInvalidatedTags());
+    }
+
     public function testCreateCampCollaborationIsAllowedForManager() {
         static::createClientWithCredentials()->request(
             'POST',

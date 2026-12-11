@@ -4606,11 +4606,13 @@ components:
             - 'null'
             - string
         campCollaborations:
-          items:
-            example: 'https://example.com/'
-            format: iri-reference
-            type: string
-          type: array
+          description: |-
+            The people working on planning and carrying out the camp. Only collaborators have access
+            to the camp's contents.
+          example: '"/camps/1a2b3c4d/camp_collaborations"'
+          format: iri-reference
+          readOnly: true
+          type: string
         categories:
           description: 'Types of programme, such as sports activities or meal times.'
           example: '"/camp/1a2b3c4d/categories"'
@@ -5344,272 +5346,6 @@ components:
         - progressLabels
         - title
       type: object
-    Camp-read_CampCollaboration.Camp_CampCollaboration.User:
-      description: |-
-        The main entity that eCamp is designed to manage. Contains programme which may be
-        distributed across multiple time periods.
-      properties:
-        activities:
-          description: |-
-            All the programme that will be carried out during the camp. An activity may be carried out
-            multiple times in the same camp.
-          example: /camps/1a2b3c4d/activities
-          format: iri-reference
-          readOnly: true
-          type: string
-        addressCity:
-          description: 'The name of the town where the camp will take place.'
-          example: Hintertüpfingen
-          maxLength: 128
-          type:
-            - 'null'
-            - string
-        addressName:
-          description: 'A textual description of the location of the camp.'
-          example: 'Wiese hinter der alten Mühle'
-          maxLength: 128
-          type:
-            - 'null'
-            - string
-        addressStreet:
-          description: 'The street name and number (if any) of the location of the camp.'
-          example: 'Schönriedweg 23'
-          maxLength: 128
-          type:
-            - 'null'
-            - string
-        addressZipcode:
-          description: 'The zipcode of the location of the camp.'
-          example: '1234'
-          maxLength: 128
-          type:
-            - 'null'
-            - string
-        campCollaborations:
-          items:
-            example: 'https://example.com/'
-            format: iri-reference
-            type: string
-          type: array
-        categories:
-          description: 'Types of programme, such as sports activities or meal times.'
-          example: '"/camp/1a2b3c4d/categories"'
-          format: iri-reference
-          readOnly: true
-          type: string
-        checklists:
-          description: 'List of all Checklists of this Camp. Each Checklist is a List of ChecklistItems.'
-          example: 'https://example.com/'
-          format: iri-reference
-          readOnly: true
-          type: string
-        coachName:
-          description: |-
-            The name of the Y+S coach who is in charge of the camp, required on picassos of Y+S
-            camps: Name des J+S-Coachs / Nom du coach J+S / Nome del coach G+S.
-          example: 'Albert Anderegg'
-          maxLength: 64
-          type:
-            - 'null'
-            - string
-        courseKind:
-          description: |-
-            The official name for the type of this course, required on picassos of youth
-            organization courses: Kursbezeichnung (bei J+S Kurs: J+S Bezeichnung) / Description
-            (cours de base, d’animation, etc.) / Nome del corso (in caso di corso G+S: tipo di
-            corso G+S).
-          example: 'PBS AG 123-23'
-          maxLength: 64
-          type:
-            - 'null'
-            - string
-        courseNumber:
-          description: |-
-            The official course number, identifying this course, required on picassos of youth
-            organization courses: Kursnummer / Le numéro du cours / Numero di corso.
-          example: 'PBS AG 123-23'
-          maxLength: 64
-          type:
-            - 'null'
-            - string
-        creator:
-          description: |-
-            The person that created the camp. This value never changes, even when the person
-            leaves the camp.
-          example: 'https://example.com/'
-          format: iri-reference
-          readOnly: true
-          type: string
-        hitobitoEventId:
-          description: 'The id of the corresponding event in Hitobito, if this camp was created from one.'
-          example: '1234'
-          maxLength: 255
-          type:
-            - 'null'
-            - string
-        hitobitoProvider:
-          description: 'The Hitobito provider (such as MiData) this camp was created from, if any.'
-          enum:
-            - cevidb
-            - jubladb
-            - pbsmidata
-            - null
-          example: pbsmidata
-          type:
-            - 'null'
-            - string
-        id:
-          description: 'An internal, unique, randomly generated identifier of this entity.'
-          example: 1a2b3c4d
-          maxLength: 16
-          readOnly: true
-          type: string
-        isPrototype:
-          default: false
-          description: 'Whether this camp may serve as a template for creating other camps.'
-          example: true
-          readOnly: true
-          type: boolean
-        isShared:
-          default: false
-          description: |-
-            Whether the programme of this camp is publicly available to anyone (including
-            personal data such as camp collaborations, personal material lists,
-            responsibilities and comments).
-          example: true
-          type: boolean
-        kind:
-          description: |-
-            Rough categorization of the camp (house, tent, traveling, summer, autumn), required
-            on picassos of Y+S camps: Lagerart (Haus-, Zelt-, Unterwegslager, Sommer-,
-            Herbstlager) / Forme de camp (camp sous toit, camp sous tente, camp itinérant, camp
-            d’été, camp d’automne) / Tipo di campo (campo sotto tetto, in tenda, itinerante,
-            estivo, autunnale).
-          example: Zeltlager
-          maxLength: 64
-          type:
-            - 'null'
-            - string
-        materialLists:
-          description: |-
-            Lists for collecting the required materials needed for carrying out the programme. Each collaborator
-            has a material list, and there may be more, such as shopping lists.
-          example: '["/material_lists/1a2b3c4d"]'
-          items:
-            example: 'https://example.com/'
-            format: iri-reference
-            type: string
-          readOnly: true
-          type: array
-        motto:
-          description: "The thematic topic (if any) of the camp's programme and storyline."
-          example: Piraten
-          maxLength: 128
-          type:
-            - 'null'
-            - string
-        organizer:
-          description: |-
-            The name of the organization which plans and carries out the camp, required on
-            picassos of Y+S camps: Organisator (Name der Jugendorganisation) / Organisateur (nom
-            de l’organisation de jeunesse) / Organizzatore (nome dell’organizzazione giovanile).
-          example: 'Pfadi Luftig'
-          maxLength: 64
-          type:
-            - 'null'
-            - string
-        periods:
-          description: |-
-            The time periods of the camp, there must be at least one. Periods in a camp may not
-            overlap. When creating a camp, the initial periods may be specified as nested payload,
-            but updating, adding or removing periods later should be done through the period
-            endpoints.
-          example:
-            -
-              description: Hauptlager
-              end: '2022-01-08'
-              start: '2022-01-01'
-          items:
-            example: 'https://example.com/'
-            format: iri-reference
-            type: string
-          type: array
-        printYSLogoOnPicasso:
-          default: false
-          description: |-
-            Whether the Y+S logo should be printed on the picasso of this camp, required for Y+S
-            courses: J+S-Logo (bei J+S-Kurs) / Le logo J+S (pour des cours J+S) / Logo G+S
-            (solamente per corsi G+S).
-          example: true
-          type: boolean
-        profiles:
-          description: 'All profiles of the users collaborating in this camp.'
-          example: '/profiles?user.collaborations.camp=%2Fcamps%2F1a2b3c4d'
-          items:
-            example: 'https://example.com/'
-            format: iri-reference
-            type: string
-          readOnly: true
-          type: array
-        progressLabels:
-          description: 'All the progress labels within this camp.'
-          example: '"/camps/1a2b3c4d/activity_progress_labels"'
-          format: iri-reference
-          readOnly: true
-          type: string
-        sharedBy:
-          description: 'The person who last set the camp to be shared publicly.'
-          example: 'https://example.com/'
-          format: iri-reference
-          readOnly: true
-          type:
-            - 'null'
-            - string
-        sharedSince:
-          description: 'Date and time when the camp was last set to be shared publicly.'
-          example: '2025-10-01T00:00:00+00:00'
-          format: date-time
-          type:
-            - 'null'
-            - string
-        shortTitle:
-          description: |-
-            An optional short title for the camp. Can be used in the UI where space is tight. If
-            not present, frontends may auto-shorten the title if the shortTitle is not set.
-          example: 'SoLa 2022'
-          maxLength: 32
-          type:
-            - 'null'
-            - string
-        title:
-          description: |-
-            The full title of the camp. Used for identifying the camp in lists of camps, so
-            this should include all necessary information to distinguish this camp from
-            other camps that the collaborators are part of.
-          example: 'Abteilungs-Sommerlager 2022'
-          maxLength: 32
-          type: string
-        trainingAdvisorName:
-          description: |-
-            The name of the training advisor who is in charge of the course, required on picassos
-            of youth organization courses: Bürgerlicher Name von LKB / Le nom d’origine du CàF /
-            Cognome e nome (non totem) del CaF.
-          example: 'Albert Anderegg'
-          maxLength: 64
-          type:
-            - 'null'
-            - string
-      required:
-        - activities
-        - campCollaborations
-        - categories
-        - checklists
-        - materialLists
-        - periods
-        - printYSLogoOnPicasso
-        - progressLabels
-        - title
-      type: object
     Camp-read_Period.Camp_Period.Days:
       description: |-
         The main entity that eCamp is designed to manage. Contains programme which may be
@@ -5652,11 +5388,13 @@ components:
             - 'null'
             - string
         campCollaborations:
-          items:
-            example: 'https://example.com/'
-            format: iri-reference
-            type: string
-          type: array
+          description: |-
+            The people working on planning and carrying out the camp. Only collaborators have access
+            to the camp's contents.
+          example: '"/camps/1a2b3c4d/camp_collaborations"'
+          format: iri-reference
+          readOnly: true
+          type: string
         categories:
           description: 'Types of programme, such as sports activities or meal times.'
           example: '"/camp/1a2b3c4d/categories"'
@@ -6720,11 +6458,13 @@ components:
             - 'null'
             - string
         campCollaborations:
-          items:
-            example: 'https://example.com/'
-            format: iri-reference
-            type: string
-          type: array
+          description: |-
+            The people working on planning and carrying out the camp. Only collaborators have access
+            to the camp's contents.
+          example: '"/camps/1a2b3c4d/camp_collaborations"'
+          format: iri-reference
+          readOnly: true
+          type: string
         categories:
           description: 'Types of programme, such as sports activities or meal times.'
           example: '"/camp/1a2b3c4d/categories"'
@@ -7458,272 +7198,6 @@ components:
         - progressLabels
         - title
       type: object
-    Camp.html-read_CampCollaboration.Camp_CampCollaboration.User:
-      description: |-
-        The main entity that eCamp is designed to manage. Contains programme which may be
-        distributed across multiple time periods.
-      properties:
-        activities:
-          description: |-
-            All the programme that will be carried out during the camp. An activity may be carried out
-            multiple times in the same camp.
-          example: /camps/1a2b3c4d/activities
-          format: iri-reference
-          readOnly: true
-          type: string
-        addressCity:
-          description: 'The name of the town where the camp will take place.'
-          example: Hintertüpfingen
-          maxLength: 128
-          type:
-            - 'null'
-            - string
-        addressName:
-          description: 'A textual description of the location of the camp.'
-          example: 'Wiese hinter der alten Mühle'
-          maxLength: 128
-          type:
-            - 'null'
-            - string
-        addressStreet:
-          description: 'The street name and number (if any) of the location of the camp.'
-          example: 'Schönriedweg 23'
-          maxLength: 128
-          type:
-            - 'null'
-            - string
-        addressZipcode:
-          description: 'The zipcode of the location of the camp.'
-          example: '1234'
-          maxLength: 128
-          type:
-            - 'null'
-            - string
-        campCollaborations:
-          items:
-            example: 'https://example.com/'
-            format: iri-reference
-            type: string
-          type: array
-        categories:
-          description: 'Types of programme, such as sports activities or meal times.'
-          example: '"/camp/1a2b3c4d/categories"'
-          format: iri-reference
-          readOnly: true
-          type: string
-        checklists:
-          description: 'List of all Checklists of this Camp. Each Checklist is a List of ChecklistItems.'
-          example: 'https://example.com/'
-          format: iri-reference
-          readOnly: true
-          type: string
-        coachName:
-          description: |-
-            The name of the Y+S coach who is in charge of the camp, required on picassos of Y+S
-            camps: Name des J+S-Coachs / Nom du coach J+S / Nome del coach G+S.
-          example: 'Albert Anderegg'
-          maxLength: 64
-          type:
-            - 'null'
-            - string
-        courseKind:
-          description: |-
-            The official name for the type of this course, required on picassos of youth
-            organization courses: Kursbezeichnung (bei J+S Kurs: J+S Bezeichnung) / Description
-            (cours de base, d’animation, etc.) / Nome del corso (in caso di corso G+S: tipo di
-            corso G+S).
-          example: 'PBS AG 123-23'
-          maxLength: 64
-          type:
-            - 'null'
-            - string
-        courseNumber:
-          description: |-
-            The official course number, identifying this course, required on picassos of youth
-            organization courses: Kursnummer / Le numéro du cours / Numero di corso.
-          example: 'PBS AG 123-23'
-          maxLength: 64
-          type:
-            - 'null'
-            - string
-        creator:
-          description: |-
-            The person that created the camp. This value never changes, even when the person
-            leaves the camp.
-          example: 'https://example.com/'
-          format: iri-reference
-          readOnly: true
-          type: string
-        hitobitoEventId:
-          description: 'The id of the corresponding event in Hitobito, if this camp was created from one.'
-          example: '1234'
-          maxLength: 255
-          type:
-            - 'null'
-            - string
-        hitobitoProvider:
-          description: 'The Hitobito provider (such as MiData) this camp was created from, if any.'
-          enum:
-            - cevidb
-            - jubladb
-            - pbsmidata
-            - null
-          example: pbsmidata
-          type:
-            - 'null'
-            - string
-        id:
-          description: 'An internal, unique, randomly generated identifier of this entity.'
-          example: 1a2b3c4d
-          maxLength: 16
-          readOnly: true
-          type: string
-        isPrototype:
-          default: false
-          description: 'Whether this camp may serve as a template for creating other camps.'
-          example: true
-          readOnly: true
-          type: boolean
-        isShared:
-          default: false
-          description: |-
-            Whether the programme of this camp is publicly available to anyone (including
-            personal data such as camp collaborations, personal material lists,
-            responsibilities and comments).
-          example: true
-          type: boolean
-        kind:
-          description: |-
-            Rough categorization of the camp (house, tent, traveling, summer, autumn), required
-            on picassos of Y+S camps: Lagerart (Haus-, Zelt-, Unterwegslager, Sommer-,
-            Herbstlager) / Forme de camp (camp sous toit, camp sous tente, camp itinérant, camp
-            d’été, camp d’automne) / Tipo di campo (campo sotto tetto, in tenda, itinerante,
-            estivo, autunnale).
-          example: Zeltlager
-          maxLength: 64
-          type:
-            - 'null'
-            - string
-        materialLists:
-          description: |-
-            Lists for collecting the required materials needed for carrying out the programme. Each collaborator
-            has a material list, and there may be more, such as shopping lists.
-          example: '["/material_lists/1a2b3c4d"]'
-          items:
-            example: 'https://example.com/'
-            format: iri-reference
-            type: string
-          readOnly: true
-          type: array
-        motto:
-          description: "The thematic topic (if any) of the camp's programme and storyline."
-          example: Piraten
-          maxLength: 128
-          type:
-            - 'null'
-            - string
-        organizer:
-          description: |-
-            The name of the organization which plans and carries out the camp, required on
-            picassos of Y+S camps: Organisator (Name der Jugendorganisation) / Organisateur (nom
-            de l’organisation de jeunesse) / Organizzatore (nome dell’organizzazione giovanile).
-          example: 'Pfadi Luftig'
-          maxLength: 64
-          type:
-            - 'null'
-            - string
-        periods:
-          description: |-
-            The time periods of the camp, there must be at least one. Periods in a camp may not
-            overlap. When creating a camp, the initial periods may be specified as nested payload,
-            but updating, adding or removing periods later should be done through the period
-            endpoints.
-          example:
-            -
-              description: Hauptlager
-              end: '2022-01-08'
-              start: '2022-01-01'
-          items:
-            example: 'https://example.com/'
-            format: iri-reference
-            type: string
-          type: array
-        printYSLogoOnPicasso:
-          default: false
-          description: |-
-            Whether the Y+S logo should be printed on the picasso of this camp, required for Y+S
-            courses: J+S-Logo (bei J+S-Kurs) / Le logo J+S (pour des cours J+S) / Logo G+S
-            (solamente per corsi G+S).
-          example: true
-          type: boolean
-        profiles:
-          description: 'All profiles of the users collaborating in this camp.'
-          example: '/profiles?user.collaborations.camp=%2Fcamps%2F1a2b3c4d'
-          items:
-            example: 'https://example.com/'
-            format: iri-reference
-            type: string
-          readOnly: true
-          type: array
-        progressLabels:
-          description: 'All the progress labels within this camp.'
-          example: '"/camps/1a2b3c4d/activity_progress_labels"'
-          format: iri-reference
-          readOnly: true
-          type: string
-        sharedBy:
-          description: 'The person who last set the camp to be shared publicly.'
-          example: 'https://example.com/'
-          format: iri-reference
-          readOnly: true
-          type:
-            - 'null'
-            - string
-        sharedSince:
-          description: 'Date and time when the camp was last set to be shared publicly.'
-          example: '2025-10-01T00:00:00+00:00'
-          format: date-time
-          type:
-            - 'null'
-            - string
-        shortTitle:
-          description: |-
-            An optional short title for the camp. Can be used in the UI where space is tight. If
-            not present, frontends may auto-shorten the title if the shortTitle is not set.
-          example: 'SoLa 2022'
-          maxLength: 32
-          type:
-            - 'null'
-            - string
-        title:
-          description: |-
-            The full title of the camp. Used for identifying the camp in lists of camps, so
-            this should include all necessary information to distinguish this camp from
-            other camps that the collaborators are part of.
-          example: 'Abteilungs-Sommerlager 2022'
-          maxLength: 32
-          type: string
-        trainingAdvisorName:
-          description: |-
-            The name of the training advisor who is in charge of the course, required on picassos
-            of youth organization courses: Bürgerlicher Name von LKB / Le nom d’origine du CàF /
-            Cognome e nome (non totem) del CaF.
-          example: 'Albert Anderegg'
-          maxLength: 64
-          type:
-            - 'null'
-            - string
-      required:
-        - activities
-        - campCollaborations
-        - categories
-        - checklists
-        - materialLists
-        - periods
-        - printYSLogoOnPicasso
-        - progressLabels
-        - title
-      type: object
     Camp.html-read_Period.Camp_Period.Days:
       description: |-
         The main entity that eCamp is designed to manage. Contains programme which may be
@@ -7766,11 +7240,13 @@ components:
             - 'null'
             - string
         campCollaborations:
-          items:
-            example: 'https://example.com/'
-            format: iri-reference
-            type: string
-          type: array
+          description: |-
+            The people working on planning and carrying out the camp. Only collaborators have access
+            to the camp's contents.
+          example: '"/camps/1a2b3c4d/camp_collaborations"'
+          format: iri-reference
+          readOnly: true
+          type: string
         categories:
           description: 'Types of programme, such as sports activities or meal times.'
           example: '"/camp/1a2b3c4d/categories"'
@@ -9532,11 +9008,13 @@ components:
                 - 'null'
                 - string
             campCollaborations:
-              items:
-                example: 'https://example.com/'
-                format: iri-reference
-                type: string
-              type: array
+              description: |-
+                The people working on planning and carrying out the camp. Only collaborators have access
+                to the camp's contents.
+              example: '"/camps/1a2b3c4d/camp_collaborations"'
+              format: iri-reference
+              readOnly: true
+              type: string
             categories:
               description: 'Types of programme, such as sports activities or meal times.'
               example: '"/camp/1a2b3c4d/categories"'
@@ -10281,276 +9759,6 @@ components:
       description: |-
         The main entity that eCamp is designed to manage. Contains programme which may be
         distributed across multiple time periods.
-    Camp.jsonld-read_CampCollaboration.Camp_CampCollaboration.User:
-      allOf:
-        -
-          $ref: '#/components/schemas/HydraItemBaseSchema'
-        -
-          properties:
-            activities:
-              description: |-
-                All the programme that will be carried out during the camp. An activity may be carried out
-                multiple times in the same camp.
-              example: /camps/1a2b3c4d/activities
-              format: iri-reference
-              readOnly: true
-              type: string
-            addressCity:
-              description: 'The name of the town where the camp will take place.'
-              example: Hintertüpfingen
-              maxLength: 128
-              type:
-                - 'null'
-                - string
-            addressName:
-              description: 'A textual description of the location of the camp.'
-              example: 'Wiese hinter der alten Mühle'
-              maxLength: 128
-              type:
-                - 'null'
-                - string
-            addressStreet:
-              description: 'The street name and number (if any) of the location of the camp.'
-              example: 'Schönriedweg 23'
-              maxLength: 128
-              type:
-                - 'null'
-                - string
-            addressZipcode:
-              description: 'The zipcode of the location of the camp.'
-              example: '1234'
-              maxLength: 128
-              type:
-                - 'null'
-                - string
-            campCollaborations:
-              items:
-                example: 'https://example.com/'
-                format: iri-reference
-                type: string
-              type: array
-            categories:
-              description: 'Types of programme, such as sports activities or meal times.'
-              example: '"/camp/1a2b3c4d/categories"'
-              format: iri-reference
-              readOnly: true
-              type: string
-            checklists:
-              description: 'List of all Checklists of this Camp. Each Checklist is a List of ChecklistItems.'
-              example: 'https://example.com/'
-              format: iri-reference
-              readOnly: true
-              type: string
-            coachName:
-              description: |-
-                The name of the Y+S coach who is in charge of the camp, required on picassos of Y+S
-                camps: Name des J+S-Coachs / Nom du coach J+S / Nome del coach G+S.
-              example: 'Albert Anderegg'
-              maxLength: 64
-              type:
-                - 'null'
-                - string
-            courseKind:
-              description: |-
-                The official name for the type of this course, required on picassos of youth
-                organization courses: Kursbezeichnung (bei J+S Kurs: J+S Bezeichnung) / Description
-                (cours de base, d’animation, etc.) / Nome del corso (in caso di corso G+S: tipo di
-                corso G+S).
-              example: 'PBS AG 123-23'
-              maxLength: 64
-              type:
-                - 'null'
-                - string
-            courseNumber:
-              description: |-
-                The official course number, identifying this course, required on picassos of youth
-                organization courses: Kursnummer / Le numéro du cours / Numero di corso.
-              example: 'PBS AG 123-23'
-              maxLength: 64
-              type:
-                - 'null'
-                - string
-            creator:
-              description: |-
-                The person that created the camp. This value never changes, even when the person
-                leaves the camp.
-              example: 'https://example.com/'
-              format: iri-reference
-              readOnly: true
-              type: string
-            hitobitoEventId:
-              description: 'The id of the corresponding event in Hitobito, if this camp was created from one.'
-              example: '1234'
-              maxLength: 255
-              type:
-                - 'null'
-                - string
-            hitobitoProvider:
-              description: 'The Hitobito provider (such as MiData) this camp was created from, if any.'
-              enum:
-                - cevidb
-                - jubladb
-                - pbsmidata
-                - null
-              example: pbsmidata
-              type:
-                - 'null'
-                - string
-            id:
-              description: 'An internal, unique, randomly generated identifier of this entity.'
-              example: 1a2b3c4d
-              maxLength: 16
-              readOnly: true
-              type: string
-            isPrototype:
-              default: false
-              description: 'Whether this camp may serve as a template for creating other camps.'
-              example: true
-              readOnly: true
-              type: boolean
-            isShared:
-              default: false
-              description: |-
-                Whether the programme of this camp is publicly available to anyone (including
-                personal data such as camp collaborations, personal material lists,
-                responsibilities and comments).
-              example: true
-              type: boolean
-            kind:
-              description: |-
-                Rough categorization of the camp (house, tent, traveling, summer, autumn), required
-                on picassos of Y+S camps: Lagerart (Haus-, Zelt-, Unterwegslager, Sommer-,
-                Herbstlager) / Forme de camp (camp sous toit, camp sous tente, camp itinérant, camp
-                d’été, camp d’automne) / Tipo di campo (campo sotto tetto, in tenda, itinerante,
-                estivo, autunnale).
-              example: Zeltlager
-              maxLength: 64
-              type:
-                - 'null'
-                - string
-            materialLists:
-              description: |-
-                Lists for collecting the required materials needed for carrying out the programme. Each collaborator
-                has a material list, and there may be more, such as shopping lists.
-              example: '["/material_lists/1a2b3c4d"]'
-              items:
-                example: 'https://example.com/'
-                format: iri-reference
-                type: string
-              readOnly: true
-              type: array
-            motto:
-              description: "The thematic topic (if any) of the camp's programme and storyline."
-              example: Piraten
-              maxLength: 128
-              type:
-                - 'null'
-                - string
-            organizer:
-              description: |-
-                The name of the organization which plans and carries out the camp, required on
-                picassos of Y+S camps: Organisator (Name der Jugendorganisation) / Organisateur (nom
-                de l’organisation de jeunesse) / Organizzatore (nome dell’organizzazione giovanile).
-              example: 'Pfadi Luftig'
-              maxLength: 64
-              type:
-                - 'null'
-                - string
-            periods:
-              description: |-
-                The time periods of the camp, there must be at least one. Periods in a camp may not
-                overlap. When creating a camp, the initial periods may be specified as nested payload,
-                but updating, adding or removing periods later should be done through the period
-                endpoints.
-              example:
-                -
-                  description: Hauptlager
-                  end: '2022-01-08'
-                  start: '2022-01-01'
-              items:
-                example: 'https://example.com/'
-                format: iri-reference
-                type: string
-              type: array
-            printYSLogoOnPicasso:
-              default: false
-              description: |-
-                Whether the Y+S logo should be printed on the picasso of this camp, required for Y+S
-                courses: J+S-Logo (bei J+S-Kurs) / Le logo J+S (pour des cours J+S) / Logo G+S
-                (solamente per corsi G+S).
-              example: true
-              type: boolean
-            profiles:
-              description: 'All profiles of the users collaborating in this camp.'
-              example: '/profiles?user.collaborations.camp=%2Fcamps%2F1a2b3c4d'
-              items:
-                example: 'https://example.com/'
-                format: iri-reference
-                type: string
-              readOnly: true
-              type: array
-            progressLabels:
-              description: 'All the progress labels within this camp.'
-              example: '"/camps/1a2b3c4d/activity_progress_labels"'
-              format: iri-reference
-              readOnly: true
-              type: string
-            sharedBy:
-              description: 'The person who last set the camp to be shared publicly.'
-              example: 'https://example.com/'
-              format: iri-reference
-              readOnly: true
-              type:
-                - 'null'
-                - string
-            sharedSince:
-              description: 'Date and time when the camp was last set to be shared publicly.'
-              example: '2025-10-01T00:00:00+00:00'
-              format: date-time
-              type:
-                - 'null'
-                - string
-            shortTitle:
-              description: |-
-                An optional short title for the camp. Can be used in the UI where space is tight. If
-                not present, frontends may auto-shorten the title if the shortTitle is not set.
-              example: 'SoLa 2022'
-              maxLength: 32
-              type:
-                - 'null'
-                - string
-            title:
-              description: |-
-                The full title of the camp. Used for identifying the camp in lists of camps, so
-                this should include all necessary information to distinguish this camp from
-                other camps that the collaborators are part of.
-              example: 'Abteilungs-Sommerlager 2022'
-              maxLength: 32
-              type: string
-            trainingAdvisorName:
-              description: |-
-                The name of the training advisor who is in charge of the course, required on picassos
-                of youth organization courses: Bürgerlicher Name von LKB / Le nom d’origine du CàF /
-                Cognome e nome (non totem) del CaF.
-              example: 'Albert Anderegg'
-              maxLength: 64
-              type:
-                - 'null'
-                - string
-          required:
-            - activities
-            - campCollaborations
-            - categories
-            - checklists
-            - materialLists
-            - periods
-            - printYSLogoOnPicasso
-            - progressLabels
-            - title
-          type: object
-      description: |-
-        The main entity that eCamp is designed to manage. Contains programme which may be
-        distributed across multiple time periods.
     Camp.jsonld-read_Period.Camp_Period.Days:
       allOf:
         -
@@ -10594,11 +9802,13 @@ components:
                 - 'null'
                 - string
             campCollaborations:
-              items:
-                example: 'https://example.com/'
-                format: iri-reference
-                type: string
-              type: array
+              description: |-
+                The people working on planning and carrying out the camp. Only collaborators have access
+                to the camp's contents.
+              example: '"/camps/1a2b3c4d/camp_collaborations"'
+              format: iri-reference
+              readOnly: true
+              type: string
             categories:
               description: 'Types of programme, such as sports activities or meal times.'
               example: '"/camp/1a2b3c4d/categories"'
@@ -10841,12 +10051,10 @@ components:
           readOnly: true
           type: array
         camp:
-          anyOf:
-            -
-              $ref: '#/components/schemas/Camp'
-            -
-              type: 'null'
-          readOnly: true
+          description: 'The camp that the collaborator is part of. Cannot be changed once the campCollaboration is created.'
+          example: /camps/1a2b3c4d
+          format: iri-reference
+          type: string
         color:
           description: 'The color of the avatar as a hex color string.'
           example: '#4DBB52'
@@ -11057,87 +10265,6 @@ components:
           anyOf:
             -
               $ref: '#/components/schemas/User-read_Camp.Periods_Period.Days_Camp.CampCollaborations_CampCollaboration.User'
-            -
-              type: 'null'
-          readOnly: true
-      required:
-        - camp
-        - role
-        - status
-      type: object
-    CampCollaboration-read_CampCollaboration.Camp_CampCollaboration.User:
-      description: 'A user participating in some way in the planning or realization of a camp.'
-      properties:
-        abbreviation:
-          description: 'The abbreviation in the avatar.'
-          example: AB
-          maxLength: 2
-          type:
-            - 'null'
-            - string
-        camp:
-          anyOf:
-            -
-              $ref: '#/components/schemas/Camp-read_CampCollaboration.Camp_CampCollaboration.User'
-            -
-              type: 'null'
-          readOnly: true
-        color:
-          description: 'The color of the avatar as a hex color string.'
-          example: '#4DBB52'
-          maxLength: 8
-          pattern: '^(#[0-9a-zA-Z]{6})$'
-          type:
-            - 'null'
-            - string
-        id:
-          description: 'An internal, unique, randomly generated identifier of this entity.'
-          example: 1a2b3c4d
-          maxLength: 16
-          readOnly: true
-          type: string
-        inviteEmail:
-          description: |-
-            The receiver email address of the invitation email, in case the collaboration does not yet have
-            a user account. Either this field or the user field should be null.
-          example: some-email@example.com
-          externalDocs:
-            url: 'https://schema.org/email'
-          format: email
-          maxLength: 128
-          minLength: 1
-          type:
-            - 'null'
-            - string
-        role:
-          description: |-
-            The role that this person has in the camp. Depending on the role, the collaborator might have
-            different access rights. There must always be at least one manager in a camp.
-          enum:
-            - guest
-            - manager
-            - member
-          example: member
-          maxLength: 16
-          type: string
-        status:
-          default: invited
-          description: |-
-            Indicates whether the collaborator is still invited, has left the camp, or is
-            participating normally. Cannot be set when creating a campCollaboration, but can be
-            updated depending on the current status and the updater's access rights. The status
-            ESTABLISHED can only be reached via the /invitations endpoint.
-          enum:
-            - established
-            - inactive
-            - invited
-          example: inactive
-          maxLength: 16
-          type: string
-        user:
-          anyOf:
-            -
-              $ref: '#/components/schemas/User-read_CampCollaboration.Camp_CampCollaboration.User'
             -
               type: 'null'
           readOnly: true
@@ -11468,12 +10595,10 @@ components:
           readOnly: true
           type: array
         camp:
-          anyOf:
-            -
-              $ref: '#/components/schemas/Camp'
-            -
-              type: 'null'
-          readOnly: true
+          description: 'The camp that the collaborator is part of. Cannot be changed once the campCollaboration is created.'
+          example: /camps/1a2b3c4d
+          format: iri-reference
+          type: string
         color:
           description: 'The color of the avatar as a hex color string.'
           example: '#4DBB52'
@@ -11573,12 +10698,9 @@ components:
           readOnly: true
           type: array
         camp:
-          anyOf:
-            -
-              $ref: '#/components/schemas/Camp.jsonMergePatch'
-            -
-              type: 'null'
-          readOnly: true
+          $ref: '#/components/schemas/Camp.jsonMergePatch'
+          description: 'The camp that the collaborator is part of. Cannot be changed once the campCollaboration is created.'
+          example: /camps/1a2b3c4d
         color:
           description: 'The color of the avatar as a hex color string.'
           example: '#4DBB52'
@@ -11672,12 +10794,10 @@ components:
           readOnly: true
           type: array
         camp:
-          anyOf:
-            -
-              $ref: '#/components/schemas/Camp'
-            -
-              type: 'null'
-          readOnly: true
+          description: 'The camp that the collaborator is part of. Cannot be changed once the campCollaboration is created.'
+          example: /camps/1a2b3c4d
+          format: iri-reference
+          type: string
         color:
           description: 'The color of the avatar as a hex color string.'
           example: '#4DBB52'
@@ -11777,12 +10897,9 @@ components:
           readOnly: true
           type: array
         camp:
-          anyOf:
-            -
-              $ref: '#/components/schemas/Camp.jsonMergePatch'
-            -
-              type: 'null'
-          readOnly: true
+          $ref: '#/components/schemas/Camp.jsonMergePatch'
+          description: 'The camp that the collaborator is part of. Cannot be changed once the campCollaboration is created.'
+          example: /camps/1a2b3c4d
         color:
           description: 'The color of the avatar as a hex color string.'
           example: '#4DBB52'
@@ -11875,12 +10992,10 @@ components:
           readOnly: true
           type: array
         camp:
-          anyOf:
-            -
-              $ref: '#/components/schemas/Camp'
-            -
-              type: 'null'
-          readOnly: true
+          description: 'The camp that the collaborator is part of. Cannot be changed once the campCollaboration is created.'
+          example: /camps/1a2b3c4d
+          format: iri-reference
+          type: string
         color:
           description: 'The color of the avatar as a hex color string.'
           example: '#4DBB52'
@@ -12144,87 +11259,6 @@ components:
           anyOf:
             -
               $ref: '#/components/schemas/User.html-read_Camp.Periods_Period.Days_Camp.CampCollaborations_CampCollaboration.User'
-            -
-              type: 'null'
-          readOnly: true
-      required:
-        - camp
-        - role
-        - status
-      type: object
-    CampCollaboration.html-read_CampCollaboration.Camp_CampCollaboration.User:
-      description: 'A user participating in some way in the planning or realization of a camp.'
-      properties:
-        abbreviation:
-          description: 'The abbreviation in the avatar.'
-          example: AB
-          maxLength: 2
-          type:
-            - 'null'
-            - string
-        camp:
-          anyOf:
-            -
-              $ref: '#/components/schemas/Camp.html-read_CampCollaboration.Camp_CampCollaboration.User'
-            -
-              type: 'null'
-          readOnly: true
-        color:
-          description: 'The color of the avatar as a hex color string.'
-          example: '#4DBB52'
-          maxLength: 8
-          pattern: '^(#[0-9a-zA-Z]{6})$'
-          type:
-            - 'null'
-            - string
-        id:
-          description: 'An internal, unique, randomly generated identifier of this entity.'
-          example: 1a2b3c4d
-          maxLength: 16
-          readOnly: true
-          type: string
-        inviteEmail:
-          description: |-
-            The receiver email address of the invitation email, in case the collaboration does not yet have
-            a user account. Either this field or the user field should be null.
-          example: some-email@example.com
-          externalDocs:
-            url: 'https://schema.org/email'
-          format: email
-          maxLength: 128
-          minLength: 1
-          type:
-            - 'null'
-            - string
-        role:
-          description: |-
-            The role that this person has in the camp. Depending on the role, the collaborator might have
-            different access rights. There must always be at least one manager in a camp.
-          enum:
-            - guest
-            - manager
-            - member
-          example: member
-          maxLength: 16
-          type: string
-        status:
-          default: invited
-          description: |-
-            Indicates whether the collaborator is still invited, has left the camp, or is
-            participating normally. Cannot be set when creating a campCollaboration, but can be
-            updated depending on the current status and the updater's access rights. The status
-            ESTABLISHED can only be reached via the /invitations endpoint.
-          enum:
-            - established
-            - inactive
-            - invited
-          example: inactive
-          maxLength: 16
-          type: string
-        user:
-          anyOf:
-            -
-              $ref: '#/components/schemas/User.html-read_CampCollaboration.Camp_CampCollaboration.User'
             -
               type: 'null'
           readOnly: true
@@ -13304,20 +12338,6 @@ components:
         - id
         - type
       type: object
-    CampCollaboration.jsonhal-read_CampCollaboration.Camp_CampCollaboration.User:
-      allOf:
-        -
-          $ref: '#/components/schemas/CampCollaboration-read_CampCollaboration.Camp_CampCollaboration.User'
-        -
-          properties:
-            _links:
-              properties:
-                self:
-                  properties: { href: { format: iri-reference, type: string } }
-                  type: object
-              type: object
-          type: object
-      description: 'A user participating in some way in the planning or realization of a camp.'
     CampCollaboration.jsonhal-read_CampCollaboration.User:
       allOf:
         -
@@ -13462,91 +12482,6 @@ components:
               anyOf:
                 -
                   $ref: '#/components/schemas/User.jsonld-read_Camp.Periods_Period.Days_Camp.CampCollaborations_CampCollaboration.User'
-                -
-                  type: 'null'
-              readOnly: true
-          required:
-            - camp
-            - role
-            - status
-          type: object
-      description: 'A user participating in some way in the planning or realization of a camp.'
-    CampCollaboration.jsonld-read_CampCollaboration.Camp_CampCollaboration.User:
-      allOf:
-        -
-          $ref: '#/components/schemas/HydraItemBaseSchema'
-        -
-          properties:
-            abbreviation:
-              description: 'The abbreviation in the avatar.'
-              example: AB
-              maxLength: 2
-              type:
-                - 'null'
-                - string
-            camp:
-              anyOf:
-                -
-                  $ref: '#/components/schemas/Camp.jsonld-read_CampCollaboration.Camp_CampCollaboration.User'
-                -
-                  type: 'null'
-              readOnly: true
-            color:
-              description: 'The color of the avatar as a hex color string.'
-              example: '#4DBB52'
-              maxLength: 8
-              pattern: '^(#[0-9a-zA-Z]{6})$'
-              type:
-                - 'null'
-                - string
-            id:
-              description: 'An internal, unique, randomly generated identifier of this entity.'
-              example: 1a2b3c4d
-              maxLength: 16
-              readOnly: true
-              type: string
-            inviteEmail:
-              description: |-
-                The receiver email address of the invitation email, in case the collaboration does not yet have
-                a user account. Either this field or the user field should be null.
-              example: some-email@example.com
-              externalDocs:
-                url: 'https://schema.org/email'
-              format: email
-              maxLength: 128
-              minLength: 1
-              type:
-                - 'null'
-                - string
-            role:
-              description: |-
-                The role that this person has in the camp. Depending on the role, the collaborator might have
-                different access rights. There must always be at least one manager in a camp.
-              enum:
-                - guest
-                - manager
-                - member
-              example: member
-              maxLength: 16
-              type: string
-            status:
-              default: invited
-              description: |-
-                Indicates whether the collaborator is still invited, has left the camp, or is
-                participating normally. Cannot be set when creating a campCollaboration, but can be
-                updated depending on the current status and the updater's access rights. The status
-                ESTABLISHED can only be reached via the /invitations endpoint.
-              enum:
-                - established
-                - inactive
-                - invited
-              example: inactive
-              maxLength: 16
-              type: string
-            user:
-              anyOf:
-                -
-                  $ref: '#/components/schemas/User.jsonld-read_CampCollaboration.Camp_CampCollaboration.User'
                 -
                   type: 'null'
               readOnly: true
@@ -47866,6 +46801,11 @@ components:
             - 'null'
             - string
           writeOnly: true
+        cacheTags:
+          items:
+            type: string
+          readOnly: true
+          type: array
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -48074,48 +47014,6 @@ components:
           format: iri-reference
           type: string
       type: object
-    User-read_CampCollaboration.Camp_CampCollaboration.User:
-      description: |-
-        A person using eCamp.
-        The properties available for all other eCamp users are here.
-      properties:
-        abbreviation:
-          description: 'A displayable name of the user.'
-          example: AB
-          readOnly: true
-          type:
-            - 'null'
-            - string
-        color:
-          description: 'A displayable name of the user.'
-          example: '#ff0000'
-          readOnly: true
-          type:
-            - 'null'
-            - string
-        displayName:
-          description: 'A displayable name of the user.'
-          example: 'Robert Baden-Powell'
-          readOnly: true
-          type:
-            - 'null'
-            - string
-        id:
-          description: 'An internal, unique, randomly generated identifier of this entity.'
-          example: 1a2b3c4d
-          maxLength: 16
-          readOnly: true
-          type: string
-        profile:
-          example:
-            email: bi-pi@example.com
-            firstname: Robert
-            language: en
-            nickname: Bi-Pi
-            surname: Baden-Powell
-          format: iri-reference
-          type: string
-      type: object
     User-read_CampCollaboration.User:
       description: |-
         A person using eCamp.
@@ -48250,6 +47148,11 @@ components:
             - 'null'
             - string
           writeOnly: true
+        cacheTags:
+          items:
+            type: string
+          readOnly: true
+          type: array
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -48511,48 +47414,6 @@ components:
           format: iri-reference
           type: string
       type: object
-    User.html-read_CampCollaboration.Camp_CampCollaboration.User:
-      description: |-
-        A person using eCamp.
-        The properties available for all other eCamp users are here.
-      properties:
-        abbreviation:
-          description: 'A displayable name of the user.'
-          example: AB
-          readOnly: true
-          type:
-            - 'null'
-            - string
-        color:
-          description: 'A displayable name of the user.'
-          example: '#ff0000'
-          readOnly: true
-          type:
-            - 'null'
-            - string
-        displayName:
-          description: 'A displayable name of the user.'
-          example: 'Robert Baden-Powell'
-          readOnly: true
-          type:
-            - 'null'
-            - string
-        id:
-          description: 'An internal, unique, randomly generated identifier of this entity.'
-          example: 1a2b3c4d
-          maxLength: 16
-          readOnly: true
-          type: string
-        profile:
-          example:
-            email: bi-pi@example.com
-            firstname: Robert
-            language: en
-            nickname: Bi-Pi
-            surname: Baden-Powell
-          format: iri-reference
-          type: string
-      type: object
     User.html-read_CampCollaboration.User:
       description: |-
         A person using eCamp.
@@ -48687,6 +47548,11 @@ components:
             - 'null'
             - string
           writeOnly: true
+        cacheTags:
+          items:
+            type: string
+          readOnly: true
+          type: array
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -48818,6 +47684,11 @@ components:
                 - 'null'
                 - string
               writeOnly: true
+            cacheTags:
+              items:
+                type: string
+              readOnly: true
+              type: array
             color:
               description: 'A displayable name of the user.'
               example: '#ff0000'
@@ -48919,6 +47790,11 @@ components:
                 - 'null'
                 - string
               writeOnly: true
+            cacheTags:
+              items:
+                type: string
+              readOnly: true
+              type: array
             color:
               description: 'A displayable name of the user.'
               example: '#ff0000'
@@ -49026,6 +47902,11 @@ components:
                 - 'null'
                 - string
               writeOnly: true
+            cacheTags:
+              items:
+                type: string
+              readOnly: true
+              type: array
             color:
               description: 'A displayable name of the user.'
               example: '#ff0000'
@@ -49128,6 +48009,11 @@ components:
                 - 'null'
                 - string
               writeOnly: true
+            cacheTags:
+              items:
+                type: string
+              readOnly: true
+              type: array
             color:
               description: 'A displayable name of the user.'
               example: '#ff0000'
@@ -49302,52 +48188,6 @@ components:
         A person using eCamp.
         The properties available for all other eCamp users are here.
     User.jsonld-read_Camp.Periods_Period.Days_Camp.CampCollaborations_CampCollaboration.User:
-      allOf:
-        -
-          $ref: '#/components/schemas/HydraItemBaseSchema'
-        -
-          properties:
-            abbreviation:
-              description: 'A displayable name of the user.'
-              example: AB
-              readOnly: true
-              type:
-                - 'null'
-                - string
-            color:
-              description: 'A displayable name of the user.'
-              example: '#ff0000'
-              readOnly: true
-              type:
-                - 'null'
-                - string
-            displayName:
-              description: 'A displayable name of the user.'
-              example: 'Robert Baden-Powell'
-              readOnly: true
-              type:
-                - 'null'
-                - string
-            id:
-              description: 'An internal, unique, randomly generated identifier of this entity.'
-              example: 1a2b3c4d
-              maxLength: 16
-              readOnly: true
-              type: string
-            profile:
-              example:
-                email: bi-pi@example.com
-                firstname: Robert
-                language: en
-                nickname: Bi-Pi
-                surname: Baden-Powell
-              format: iri-reference
-              type: string
-          type: object
-      description: |-
-        A person using eCamp.
-        The properties available for all other eCamp users are here.
-    User.jsonld-read_CampCollaboration.Camp_CampCollaboration.User:
       allOf:
         -
           $ref: '#/components/schemas/HydraItemBaseSchema'
@@ -51189,19 +50029,19 @@ paths:
               schema:
                 allOf:
                   - { $ref: '#/components/schemas/HalCollectionBaseSchemaNoPagination' }
-                  - { properties: { _embedded: { additionalProperties: { items: { $ref: '#/components/schemas/CampCollaboration.jsonhal-read_CampCollaboration.Camp_CampCollaboration.User' }, type: array } } }, type: object }
-                description: 'CampCollaboration.jsonhal-read_CampCollaboration.Camp_CampCollaboration.User collection.'
+                  - { properties: { _embedded: { additionalProperties: { items: { $ref: '#/components/schemas/CampCollaboration.jsonhal-read_CampCollaboration.User' }, type: array } } }, type: object }
+                description: 'CampCollaboration.jsonhal-read_CampCollaboration.User collection.'
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/CampCollaboration-read_CampCollaboration.Camp_CampCollaboration.User'
+                  $ref: '#/components/schemas/CampCollaboration-read_CampCollaboration.User'
                 type: array
             application/ld+json:
               schema:
                 allOf:
                   - { $ref: '#/components/schemas/HydraCollectionBaseSchemaNoPagination' }
-                  - { properties: { member: { items: { $ref: '#/components/schemas/CampCollaboration.jsonld-read_CampCollaboration.Camp_CampCollaboration.User' }, type: array } }, required: [member], type: object }
-                description: 'CampCollaboration.jsonld-read_CampCollaboration.Camp_CampCollaboration.User collection.'
+                  - { properties: { member: { items: { $ref: '#/components/schemas/CampCollaboration.jsonld-read_CampCollaboration.User' }, type: array } }, required: [member], type: object }
+                description: 'CampCollaboration.jsonld-read_CampCollaboration.User collection.'
                 type: object
             application/vnd.api+json:
               schema:
@@ -51212,7 +50052,7 @@ paths:
             text/html:
               schema:
                 items:
-                  $ref: '#/components/schemas/CampCollaboration.html-read_CampCollaboration.Camp_CampCollaboration.User'
+                  $ref: '#/components/schemas/CampCollaboration.html-read_CampCollaboration.User'
                 type: array
           description: 'CampCollaboration collection'
         403:
@@ -51935,19 +50775,19 @@ paths:
               schema:
                 allOf:
                   - { $ref: '#/components/schemas/HalCollectionBaseSchemaNoPagination' }
-                  - { properties: { _embedded: { additionalProperties: { items: { $ref: '#/components/schemas/CampCollaboration.jsonhal-read_CampCollaboration.Camp_CampCollaboration.User' }, type: array } } }, type: object }
-                description: 'CampCollaboration.jsonhal-read_CampCollaboration.Camp_CampCollaboration.User collection.'
+                  - { properties: { _embedded: { additionalProperties: { items: { $ref: '#/components/schemas/CampCollaboration.jsonhal-read_CampCollaboration.User' }, type: array } } }, type: object }
+                description: 'CampCollaboration.jsonhal-read_CampCollaboration.User collection.'
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/CampCollaboration-read_CampCollaboration.Camp_CampCollaboration.User'
+                  $ref: '#/components/schemas/CampCollaboration-read_CampCollaboration.User'
                 type: array
             application/ld+json:
               schema:
                 allOf:
                   - { $ref: '#/components/schemas/HydraCollectionBaseSchemaNoPagination' }
-                  - { properties: { member: { items: { $ref: '#/components/schemas/CampCollaboration.jsonld-read_CampCollaboration.Camp_CampCollaboration.User' }, type: array } }, required: [member], type: object }
-                description: 'CampCollaboration.jsonld-read_CampCollaboration.Camp_CampCollaboration.User collection.'
+                  - { properties: { member: { items: { $ref: '#/components/schemas/CampCollaboration.jsonld-read_CampCollaboration.User' }, type: array } }, required: [member], type: object }
+                description: 'CampCollaboration.jsonld-read_CampCollaboration.User collection.'
                 type: object
             application/vnd.api+json:
               schema:
@@ -51958,7 +50798,7 @@ paths:
             text/html:
               schema:
                 items:
-                  $ref: '#/components/schemas/CampCollaboration.html-read_CampCollaboration.Camp_CampCollaboration.User'
+                  $ref: '#/components/schemas/CampCollaboration.html-read_CampCollaboration.User'
                 type: array
           description: 'CampCollaboration collection'
         403:

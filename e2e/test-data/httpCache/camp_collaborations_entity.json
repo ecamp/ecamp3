@@ -1,0 +1,35 @@
+{
+  "_links": {
+    "self": {
+      "href": "/api/camp_collaborations/146c0608237f"
+    },
+    "user": {
+      "href": "/api/users/9145944210a7"
+    },
+    "camp": {
+      "href": "/api/camps/5d28f99890bc"
+    }
+  },
+  "_embedded": {
+    "user": {
+      "_links": {
+        "self": {
+          "href": "/api/users/9145944210a7"
+        },
+        "profile": {
+          "href": "/api/profiles/5e387cad273d"
+        }
+      },
+      "id": "9145944210a7",
+      "displayName": "Bi-Pi",
+      "color": "#6a209b",
+      "abbreviation": "⚜️"
+    }
+  },
+  "inviteEmail": null,
+  "status": "established",
+  "role": "manager",
+  "color": null,
+  "abbreviation": null,
+  "id": "146c0608237f"
+}
