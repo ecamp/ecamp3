@@ -92,6 +92,7 @@ class UriTemplateNormalizerTest extends TestCase {
             'camp' => ['href' => '/camps'],
         ]]);
         $resource = new Entrypoint(new ResourceNameCollection([Camp::class]));
+        $this->uriTemplateFactory->method('getShortNames')->willReturn(['camp']);
         $this->uriTemplateFactory->expects($this->once())->method('createFromShortname')->willReturn(['/camps', false]);
 
         // when
@@ -121,6 +122,7 @@ class UriTemplateNormalizerTest extends TestCase {
             'camp' => ['href' => '/camps'],
         ]]);
         $resource = new Entrypoint(new ResourceNameCollection([Camp::class]));
+        $this->uriTemplateFactory->method('getShortNames')->willReturn(['camp']);
         $this->uriTemplateFactory->expects($this->once())->method('createFromShortname')->willReturn(['/camps{/id}', true]);
 
         // when
@@ -151,6 +153,7 @@ class UriTemplateNormalizerTest extends TestCase {
             'activity' => ['href' => '/activities'],
         ]]);
         $resource = new Entrypoint(new ResourceNameCollection([Activity::class]));
+        $this->uriTemplateFactory->method('getShortNames')->willReturn(['activity']);
         $this->uriTemplateFactory->expects($this->once())->method('createFromShortname')->willReturn(['/activities{?camp,camp[]}', true]);
 
         // when
@@ -181,6 +184,7 @@ class UriTemplateNormalizerTest extends TestCase {
             'activity' => ['href' => '/activities'],
         ]]);
         $resource = new Entrypoint(new ResourceNameCollection([Activity::class]));
+        $this->uriTemplateFactory->method('getShortNames')->willReturn(['activity']);
         $this->uriTemplateFactory->expects($this->once())->method('createFromShortname')->willReturn(['/activities{/id}{?camp,camp[]}', true]);
 
         // when
@@ -195,6 +199,39 @@ class UriTemplateNormalizerTest extends TestCase {
                     ],
                     'activities' => [
                         'href' => '/activities{/id}{?camp,camp[]}',
+                        'templated' => true,
+                    ],
+                    ...$this->loginAndOauthLinks,
+                ],
+            ]
+        ));
+    }
+
+    #[AllowMockObjectsWithoutExpectations]
+    public function testSkipsResourcesWithoutUriTemplate() {
+        // given
+        $this->decorated->expects($this->once())->method('normalize')->willReturn(['_links' => [
+            'self' => ['href' => '/'],
+        ]]);
+        $resource = new Entrypoint(new ResourceNameCollection([Camp::class]));
+        $this->uriTemplateFactory->method('getShortNames')->willReturn(['camp', 'error']);
+        $this->uriTemplateFactory->method('createFromShortname')->willReturnCallback(fn (string $shortName) => match ($shortName) {
+            'camp' => ['/camps{/id}', true],
+            'error' => [null, false],
+        });
+
+        // when
+        $normalize = $this->uriTemplateNormalizer->normalize($resource);
+
+        // then
+        self::assertThat($normalize, self::equalTo(
+            [
+                '_links' => [
+                    'self' => [
+                        'href' => '/',
+                    ],
+                    'camps' => [
+                        'href' => '/camps{/id}',
                         'templated' => true,
                     ],
                     ...$this->loginAndOauthLinks,
