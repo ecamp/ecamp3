@@ -175,4 +175,17 @@ class DeletePeriodTest extends ECampApiTestCase {
             ],
         ]);
     }
+
+    public function testDeletePeriodPurgesCascadeDeletedMaterialItems() {
+        $client = static::createClientWithCredentials();
+        $cacheManager = $this->mockCacheManager();
+
+        $period = static::getFixture('period1');
+        $client->request('DELETE', '/periods/'.$period->getId());
+
+        $this->assertResponseStatusCodeSame(204);
+        $tags = $cacheManager->getInvalidatedTags();
+        self::assertContains(static::getFixture('materialItem1period1')->getId(), $tags);
+        self::assertContains('/material_lists/'.static::getFixture('materialList1')->getId().'/material_items', $tags);
+    }
 }

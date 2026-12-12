@@ -1,0 +1,89 @@
+{
+  "_links": {
+    "self": {
+      "href": "/api/material_lists/049b1890fb94/material_items.jsonhal"
+    },
+    "items": [
+      {
+        "href": "/api/material_items/12a721a69bc6"
+      },
+      {
+        "href": "/api/material_items/2ec64be0833b"
+      },
+      {
+        "href": "/api/material_items/7c1a3a8f939f"
+      }
+    ]
+  },
+  "totalItems": 3,
+  "_embedded": {
+    "items": [
+      {
+        "_links": {
+          "self": {
+            "href": "/api/material_items/12a721a69bc6"
+          },
+          "camp": {
+            "href": "/api/camps/5d28f99890bc"
+          },
+          "materialList": {
+            "href": "/api/material_lists/049b1890fb94"
+          },
+          "period": null,
+          "materialNode": {
+            "href": "/api/content_node/material_nodes/76b43733c8d2"
+          }
+        },
+        "article": "Spaten",
+        "quantity": 6,
+        "unit": null,
+        "done": false,
+        "id": "12a721a69bc6"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "/api/material_items/2ec64be0833b"
+          },
+          "camp": {
+            "href": "/api/camps/5d28f99890bc"
+          },
+          "materialList": {
+            "href": "/api/material_lists/049b1890fb94"
+          },
+          "period": null,
+          "materialNode": {
+            "href": "/api/content_node/material_nodes/943f3caf8ed8"
+          }
+        },
+        "article": "Blacken",
+        "quantity": 5,
+        "unit": null,
+        "done": false,
+        "id": "2ec64be0833b"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "/api/material_items/7c1a3a8f939f"
+          },
+          "camp": {
+            "href": "/api/camps/5d28f99890bc"
+          },
+          "materialList": {
+            "href": "/api/material_lists/049b1890fb94"
+          },
+          "period": null,
+          "materialNode": {
+            "href": "/api/content_node/material_nodes/943f3caf8ed8"
+          }
+        },
+        "article": "Spitzhacken",
+        "quantity": 8,
+        "unit": null,
+        "done": false,
+        "id": "7c1a3a8f939f"
+      }
+    ]
+  }
+}

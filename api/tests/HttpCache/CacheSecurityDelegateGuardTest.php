@@ -95,8 +95,10 @@ class CacheSecurityDelegateGuardTest extends KernelTestCase {
             '/camps/{campId}/activities{._format}' => 'shared',
             '/camps/{campId}/categories{._format}' => 'user',
             '/camps/{campId}/checklists{._format}' => 'shared',
+            '/content_node/material_nodes/{materialNodeId}/material_items{._format}' => 'shared',
             '/content_types/{id}{._format}' => 'public',
             '/content_types{._format}' => 'public',
+            '/material_lists/{materialListId}/material_items{._format}' => 'shared',
             '/periods/{periodId}/days{._format}' => 'shared',
             '/periods/{periodId}/schedule_entries{._format}' => 'shared',
         ], $cached);

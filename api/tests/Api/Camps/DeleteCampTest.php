@@ -124,4 +124,19 @@ class DeleteCampTest extends ECampApiTestCase {
         $client->request('GET', $this->getIriFor(static::$fixtures['columnLayout2']));
         $this->assertResponseStatusCodeSame(404);
     }
+
+    public function testDeleteCampPurgesMaterialItems() {
+        $client = static::createClientWithCredentials();
+        $cacheManager = $this->mockCacheManager();
+
+        $camp = static::getFixture('camp1');
+        $client->request('DELETE', '/camps/'.$camp->getId());
+
+        $this->assertResponseStatusCodeSame(204);
+        $tags = $cacheManager->getInvalidatedTags();
+        $materialListItems = '/material_lists/'.static::getFixture('materialList1')->getId().'/material_items';
+        self::assertContains(static::getFixture('materialItem1')->getId(), $tags);
+        self::assertContains(static::getFixture('materialItem1period1')->getId(), $tags);
+        self::assertContains($materialListItems, $tags);
+    }
 }

@@ -67,9 +67,13 @@ class MaterialList extends BaseEntity implements BelongsToCampInterface, CopyFro
         exactMessage: 'It\'s not possible to delete a material list as long as it has items linked to it.',
         groups: ['delete']
     )]
-    #[ApiProperty(writable: false, example: '["/material_items/1a2b3c4d"]')]
+    #[ApiProperty(
+        writable: false,
+        uriTemplate: MaterialItem::MATERIALLIST_SUBRESOURCE_URI_TEMPLATE,
+        example: '/material_lists/1a2b3c4d/material_items'
+    )]
     #[Groups(['read'])]
-    #[ORM\OneToMany(targetEntity: MaterialItem::class, mappedBy: 'materialList')]
+    #[ORM\OneToMany(targetEntity: MaterialItem::class, mappedBy: 'materialList', fetch: 'EXTRA_LAZY')]
     #[ORM\OrderBy(['article' => \SortDirection::Ascending, 'createTime' => \SortDirection::Ascending])]
     public Collection $materialItems;
 
