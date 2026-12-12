@@ -72,7 +72,7 @@ class UriTemplateFactory {
 
     /**
      * Create an URI template based on the allowed parameters for the specified entity.
-     * Uses the first (non-subresource) GetCollection operation, or the fist Post operation if there is no such GetCollection
+     * Uses the first (non-subresource) GetCollection operation, or the fist Post operation if there is no such GetCollection.
      *
      * @return array contains the templated URI (or null when not successful), as well as a boolean flag which
      *               indicates whether any template parameters are present in the URI

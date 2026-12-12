@@ -6,7 +6,6 @@
 /activity_responsibles/item: 7
 /camps: 10
 /camps/item: 18
-/camp_collaborations: 6
 /camp_collaborations/item: 6
 /categories: 5
 /categories/item: 10
@@ -32,8 +31,6 @@
 '/activities?camp=': 11
 '/activity_progress_labels?camp=': 5
 '/activity_responsibles?activity.camp=': 5
-'/camp_collaborations?camp=': 6
-'/camp_collaborations?activityResponsibles.activity=': 5
 '/categories?camp=': 5
 '/comments?camp=': 5
 '/content_types?categories=': 5
