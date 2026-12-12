@@ -1,0 +1,39 @@
+{
+  "_links": {
+    "self": {
+      "href": "/api/content_node/material_nodes/0f869c953b6b/material_items.jsonhal"
+    },
+    "items": [
+      {
+        "href": "/api/material_items/ad4a17b7a9be"
+      }
+    ]
+  },
+  "totalItems": 1,
+  "_embedded": {
+    "items": [
+      {
+        "_links": {
+          "self": {
+            "href": "/api/material_items/ad4a17b7a9be"
+          },
+          "camp": {
+            "href": "/api/camps/5d28f99890bc"
+          },
+          "materialList": {
+            "href": "/api/material_lists/2a66659e9aa5"
+          },
+          "period": null,
+          "materialNode": {
+            "href": "/api/content_node/material_nodes/0f869c953b6b"
+          }
+        },
+        "article": "Schnur",
+        "quantity": 4,
+        "unit": "m",
+        "done": false,
+        "id": "ad4a17b7a9be"
+      }
+    ]
+  }
+}

@@ -174,4 +174,20 @@ class DeleteActivityTest extends ECampApiTestCase {
         self::assertContains(static::getFixture('period1')->getId().'^scheduleEntryNumbers', $tags);
         self::assertContains(static::getFixture('period2')->getId().'^scheduleEntryNumbers', $tags);
     }
+
+    public function testDeleteActivityPurgesCascadeDeletedMaterialItems() {
+        $client = static::createClientWithCredentials();
+        $cacheManager = $this->mockCacheManager();
+
+        $activity = static::getFixture('activity1');
+        $client->request('DELETE', '/activities/'.$activity->getId());
+
+        $this->assertResponseStatusCodeSame(204);
+        $tags = $cacheManager->getInvalidatedTags();
+        $materialNode = static::getFixture('materialNode1');
+        self::assertContains($materialNode->getId(), $tags);
+        self::assertContains(static::getFixture('materialItem1')->getId(), $tags);
+        self::assertContains('/content_node/material_nodes/'.$materialNode->getId().'/material_items', $tags);
+        self::assertContains('/material_lists/'.static::getFixture('materialList1')->getId().'/material_items', $tags);
+    }
 }

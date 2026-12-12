@@ -23,6 +23,7 @@ use ApiPlatform\Metadata\Resource\Factory\ResourceMetadataCollectionFactoryInter
 use ApiPlatform\Metadata\Resource\ResourceMetadataCollection;
 use ApiPlatform\Metadata\ResourceClassResolverInterface;
 use ApiPlatform\Metadata\UrlGeneratorInterface;
+use App\HttpCache\DatabaseCascadeResolver;
 use App\HttpCache\PurgeHttpCacheListener;
 use App\HttpCache\RelationTagResolver;
 use App\Tests\HttpCache\Entity\ContainNonResource;
@@ -267,6 +268,7 @@ class PurgeHttpCacheListenerTest extends TestCase {
             cacheManager: $cacheManagerProphecy,
             em: $entityManager,
             relationTagResolver: $this->relationTagResolver(),
+            databaseCascadeResolver: $this->databaseCascadeResolver(),
         );
         $listener->onFlush();
         $listener->postFlush();
@@ -345,6 +347,7 @@ class PurgeHttpCacheListenerTest extends TestCase {
             cacheManager: $cacheManagerProphecy,
             em: $emProphecy,
             relationTagResolver: $this->relationTagResolver(),
+            databaseCascadeResolver: $this->databaseCascadeResolver(),
         );
         $listener->preUpdate($eventArgs);
         $listener->postFlush();
@@ -391,6 +394,7 @@ class PurgeHttpCacheListenerTest extends TestCase {
             cacheManager: $cacheManagerProphecy,
             em: $emProphecy,
             relationTagResolver: $this->relationTagResolver(),
+            databaseCascadeResolver: $this->databaseCascadeResolver(),
         );
         $listener->preUpdate($eventArgs);
         $listener->postFlush();
@@ -437,6 +441,7 @@ class PurgeHttpCacheListenerTest extends TestCase {
             cacheManager: $cacheManagerProphecy,
             em: $emProphecy,
             relationTagResolver: $this->relationTagResolver(),
+            databaseCascadeResolver: $this->databaseCascadeResolver(),
         );
         $listener->onFlush();
     }
@@ -520,6 +525,7 @@ class PurgeHttpCacheListenerTest extends TestCase {
             cacheManager: $cacheManagerProphecy,
             em: $emProphecy,
             relationTagResolver: $this->relationTagResolver(),
+            databaseCascadeResolver: $this->databaseCascadeResolver(),
         );
         $listener->onFlush();
     }
@@ -583,6 +589,7 @@ class PurgeHttpCacheListenerTest extends TestCase {
             cacheManager: $cacheManagerProphecy,
             em: $emProphecy,
             relationTagResolver: $this->relationTagResolver(),
+            databaseCascadeResolver: $this->databaseCascadeResolver(),
         );
         $listener->onFlush();
 
@@ -634,6 +641,7 @@ class PurgeHttpCacheListenerTest extends TestCase {
             cacheManager: $cacheManagerProphecy,
             em: $emProphecy,
             relationTagResolver: $this->relationTagResolver(),
+            databaseCascadeResolver: $this->databaseCascadeResolver(),
         );
         $listener->onFlush();
     }
@@ -682,6 +690,7 @@ class PurgeHttpCacheListenerTest extends TestCase {
             cacheManager: $this->cacheManagerProphecy,
             em: $em,
             relationTagResolver: $this->relationTagResolver(),
+            databaseCascadeResolver: $this->databaseCascadeResolver(),
         );
         $listener->onFlush();
         $listener->postFlush();
@@ -733,6 +742,7 @@ class PurgeHttpCacheListenerTest extends TestCase {
             cacheManager: $this->cacheManagerProphecy,
             em: $em,
             relationTagResolver: $this->relationTagResolver(),
+            databaseCascadeResolver: $this->databaseCascadeResolver(),
         );
         $listener->onFlush();
         $listener->postFlush();
@@ -784,12 +794,104 @@ class PurgeHttpCacheListenerTest extends TestCase {
             cacheManager: $this->cacheManagerProphecy,
             em: $this->emProphecy,
             relationTagResolver: $this->relationTagResolver(),
+            databaseCascadeResolver: $this->databaseCascadeResolver(),
         );
         $listener->onFlush();
         $listener->postFlush();
     }
 
+    #[AllowMockObjectsWithoutExpectations]
+    public function testDeleteShouldPurgeDatabaseCascades(): void {
+        // given
+        $toDelete = $this->createDummyWithRelatedDummy('1', '100');
+        $deletedByDatabase = $this->createDummyWithRelatedDummy('2', '101');
+        $nulledByDatabase = $this->createDummyWithRelatedDummy('3', '102');
+
+        $this->uowProphecy = $this->createStub(UnitOfWork::class);
+        $this->uowProphecy->method('getScheduledEntityInsertions')->willReturn([]);
+        $this->uowProphecy->method('getScheduledEntityUpdates')->willReturn([]);
+        $this->uowProphecy->method('getScheduledEntityDeletions')->willReturn([$toDelete]);
+        $this->uowProphecy->method('getScheduledCollectionUpdates')->willReturn([]);
+        $this->uowProphecy->method('getScheduledCollectionDeletions')->willReturn([]);
+        $this->uowProphecy->method('getEntityChangeSet')->willReturn([]);
+
+        $databaseCascadeResolver = $this->createMock(DatabaseCascadeResolver::class);
+        $databaseCascadeResolver->expects($this->once())
+            ->method('resolve')
+            ->with([$toDelete])
+            ->willReturn(['deleted' => [$deletedByDatabase], 'nulled' => [$nulledByDatabase]])
+        ;
+
+        $iriConverter = $this->createStub(IriConverterInterface::class);
+        $iriConverter->method('getIriFromResource')->willReturnCallback(
+            fn (object|string $resource, ...$args) => $resource instanceof RelatedDummy
+                ? '/related_dummies/'.$resource->getId()
+                : $this->iriConverterProphecy->getIriFromResource($resource, ...$args)
+        );
+
+        $propertyAccessor = $this->createStub(PropertyAccessorInterface::class);
+        $propertyAccessor->method('isReadable')->willReturnCallback(
+            fn (array|object $obj, PropertyPathInterface|string $prop) => $obj instanceof Dummy && 'relatedDummy' === $prop
+        );
+        $propertyAccessor->method('getValue')->willReturnCallback(
+            fn (Dummy $obj) => $obj->getRelatedDummy()
+        );
+
+        $invalidatedTags = [];
+        $cacheManager = $this->createStub(CacheManager::class);
+        $cacheManager->method('invalidateTags')->willReturnCallback(function (array $tags) use (&$invalidatedTags, $cacheManager) {
+            $invalidatedTags = array_merge($invalidatedTags, $tags);
+
+            return $cacheManager;
+        });
+
+        // when
+        $listener = new PurgeHttpCacheListener(
+            iriConverter: $iriConverter,
+            resourceClassResolver: $this->resourceClassResolverProphecy,
+            propertyAccessor: $propertyAccessor,
+            resourceMetadataCollectionFactory: $this->metadataFactoryProphecy,
+            cacheManager: $cacheManager,
+            em: $this->emProphecy,
+            relationTagResolver: $this->relationTagResolver(),
+            databaseCascadeResolver: $databaseCascadeResolver,
+        );
+        $listener->onFlush();
+
+        // then
+        $this->assertEqualsCanonicalizing([
+            '/dummies/1',
+            '/dummies',
+            '/related_dummies/100/dummies',
+            '/related_dummies/100#dummies',
+            '/dummies/2',
+            '/dummies',
+            '/related_dummies/101/dummies',
+            '/related_dummies/101#dummies',
+            '/dummies/3',
+            '/dummies',
+            '/related_dummies/102/dummies',
+        ], $invalidatedTags);
+    }
+
+    private function createDummyWithRelatedDummy(string $id, string $relatedDummyId): Dummy {
+        $relatedDummy = new RelatedDummy();
+        $relatedDummy->setId($relatedDummyId);
+        $dummy = new Dummy();
+        $dummy->setId($id);
+        $dummy->setRelatedDummy($relatedDummy);
+
+        return $dummy;
+    }
+
     private function relationTagResolver(): RelationTagResolver {
         return $this->createRelationTagResolver();
+    }
+
+    private function databaseCascadeResolver(): DatabaseCascadeResolver {
+        $databaseCascadeResolver = $this->createStub(DatabaseCascadeResolver::class);
+        $databaseCascadeResolver->method('resolve')->willReturn(['deleted' => [], 'nulled' => []]);
+
+        return $databaseCascadeResolver;
     }
 }
