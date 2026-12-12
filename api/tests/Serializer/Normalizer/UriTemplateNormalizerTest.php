@@ -93,7 +93,7 @@ class UriTemplateNormalizerTest extends TestCase {
         ]]);
         $resource = new Entrypoint(new ResourceNameCollection([Camp::class]));
         $this->uriTemplateFactory->method('getShortNames')->willReturn(['camp']);
-        $this->uriTemplateFactory->expects($this->once())->method('createFromShortname')->willReturn(['/camps', false]);
+        $this->uriTemplateFactory->expects($this->once())->method('createFromShortname')->with('camp', true)->willReturn(['/camps', false]);
 
         // when
         $normalize = $this->uriTemplateNormalizer->normalize($resource);

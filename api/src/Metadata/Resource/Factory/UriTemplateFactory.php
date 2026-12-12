@@ -53,14 +53,14 @@ class UriTemplateFactory {
      *
      * @throws ResourceClassNotFoundException
      */
-    public function createFromShortname(string $shortName): array {
+    public function createFromShortname(string $shortName, bool $allowPostFallback = false): array {
         $resourceClass = $this->resourceNameMapping[lcfirst($shortName)] ?? null;
 
         if (!$resourceClass) {
             return [null, false];
         }
 
-        return $this->createFromResourceClass($resourceClass);
+        return $this->createFromResourceClass($resourceClass, $allowPostFallback);
     }
 
     /**
@@ -72,17 +72,17 @@ class UriTemplateFactory {
 
     /**
      * Create an URI template based on the allowed parameters for the specified entity.
-     * Uses the first (non-subresource) GetCollection operation, or the fist Post operation if there is no such GetCollection.
+     * Uses the first (non-subresource) GetCollection operation, or, if allowed, the first Post operation of a Doctrine entity without such GetCollection.
      *
      * @return array contains the templated URI (or null when not successful), as well as a boolean flag which
      *               indicates whether any template parameters are present in the URI
      *
      * @throws ResourceClassNotFoundException
      */
-    public function createFromResourceClass(string $resourceClass): array {
+    public function createFromResourceClass(string $resourceClass, bool $allowPostFallback = false): array {
         $resourceMetadataCollection = $this->resourceMetadataCollectionFactory->create($resourceClass);
         $baseOperation = $this->findTopLevelOperation($resourceMetadataCollection, GetCollection::class);
-        if (null === $baseOperation && null !== $this->managerRegistry->getManagerForClass($resourceClass)) {
+        if (null === $baseOperation && $allowPostFallback && null !== $this->managerRegistry->getManagerForClass($resourceClass)) {
             $baseOperation = $this->findTopLevelOperation($resourceMetadataCollection, Post::class);
         }
         if (null === $baseOperation) {

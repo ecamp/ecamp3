@@ -326,7 +326,7 @@ class UriTemplateFactoryTest extends TestCase {
         $this->createFactory();
 
         // when
-        [$uri, $templated] = $this->uriTemplateFactory->createFromShortname($resource);
+        [$uri, $templated] = $this->uriTemplateFactory->createFromShortname($resource, allowPostFallback: true);
 
         // then
         self::assertThat($uri, self::equalTo('/dummys{/id}'));
@@ -352,11 +352,29 @@ class UriTemplateFactoryTest extends TestCase {
         $this->createFactory();
 
         // when
-        [$uri, $templated] = $this->uriTemplateFactory->createFromShortname($resource);
+        [$uri, $templated] = $this->uriTemplateFactory->createFromShortname($resource, allowPostFallback: true);
 
         // then
         self::assertThat($uri, self::equalTo('/dummys{/id}{/action}'));
         self::assertThat($templated, self::isTrue());
+    }
+
+    public function testDoesNotFallBackToPostByDefault() {
+        // given
+        $resource = 'Dummy';
+        $this->resourceMetadataCollection->append(new ApiResource()->withShortName('Dummy')->withOperations(new Operations([
+            new Post(
+                name: '_api_/dummys{._format}_post'
+            ),
+        ])));
+        $this->createFactory();
+
+        // when
+        [$uri, $templated] = $this->uriTemplateFactory->createFromShortname($resource);
+
+        // then
+        self::assertThat($uri, self::equalTo(null));
+        self::assertThat($templated, self::isFalse());
     }
 
     public function testDoesNotFallBackToPostForNonDoctrineResource() {
@@ -371,7 +389,7 @@ class UriTemplateFactoryTest extends TestCase {
         $this->createFactory();
 
         // when
-        [$uri, $templated] = $this->uriTemplateFactory->createFromShortname($resource);
+        [$uri, $templated] = $this->uriTemplateFactory->createFromShortname($resource, allowPostFallback: true);
 
         // then
         self::assertThat($uri, self::equalTo(null));

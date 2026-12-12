@@ -48,7 +48,7 @@ class UriTemplateNormalizer implements NormalizerInterface {
     }
 
     private function addTemplatedLink(array &$links, string $shortName): void {
-        [$uriTemplate, $templated] = $this->uriTemplateFactory->createFromShortname($shortName);
+        [$uriTemplate, $templated] = $this->uriTemplateFactory->createFromShortname($shortName, allowPostFallback: true);
         if (!$uriTemplate) {
             return;
         }
