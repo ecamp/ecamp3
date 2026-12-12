@@ -260,7 +260,9 @@ test.describe(
 
         // ensure cache was invalidated
         await waitForCacheMiss(bipiApi, materialListItemsUri)
-        await waitForCacheMiss(bipiApi, newMaterialNodeItemsUri)
+        await expect
+          .poll(() => getCacheInfo(bipiApi, newMaterialNodeItemsUri))
+          .toMatchObject({ status: 404, cache: 'PASS' })
       } finally {
         await apiDelete(bipiApi, activity.self.href)
       }
@@ -293,7 +295,9 @@ test.describe(
 
         // ensure cache was invalidated
         await waitForCacheMiss(bipiApi, materialListItemsUri)
-        await waitForCacheMiss(bipiApi, newMaterialNodeItemsUri)
+        await expect
+          .poll(() => getCacheInfo(bipiApi, newMaterialNodeItemsUri))
+          .toMatchObject({ status: 404, cache: 'PASS' })
       } finally {
         await apiDelete(bipiApi, activity.self.href)
       }
