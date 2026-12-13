@@ -61417,6 +61417,70 @@ paths:
       summary: 'Updates the User resource.'
       tags:
         - User
+  '/users/{userId}/camps':
+    get:
+      description: 'Retrieves the collection of Camp resources.'
+      operationId: api_users_userIdcamps_get_collection
+      parameters:
+        -
+          deprecated: false
+          description: 'User identifier'
+          explode: false
+          in: path
+          name: userId
+          required: true
+          schema:
+            type: string
+          style: simple
+      responses:
+        200:
+          content:
+            application/hal+json:
+              schema:
+                allOf:
+                  - { $ref: '#/components/schemas/HalCollectionBaseSchemaNoPagination' }
+                  - { properties: { _embedded: { additionalProperties: { items: { $ref: '#/components/schemas/Camp.jsonhal-read' }, type: array } } }, type: object }
+                description: 'Camp.jsonhal-read collection.'
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/Camp-read'
+                type: array
+            application/ld+json:
+              schema:
+                allOf:
+                  - { $ref: '#/components/schemas/HydraCollectionBaseSchemaNoPagination' }
+                  - { properties: { member: { items: { $ref: '#/components/schemas/Camp.jsonld-read' }, type: array } }, required: [member], type: object }
+                description: 'Camp.jsonld-read collection.'
+                type: object
+            application/vnd.api+json:
+              schema:
+                allOf:
+                  - { $ref: '#/components/schemas/JsonApiCollectionBaseSchemaNoPagination' }
+                  - { properties: { data: { items: { $ref: '#/components/schemas/Camp.jsonapi.resource' }, type: array }, included: { description: 'Related resources requested via the "include" query parameter.', externalDocs: { url: 'https://jsonapi.org/format/#fetching-includes' }, items: { anyOf: [{ $ref: '#/components/schemas/Activity.jsonapi.resource' }, { $ref: '#/components/schemas/ActivityProgressLabel.jsonapi.resource' }, { $ref: '#/components/schemas/Camp.jsonapi.resource' }, { $ref: '#/components/schemas/CampCollaboration.jsonapi.resource' }, { $ref: '#/components/schemas/Category.jsonapi.resource' }, { $ref: '#/components/schemas/Checklist.jsonapi.resource' }, { $ref: '#/components/schemas/MaterialItem.jsonapi.resource' }, { $ref: '#/components/schemas/MaterialList.jsonapi.resource' }, { $ref: '#/components/schemas/Period.jsonapi.resource' }, { $ref: '#/components/schemas/Profile.jsonapi.resource' }, { $ref: '#/components/schemas/User.jsonapi.resource' }] }, readOnly: true, type: array } }, type: object }
+                description: 'Camp.jsonapi collection.'
+            text/html:
+              schema:
+                items:
+                  $ref: '#/components/schemas/Camp.html-read'
+                type: array
+          description: 'Camp collection'
+        403:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Error.jsonld'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Forbidden
+          links: []
+      summary: 'Retrieves the collection of Camp resources.'
+      tags:
+        - Camp
 security: []
 servers:
   -

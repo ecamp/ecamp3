@@ -1,0 +1,246 @@
+{
+  "_links": {
+    "self": {
+      "href": "/api/users/caeba9f7e728/camps.jsonhal"
+    },
+    "items": [
+      {
+        "href": "/api/camps/246368fc3a1a"
+      },
+      {
+        "href": "/api/camps/3c79b99ab424"
+      },
+      {
+        "href": "/api/camps/5d28f99890bc"
+      },
+      {
+        "href": "/api/camps/6973c230d6b1"
+      }
+    ]
+  },
+  "totalItems": 4,
+  "_embedded": {
+    "items": [
+      {
+        "_links": {
+          "self": {
+            "href": "/api/camps/246368fc3a1a"
+          },
+          "campCollaborations": {
+            "href": "/api/camp_collaborations?camp=%2Fapi%2Fcamps%2F246368fc3a1a"
+          },
+          "periods": {
+            "href": "/api/periods?camp=%2Fapi%2Fcamps%2F246368fc3a1a"
+          },
+          "categories": {
+            "href": "/api/camps/246368fc3a1a/categories"
+          },
+          "progressLabels": {
+            "href": "/api/camps/246368fc3a1a/activity_progress_labels"
+          },
+          "activities": {
+            "href": "/api/camps/246368fc3a1a/activities"
+          },
+          "materialLists": {
+            "href": "/api/material_lists?camp=%2Fapi%2Fcamps%2F246368fc3a1a"
+          },
+          "checklists": {
+            "href": "/api/camps/246368fc3a1a/checklists"
+          },
+          "sharedBy": null,
+          "creator": {
+            "href": "/api/users/9145944210a7"
+          },
+          "profiles": {
+            "href": "/api/profiles?user.collaborations.camp=%2Fapi%2Fcamps%2F246368fc3a1a"
+          }
+        },
+        "isShared": false,
+        "sharedSince": null,
+        "isPrototype": false,
+        "shortTitle": "Pfila 2023",
+        "title": "GRGR nach 2027",
+        "motto": "Grandiose RealityTV Show",
+        "addressName": "Adrian Sonderegger",
+        "addressStreet": "Bümplizstrasse 5",
+        "addressZipcode": "3156",
+        "addressCity": "Bümpliz",
+        "organizer": "Abteilung Gryfenberg",
+        "kind": "Pfingstlager",
+        "coachName": "Andrea Schneider",
+        "courseNumber": null,
+        "courseKind": null,
+        "trainingAdvisorName": null,
+        "printYSLogoOnPicasso": false,
+        "hitobitoProvider": null,
+        "hitobitoEventId": null,
+        "id": "246368fc3a1a"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "/api/camps/3c79b99ab424"
+          },
+          "campCollaborations": {
+            "href": "/api/camp_collaborations?camp=%2Fapi%2Fcamps%2F3c79b99ab424"
+          },
+          "periods": {
+            "href": "/api/periods?camp=%2Fapi%2Fcamps%2F3c79b99ab424"
+          },
+          "categories": {
+            "href": "/api/camps/3c79b99ab424/categories"
+          },
+          "progressLabels": {
+            "href": "/api/camps/3c79b99ab424/activity_progress_labels"
+          },
+          "activities": {
+            "href": "/api/camps/3c79b99ab424/activities"
+          },
+          "materialLists": {
+            "href": "/api/material_lists?camp=%2Fapi%2Fcamps%2F3c79b99ab424"
+          },
+          "checklists": {
+            "href": "/api/camps/3c79b99ab424/checklists"
+          },
+          "sharedBy": null,
+          "creator": {
+            "href": "/api/users/9145944210a7"
+          },
+          "profiles": {
+            "href": "/api/profiles?user.collaborations.camp=%2Fapi%2Fcamps%2F3c79b99ab424"
+          }
+        },
+        "isShared": false,
+        "sharedSince": null,
+        "isPrototype": false,
+        "shortTitle": "Pfila 2023",
+        "title": "GRGR",
+        "motto": "Grandiose RealityTV Show",
+        "addressName": "Adrian Sonderegger",
+        "addressStreet": "Bümplizstrasse 5",
+        "addressZipcode": "3156",
+        "addressCity": "Bümpliz",
+        "organizer": "Abteilung Gryfenberg",
+        "kind": "Pfingstlager",
+        "coachName": "Andrea Schneider",
+        "courseNumber": null,
+        "courseKind": null,
+        "trainingAdvisorName": null,
+        "printYSLogoOnPicasso": false,
+        "hitobitoProvider": null,
+        "hitobitoEventId": null,
+        "id": "3c79b99ab424"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "/api/camps/5d28f99890bc"
+          },
+          "campCollaborations": {
+            "href": "/api/camp_collaborations?camp=%2Fapi%2Fcamps%2F5d28f99890bc"
+          },
+          "periods": {
+            "href": "/api/periods?camp=%2Fapi%2Fcamps%2F5d28f99890bc"
+          },
+          "categories": {
+            "href": "/api/camps/5d28f99890bc/categories"
+          },
+          "progressLabels": {
+            "href": "/api/camps/5d28f99890bc/activity_progress_labels"
+          },
+          "activities": {
+            "href": "/api/camps/5d28f99890bc/activities"
+          },
+          "materialLists": {
+            "href": "/api/material_lists?camp=%2Fapi%2Fcamps%2F5d28f99890bc"
+          },
+          "checklists": {
+            "href": "/api/camps/5d28f99890bc/checklists"
+          },
+          "sharedBy": null,
+          "creator": {
+            "href": "/api/users/9145944210a7"
+          },
+          "profiles": {
+            "href": "/api/profiles?user.collaborations.camp=%2Fapi%2Fcamps%2F5d28f99890bc"
+          }
+        },
+        "isShared": false,
+        "sharedSince": null,
+        "isPrototype": false,
+        "shortTitle": "PBS CH 361-25",
+        "title": "Basiskurs Wolfsstufe 2025",
+        "motto": "Auf den Spuren von BiPi",
+        "addressName": "Oskar Hugentobler",
+        "addressStreet": "Rainweg 23",
+        "addressZipcode": "1999",
+        "addressCity": "Les Bois",
+        "organizer": "Pfadi Gryfenberg",
+        "kind": "Sommerlager",
+        "coachName": "Andrea Schneider",
+        "courseNumber": "JS-CH PBS CH 361-25",
+        "courseKind": "Basiskurs",
+        "trainingAdvisorName": "Sandro Bodruzzi",
+        "printYSLogoOnPicasso": true,
+        "hitobitoProvider": null,
+        "hitobitoEventId": null,
+        "id": "5d28f99890bc"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "/api/camps/6973c230d6b1"
+          },
+          "campCollaborations": {
+            "href": "/api/camp_collaborations?camp=%2Fapi%2Fcamps%2F6973c230d6b1"
+          },
+          "periods": {
+            "href": "/api/periods?camp=%2Fapi%2Fcamps%2F6973c230d6b1"
+          },
+          "categories": {
+            "href": "/api/camps/6973c230d6b1/categories"
+          },
+          "progressLabels": {
+            "href": "/api/camps/6973c230d6b1/activity_progress_labels"
+          },
+          "activities": {
+            "href": "/api/camps/6973c230d6b1/activities"
+          },
+          "materialLists": {
+            "href": "/api/material_lists?camp=%2Fapi%2Fcamps%2F6973c230d6b1"
+          },
+          "checklists": {
+            "href": "/api/camps/6973c230d6b1/checklists"
+          },
+          "sharedBy": null,
+          "creator": {
+            "href": "/api/users/9145944210a7"
+          },
+          "profiles": {
+            "href": "/api/profiles?user.collaborations.camp=%2Fapi%2Fcamps%2F6973c230d6b1"
+          }
+        },
+        "isShared": false,
+        "sharedSince": null,
+        "isPrototype": false,
+        "shortTitle": "Sola 2023",
+        "title": "Harry Potter Lager",
+        "motto": "Harry Potter",
+        "addressName": "Oskar Hugentobler",
+        "addressStreet": "Rainweg 23",
+        "addressZipcode": "1999",
+        "addressCity": "Les Bois",
+        "organizer": "Pfadi Gryfenberg",
+        "kind": "Sommerlager",
+        "coachName": "Andrea Schneider",
+        "courseNumber": null,
+        "courseKind": null,
+        "trainingAdvisorName": null,
+        "printYSLogoOnPicasso": false,
+        "hitobitoProvider": null,
+        "hitobitoEventId": null,
+        "id": "6973c230d6b1"
+      }
+    ]
+  }
+}
