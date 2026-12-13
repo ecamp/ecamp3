@@ -295,6 +295,24 @@ class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUse
     }
 
     /**
+     * The camps in which this user is an established collaborator.
+     *
+     * @return Camp[]
+     */
+    #[ApiProperty(writable: false, uriTemplate: Camp::USER_SUBRESOURCE_URI_TEMPLATE)]
+    #[Groups(['read'])]
+    public function getCamps(): array {
+        $camps = [];
+        foreach ($this->collaborations as $collaboration) {
+            if (CampCollaboration::STATUS_ESTABLISHED === $collaboration->status && null !== $collaboration->camp) {
+                $camps[] = $collaboration->camp;
+            }
+        }
+
+        return $camps;
+    }
+
+    /**
      * @return CampCollaboration[]
      */
     #[ApiProperty(readable: false, writable: false)]

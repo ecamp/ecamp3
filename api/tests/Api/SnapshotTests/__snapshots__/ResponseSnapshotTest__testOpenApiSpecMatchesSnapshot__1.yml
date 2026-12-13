@@ -47866,6 +47866,12 @@ components:
             - 'null'
             - string
           writeOnly: true
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -48002,6 +48008,12 @@ components:
           type:
             - 'null'
             - string
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -48044,6 +48056,12 @@ components:
           type:
             - 'null'
             - string
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -48086,6 +48104,12 @@ components:
           type:
             - 'null'
             - string
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -48128,6 +48152,12 @@ components:
           type:
             - 'null'
             - string
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -48170,6 +48200,12 @@ components:
           type:
             - 'null'
             - string
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -48206,6 +48242,12 @@ components:
           type:
             - 'null'
             - string
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -48250,6 +48292,12 @@ components:
             - 'null'
             - string
           writeOnly: true
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -48439,6 +48487,12 @@ components:
           type:
             - 'null'
             - string
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -48481,6 +48535,12 @@ components:
           type:
             - 'null'
             - string
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -48523,6 +48583,12 @@ components:
           type:
             - 'null'
             - string
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -48565,6 +48631,12 @@ components:
           type:
             - 'null'
             - string
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -48607,6 +48679,12 @@ components:
           type:
             - 'null'
             - string
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -48643,6 +48721,12 @@ components:
           type:
             - 'null'
             - string
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -48687,6 +48771,12 @@ components:
             - 'null'
             - string
           writeOnly: true
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          items:
+            $ref: '#/components/schemas/Camp.jsonMergePatch'
+          readOnly: true
+          type: array
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -48771,6 +48861,8 @@ components:
           items:
             anyOf:
               -
+                $ref: '#/components/schemas/Camp.jsonapi.resource'
+              -
                 $ref: '#/components/schemas/Profile.jsonapi.resource'
           readOnly: true
           type: array
@@ -48785,6 +48877,8 @@ components:
             url: 'https://jsonapi.org/format/#fetching-includes'
           items:
             anyOf:
+              -
+                $ref: '#/components/schemas/Camp.jsonapi.resource'
               -
                 $ref: '#/components/schemas/Profile.jsonapi.resource'
           readOnly: true
@@ -48886,6 +48980,11 @@ components:
           type: string
         relationships:
           properties:
+            camps:
+              properties:
+                data:
+                  items: { properties: { id: { format: iri-reference, type: string }, type: { type: string } }, required: [id, type], type: object }
+                  type: array
             profile:
               properties:
                 data:
@@ -48987,6 +49086,11 @@ components:
           type: string
         relationships:
           properties:
+            camps:
+              properties:
+                data:
+                  items: { properties: { id: { format: iri-reference, type: string }, type: { type: string } }, required: [id, type], type: object }
+                  type: array
             profile:
               properties:
                 data:
@@ -49094,6 +49198,11 @@ components:
           type: string
         relationships:
           properties:
+            camps:
+              properties:
+                data:
+                  items: { properties: { id: { format: iri-reference, type: string }, type: { type: string } }, required: [id, type], type: object }
+                  type: array
             profile:
               properties:
                 data:
@@ -49196,6 +49305,11 @@ components:
           type: string
         relationships:
           properties:
+            camps:
+              properties:
+                data:
+                  items: { properties: { id: { format: iri-reference, type: string }, type: { type: string } }, required: [id, type], type: object }
+                  type: array
             profile:
               properties:
                 data:
@@ -49268,6 +49382,12 @@ components:
               type:
                 - 'null'
                 - string
+            camps:
+              description: 'The camps in which this user is an established collaborator.'
+              example: 'https://example.com/'
+              format: iri-reference
+              readOnly: true
+              type: string
             color:
               description: 'A displayable name of the user.'
               example: '#ff0000'
@@ -49314,6 +49434,12 @@ components:
               type:
                 - 'null'
                 - string
+            camps:
+              description: 'The camps in which this user is an established collaborator.'
+              example: 'https://example.com/'
+              format: iri-reference
+              readOnly: true
+              type: string
             color:
               description: 'A displayable name of the user.'
               example: '#ff0000'
@@ -49360,6 +49486,12 @@ components:
               type:
                 - 'null'
                 - string
+            camps:
+              description: 'The camps in which this user is an established collaborator.'
+              example: 'https://example.com/'
+              format: iri-reference
+              readOnly: true
+              type: string
             color:
               description: 'A displayable name of the user.'
               example: '#ff0000'
@@ -49406,6 +49538,12 @@ components:
               type:
                 - 'null'
                 - string
+            camps:
+              description: 'The camps in which this user is an established collaborator.'
+              example: 'https://example.com/'
+              format: iri-reference
+              readOnly: true
+              type: string
             color:
               description: 'A displayable name of the user.'
               example: '#ff0000'
@@ -49452,6 +49590,12 @@ components:
               type:
                 - 'null'
                 - string
+            camps:
+              description: 'The camps in which this user is an established collaborator.'
+              example: 'https://example.com/'
+              format: iri-reference
+              readOnly: true
+              type: string
             color:
               description: 'A displayable name of the user.'
               example: '#ff0000'
@@ -49492,6 +49636,12 @@ components:
               type:
                 - 'null'
                 - string
+            camps:
+              description: 'The camps in which this user is an established collaborator.'
+              example: 'https://example.com/'
+              format: iri-reference
+              readOnly: true
+              type: string
             color:
               description: 'A displayable name of the user.'
               example: '#ff0000'
@@ -61013,7 +61163,7 @@ paths:
               schema:
                 allOf:
                   - { $ref: '#/components/schemas/JsonApiCollectionBaseSchemaNoPagination' }
-                  - { properties: { data: { items: { $ref: '#/components/schemas/User.jsonapi.resource' }, type: array }, included: { description: 'Related resources requested via the "include" query parameter.', externalDocs: { url: 'https://jsonapi.org/format/#fetching-includes' }, items: { anyOf: [{ $ref: '#/components/schemas/Profile.jsonapi.resource' }] }, readOnly: true, type: array } }, type: object }
+                  - { properties: { data: { items: { $ref: '#/components/schemas/User.jsonapi.resource' }, type: array }, included: { description: 'Related resources requested via the "include" query parameter.', externalDocs: { url: 'https://jsonapi.org/format/#fetching-includes' }, items: { anyOf: [{ $ref: '#/components/schemas/Camp.jsonapi.resource' }, { $ref: '#/components/schemas/Profile.jsonapi.resource' }] }, readOnly: true, type: array } }, type: object }
                 description: 'User.jsonapi collection.'
             text/html:
               schema:

@@ -135,6 +135,9 @@
                     },
                     "user": {
                         "_links": {
+                            "camps": {
+                                "href": "escaped_value"
+                            },
                             "profile": {
                                 "href": "escaped_value"
                             },
@@ -225,6 +228,9 @@
                     },
                     "user": {
                         "_links": {
+                            "camps": {
+                                "href": "escaped_value"
+                            },
                             "profile": {
                                 "href": "escaped_value"
                             },
@@ -315,6 +321,9 @@
                     },
                     "user": {
                         "_links": {
+                            "camps": {
+                                "href": "escaped_value"
+                            },
                             "profile": {
                                 "href": "escaped_value"
                             },
@@ -405,6 +414,9 @@
                     },
                     "user": {
                         "_links": {
+                            "camps": {
+                                "href": "escaped_value"
+                            },
                             "profile": {
                                 "href": "escaped_value"
                             },
@@ -495,6 +507,9 @@
                     },
                     "user": {
                         "_links": {
+                            "camps": {
+                                "href": "escaped_value"
+                            },
                             "profile": {
                                 "href": "escaped_value"
                             },
