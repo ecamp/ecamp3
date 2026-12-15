@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7f5b68b3b15e22e04379be16cdb1b7c1",
+    "content-hash": "a118f23e0feb3b3505f347dd8bece4ef",
     "packages": [
         {
             "name": "api-platform/doctrine-common",
@@ -3268,16 +3268,16 @@
         },
         {
             "name": "gesdinet/jwt-refresh-token-bundle",
-            "version": "v2.3.0",
+            "version": "v2.3.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/markitosgv/JWTRefreshTokenBundle.git",
-                "reference": "0adc509286ce7ec22921a4a175a060ab134cf2e7"
+                "reference": "899bd588a020053af684b9067c5f02c64de0dda5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/markitosgv/JWTRefreshTokenBundle/zipball/0adc509286ce7ec22921a4a175a060ab134cf2e7",
-                "reference": "0adc509286ce7ec22921a4a175a060ab134cf2e7",
+                "url": "https://api.github.com/repos/markitosgv/JWTRefreshTokenBundle/zipball/899bd588a020053af684b9067c5f02c64de0dda5",
+                "reference": "899bd588a020053af684b9067c5f02c64de0dda5",
                 "shasum": ""
             },
             "require": {
@@ -3348,10 +3348,10 @@
             ],
             "support": {
                 "issues": "https://github.com/markitosgv/JWTRefreshTokenBundle/issues",
-                "source": "https://github.com/markitosgv/JWTRefreshTokenBundle/tree/v2.3.0"
+                "source": "https://github.com/markitosgv/JWTRefreshTokenBundle/tree/v2.3.1"
             },
-            "time": "2026-11-01T20:41:44+00:00",
-            "published-time": "2026-11-01T20:42:00+00:00"
+            "time": "2026-12-07T08:34:32+00:00",
+            "published-time": "2026-12-07T08:34:38+00:00"
         },
         {
             "name": "google/recaptcha",
