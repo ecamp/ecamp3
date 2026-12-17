@@ -9,6 +9,7 @@ use App\Entity\Camp;
 use App\Entity\CampCollaboration;
 use App\Entity\MaterialList;
 use App\Entity\User;
+use App\HttpCache\CacheTag;
 use App\Repository\CampRepository;
 use App\Service\Hitobito\ClientProvider;
 use App\Service\Hitobito\EventAccessChecker;
@@ -16,6 +17,7 @@ use App\Service\Hitobito\HitobitoProvider;
 use App\State\Util\AbstractPersistProcessor;
 use App\Util\EntityMap;
 use Doctrine\ORM\EntityManagerInterface;
+use FOS\HttpCacheBundle\CacheManager;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
@@ -29,7 +31,8 @@ class CampCreateProcessor extends AbstractPersistProcessor {
         private readonly EntityManagerInterface $em,
         private readonly ClientProvider $hitobitoClientProvider,
         private readonly EventAccessChecker $hitobitoEventAccessChecker,
-        private readonly CampRepository $campRepository
+        private readonly CampRepository $campRepository,
+        private readonly CacheManager $cacheManager,
     ) {
         parent::__construct($decorated);
     }
@@ -80,6 +83,8 @@ class CampCreateProcessor extends AbstractPersistProcessor {
         $this->em->persist($materialList);
 
         $this->em->flush();
+
+        $this->cacheManager->invalidateTags([CacheTag::forCustomTag($user, User::CAMPS_CACHE_TAG)]);
     }
 
     /**

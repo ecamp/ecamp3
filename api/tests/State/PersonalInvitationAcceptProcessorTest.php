@@ -10,6 +10,7 @@ use App\Repository\CampCollaborationRepository;
 use App\Repository\UserRepository;
 use App\State\PersonalInvitationAcceptProcessor;
 use Doctrine\ORM\EntityManagerInterface;
+use FOS\HttpCacheBundle\CacheManager;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -48,7 +49,8 @@ class PersonalInvitationAcceptProcessorTest extends TestCase {
             $this->collaborationRepository,
             $this->userRepository,
             $this->security,
-            $this->em
+            $this->em,
+            $this->createStub(CacheManager::class),
         );
     }
 

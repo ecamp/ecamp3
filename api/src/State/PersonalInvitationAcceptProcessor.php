@@ -7,11 +7,13 @@ use ApiPlatform\State\ProcessorInterface;
 use App\DTO\PersonalInvitation;
 use App\Entity\CampCollaboration;
 use App\Entity\User;
+use App\HttpCache\CacheTag;
 use App\Repository\CampCollaborationRepository;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\NoResultException;
+use FOS\HttpCacheBundle\CacheManager;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
@@ -24,6 +26,7 @@ class PersonalInvitationAcceptProcessor implements ProcessorInterface {
         private readonly UserRepository $userRepository,
         private readonly Security $security,
         private readonly EntityManagerInterface $em,
+        private readonly CacheManager $cacheManager,
     ) {}
 
     /**
@@ -46,6 +49,8 @@ class PersonalInvitationAcceptProcessor implements ProcessorInterface {
         $campCollaboration->inviteEmail = null;
 
         $this->em->flush();
+
+        $this->cacheManager->invalidateTags([CacheTag::forCustomTag($user, User::CAMPS_CACHE_TAG)]);
 
         return $data;
     }

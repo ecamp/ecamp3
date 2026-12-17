@@ -150,7 +150,7 @@ export default {
       return this.$store.getters.getLoggedInUser?._meta.self
     },
     camps() {
-      return this.api.get().camps({ campCollaborator: this.currentUserLink })
+      return this.$store.getters.getLoggedInUser?.camps()
     },
     periods() {
       return this.api.get().periods({ campCollaborator: this.currentUserLink })
