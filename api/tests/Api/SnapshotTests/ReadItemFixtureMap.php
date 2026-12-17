@@ -24,7 +24,7 @@ class ReadItemFixtureMap {
             '/days' => $fixtures['day1period1'],
             '/material_items' => $fixtures['materialItem1'],
             '/material_lists' => $fixtures['materialList1'],
-            '/content_node/material_nodes' => $fixtures['materialNode2'],
+            '/content_node/material_nodes' => $fixtures['materialNode1'],
             '/content_node/multi_selects' => $fixtures['multiSelect1'],
             '/content_node/no_datas' => $fixtures['noData1'],
             '/periods' => $fixtures['period1'],

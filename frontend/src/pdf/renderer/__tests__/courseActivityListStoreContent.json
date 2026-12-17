@@ -6918,7 +6918,7 @@
     "id": "48b83082b552",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F48b83082b552"
+      "href": "/content_node/material_nodes/48b83082b552/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/09b19f627429"
@@ -6940,10 +6940,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F48b83082b552": {
+  "/content_node/material_nodes/48b83082b552/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F48b83082b552",
+      "self": "/content_node/material_nodes/48b83082b552/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -7388,7 +7388,7 @@
     "id": "943f3caf8ed8",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F943f3caf8ed8"
+      "href": "/content_node/material_nodes/943f3caf8ed8/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/09dc148c88c3"
@@ -7640,7 +7640,7 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F943f3caf8ed8": {
+  "/content_node/material_nodes/943f3caf8ed8/material_items": {
     "items": [
       {
         "href": "/material_items/0c12244f45e7"
@@ -7674,7 +7674,7 @@
       }
     ],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F943f3caf8ed8",
+      "self": "/content_node/material_nodes/943f3caf8ed8/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -7998,7 +7998,7 @@
     "id": "a03516f0f654",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fa03516f0f654"
+      "href": "/content_node/material_nodes/a03516f0f654/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/0b1293a027bb"
@@ -8020,10 +8020,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fa03516f0f654": {
+  "/content_node/material_nodes/a03516f0f654/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fa03516f0f654",
+      "self": "/content_node/material_nodes/a03516f0f654/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -8335,7 +8335,7 @@
     "id": "f485d9b05ecf",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Ff485d9b05ecf"
+      "href": "/content_node/material_nodes/f485d9b05ecf/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/1bee9e7a94a9"
@@ -8357,10 +8357,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Ff485d9b05ecf": {
+  "/content_node/material_nodes/f485d9b05ecf/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Ff485d9b05ecf",
+      "self": "/content_node/material_nodes/f485d9b05ecf/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -8735,7 +8735,7 @@
     "id": "316b3610bf24",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F316b3610bf24"
+      "href": "/content_node/material_nodes/316b3610bf24/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/1e95f99300b6"
@@ -8757,10 +8757,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F316b3610bf24": {
+  "/content_node/material_nodes/316b3610bf24/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F316b3610bf24",
+      "self": "/content_node/material_nodes/316b3610bf24/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -9072,7 +9072,7 @@
     "id": "6eb006af2085",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F6eb006af2085"
+      "href": "/content_node/material_nodes/6eb006af2085/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/28b2c881087c"
@@ -9094,10 +9094,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F6eb006af2085": {
+  "/content_node/material_nodes/6eb006af2085/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F6eb006af2085",
+      "self": "/content_node/material_nodes/6eb006af2085/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -9427,7 +9427,7 @@
     "id": "4c36d884ddcb",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F4c36d884ddcb"
+      "href": "/content_node/material_nodes/4c36d884ddcb/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/2c3830024da1"
@@ -9449,10 +9449,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F4c36d884ddcb": {
+  "/content_node/material_nodes/4c36d884ddcb/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F4c36d884ddcb",
+      "self": "/content_node/material_nodes/4c36d884ddcb/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -9915,7 +9915,7 @@
     "id": "90285e3c34a5",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F90285e3c34a5"
+      "href": "/content_node/material_nodes/90285e3c34a5/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/2df77b3f0723"
@@ -9937,10 +9937,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F90285e3c34a5": {
+  "/content_node/material_nodes/90285e3c34a5/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F90285e3c34a5",
+      "self": "/content_node/material_nodes/90285e3c34a5/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -10397,7 +10397,7 @@
     "id": "008c2a82f9f4",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F008c2a82f9f4"
+      "href": "/content_node/material_nodes/008c2a82f9f4/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/2ebe68599e3f"
@@ -10419,10 +10419,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F008c2a82f9f4": {
+  "/content_node/material_nodes/008c2a82f9f4/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F008c2a82f9f4",
+      "self": "/content_node/material_nodes/008c2a82f9f4/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -10865,7 +10865,7 @@
     "id": "27df0bda503f",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F27df0bda503f"
+      "href": "/content_node/material_nodes/27df0bda503f/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/40dd3e9457d6"
@@ -10887,10 +10887,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F27df0bda503f": {
+  "/content_node/material_nodes/27df0bda503f/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F27df0bda503f",
+      "self": "/content_node/material_nodes/27df0bda503f/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -11278,7 +11278,7 @@
     "id": "b688b7d91691",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fb688b7d91691"
+      "href": "/content_node/material_nodes/b688b7d91691/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/4488a8669ebf"
@@ -11300,10 +11300,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fb688b7d91691": {
+  "/content_node/material_nodes/b688b7d91691/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fb688b7d91691",
+      "self": "/content_node/material_nodes/b688b7d91691/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -11778,7 +11778,7 @@
     "id": "28e74ee962e9",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F28e74ee962e9"
+      "href": "/content_node/material_nodes/28e74ee962e9/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/4bd0b0f3f3a6"
@@ -11869,7 +11869,7 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F28e74ee962e9": {
+  "/content_node/material_nodes/28e74ee962e9/material_items": {
     "items": [
       {
         "href": "/material_items/575940e0d36a"
@@ -11882,7 +11882,7 @@
       }
     ],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F28e74ee962e9",
+      "self": "/content_node/material_nodes/28e74ee962e9/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -12224,7 +12224,7 @@
     "id": "e23863466f6a",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fe23863466f6a"
+      "href": "/content_node/material_nodes/e23863466f6a/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/4e70c2f6c206"
@@ -12246,10 +12246,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fe23863466f6a": {
+  "/content_node/material_nodes/e23863466f6a/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fe23863466f6a",
+      "self": "/content_node/material_nodes/e23863466f6a/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -12636,7 +12636,7 @@
     "id": "0c9da6f3a3a9",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F0c9da6f3a3a9"
+      "href": "/content_node/material_nodes/0c9da6f3a3a9/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/598946669198"
@@ -12658,10 +12658,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F0c9da6f3a3a9": {
+  "/content_node/material_nodes/0c9da6f3a3a9/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F0c9da6f3a3a9",
+      "self": "/content_node/material_nodes/0c9da6f3a3a9/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -12979,7 +12979,7 @@
     "id": "8b9fb26d51d7",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F8b9fb26d51d7"
+      "href": "/content_node/material_nodes/8b9fb26d51d7/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/5a6917af2f55"
@@ -13001,10 +13001,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F8b9fb26d51d7": {
+  "/content_node/material_nodes/8b9fb26d51d7/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F8b9fb26d51d7",
+      "self": "/content_node/material_nodes/8b9fb26d51d7/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -13261,7 +13261,7 @@
     "id": "b99257b01202",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fb99257b01202"
+      "href": "/content_node/material_nodes/b99257b01202/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/605686add6db"
@@ -13283,10 +13283,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fb99257b01202": {
+  "/content_node/material_nodes/b99257b01202/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fb99257b01202",
+      "self": "/content_node/material_nodes/b99257b01202/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -13701,7 +13701,7 @@
     "id": "884a49a5f928",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F884a49a5f928"
+      "href": "/content_node/material_nodes/884a49a5f928/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/680095ff1e78"
@@ -13723,10 +13723,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F884a49a5f928": {
+  "/content_node/material_nodes/884a49a5f928/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F884a49a5f928",
+      "self": "/content_node/material_nodes/884a49a5f928/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -14050,7 +14050,7 @@
     "id": "76b43733c8d2",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F76b43733c8d2"
+      "href": "/content_node/material_nodes/76b43733c8d2/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/6bab443ef52d"
@@ -14164,7 +14164,7 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F76b43733c8d2": {
+  "/content_node/material_nodes/76b43733c8d2/material_items": {
     "items": [
       {
         "href": "/material_items/a1d02ad7609b"
@@ -14180,7 +14180,7 @@
       }
     ],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F76b43733c8d2",
+      "self": "/content_node/material_nodes/76b43733c8d2/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -14425,7 +14425,7 @@
     "id": "7e7a75da005b",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F7e7a75da005b"
+      "href": "/content_node/material_nodes/7e7a75da005b/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/801a718813bc"
@@ -14539,7 +14539,7 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F7e7a75da005b": {
+  "/content_node/material_nodes/7e7a75da005b/material_items": {
     "items": [
       {
         "href": "/material_items/3f212014b34a"
@@ -14555,7 +14555,7 @@
       }
     ],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F7e7a75da005b",
+      "self": "/content_node/material_nodes/7e7a75da005b/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -14934,7 +14934,7 @@
     "id": "adcf54c67bc5",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fadcf54c67bc5"
+      "href": "/content_node/material_nodes/adcf54c67bc5/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/80f56c759496"
@@ -14956,10 +14956,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fadcf54c67bc5": {
+  "/content_node/material_nodes/adcf54c67bc5/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fadcf54c67bc5",
+      "self": "/content_node/material_nodes/adcf54c67bc5/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -15074,7 +15074,7 @@
     "id": "c66f2f897116",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fc66f2f897116"
+      "href": "/content_node/material_nodes/c66f2f897116/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/82a15d418391"
@@ -15119,14 +15119,14 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fc66f2f897116": {
+  "/content_node/material_nodes/c66f2f897116/material_items": {
     "items": [
       {
         "href": "/material_items/076f418a0608"
       }
     ],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fc66f2f897116",
+      "self": "/content_node/material_nodes/c66f2f897116/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -15386,7 +15386,7 @@
     "id": "0f869c953b6b",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F0f869c953b6b"
+      "href": "/content_node/material_nodes/0f869c953b6b/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/8371c12ee053"
@@ -15431,14 +15431,14 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F0f869c953b6b": {
+  "/content_node/material_nodes/0f869c953b6b/material_items": {
     "items": [
       {
         "href": "/material_items/ad4a17b7a9be"
       }
     ],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F0f869c953b6b",
+      "self": "/content_node/material_nodes/0f869c953b6b/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -15817,7 +15817,7 @@
     "id": "7a2508304e3d",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F7a2508304e3d"
+      "href": "/content_node/material_nodes/7a2508304e3d/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/873190b3bc7d"
@@ -15839,10 +15839,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F7a2508304e3d": {
+  "/content_node/material_nodes/7a2508304e3d/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F7a2508304e3d",
+      "self": "/content_node/material_nodes/7a2508304e3d/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -16154,7 +16154,7 @@
     "id": "1e9d4c52a16e",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F1e9d4c52a16e"
+      "href": "/content_node/material_nodes/1e9d4c52a16e/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/87c416512162"
@@ -16176,10 +16176,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F1e9d4c52a16e": {
+  "/content_node/material_nodes/1e9d4c52a16e/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F1e9d4c52a16e",
+      "self": "/content_node/material_nodes/1e9d4c52a16e/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -16566,7 +16566,7 @@
     "id": "b013653d4e8e",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fb013653d4e8e"
+      "href": "/content_node/material_nodes/b013653d4e8e/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/894fb1deeae4"
@@ -16588,10 +16588,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fb013653d4e8e": {
+  "/content_node/material_nodes/b013653d4e8e/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fb013653d4e8e",
+      "self": "/content_node/material_nodes/b013653d4e8e/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -16947,7 +16947,7 @@
     "id": "aa051d56b5ea",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Faa051d56b5ea"
+      "href": "/content_node/material_nodes/aa051d56b5ea/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/9e6da5607ba0"
@@ -16969,10 +16969,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Faa051d56b5ea": {
+  "/content_node/material_nodes/aa051d56b5ea/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Faa051d56b5ea",
+      "self": "/content_node/material_nodes/aa051d56b5ea/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -17459,7 +17459,7 @@
     "id": "245f2480960f",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F245f2480960f"
+      "href": "/content_node/material_nodes/245f2480960f/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/aa1fbba3f877"
@@ -17481,10 +17481,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F245f2480960f": {
+  "/content_node/material_nodes/245f2480960f/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F245f2480960f",
+      "self": "/content_node/material_nodes/245f2480960f/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -17814,7 +17814,7 @@
     "id": "049e308e2c5b",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F049e308e2c5b"
+      "href": "/content_node/material_nodes/049e308e2c5b/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/ad0d42c70368"
@@ -17836,10 +17836,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F049e308e2c5b": {
+  "/content_node/material_nodes/049e308e2c5b/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F049e308e2c5b",
+      "self": "/content_node/material_nodes/049e308e2c5b/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -18305,7 +18305,7 @@
     "id": "192c488ea1a3",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F192c488ea1a3"
+      "href": "/content_node/material_nodes/192c488ea1a3/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/b2140367dd1c"
@@ -18327,10 +18327,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F192c488ea1a3": {
+  "/content_node/material_nodes/192c488ea1a3/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F192c488ea1a3",
+      "self": "/content_node/material_nodes/192c488ea1a3/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -18877,7 +18877,7 @@
     "id": "7378fdc1b281",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F7378fdc1b281"
+      "href": "/content_node/material_nodes/7378fdc1b281/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/b87ef76bcb88"
@@ -18899,10 +18899,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F7378fdc1b281": {
+  "/content_node/material_nodes/7378fdc1b281/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F7378fdc1b281",
+      "self": "/content_node/material_nodes/7378fdc1b281/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -19456,7 +19456,7 @@
     "id": "9bb32189efb5",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F9bb32189efb5"
+      "href": "/content_node/material_nodes/9bb32189efb5/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/c0a6d4cf0ebc"
@@ -19478,10 +19478,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F9bb32189efb5": {
+  "/content_node/material_nodes/9bb32189efb5/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F9bb32189efb5",
+      "self": "/content_node/material_nodes/9bb32189efb5/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -19892,7 +19892,7 @@
     "id": "c210b29eb641",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fc210b29eb641"
+      "href": "/content_node/material_nodes/c210b29eb641/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/c7a7558a5120"
@@ -20006,7 +20006,7 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fc210b29eb641": {
+  "/content_node/material_nodes/c210b29eb641/material_items": {
     "items": [
       {
         "href": "/material_items/e05d86703b48"
@@ -20022,7 +20022,7 @@
       }
     ],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fc210b29eb641",
+      "self": "/content_node/material_nodes/c210b29eb641/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -20343,7 +20343,7 @@
     "id": "08236b944919",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F08236b944919"
+      "href": "/content_node/material_nodes/08236b944919/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/d19401fcb194"
@@ -20365,10 +20365,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F08236b944919": {
+  "/content_node/material_nodes/08236b944919/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F08236b944919",
+      "self": "/content_node/material_nodes/08236b944919/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -20740,7 +20740,7 @@
     "id": "d3e71bb6b49d",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fd3e71bb6b49d"
+      "href": "/content_node/material_nodes/d3e71bb6b49d/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/d84535201db8"
@@ -20762,10 +20762,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fd3e71bb6b49d": {
+  "/content_node/material_nodes/d3e71bb6b49d/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fd3e71bb6b49d",
+      "self": "/content_node/material_nodes/d3e71bb6b49d/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -21086,7 +21086,7 @@
     "id": "c87507c3f2b6",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fc87507c3f2b6"
+      "href": "/content_node/material_nodes/c87507c3f2b6/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/e09a8713b583"
@@ -21108,10 +21108,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fc87507c3f2b6": {
+  "/content_node/material_nodes/c87507c3f2b6/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Fc87507c3f2b6",
+      "self": "/content_node/material_nodes/c87507c3f2b6/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -21577,7 +21577,7 @@
     "id": "18b67e3c98b3",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F18b67e3c98b3"
+      "href": "/content_node/material_nodes/18b67e3c98b3/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/e5c1d6082dfb"
@@ -21645,7 +21645,7 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F18b67e3c98b3": {
+  "/content_node/material_nodes/18b67e3c98b3/material_items": {
     "items": [
       {
         "href": "/material_items/b93e13fb5e32"
@@ -21655,7 +21655,7 @@
       }
     ],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2F18b67e3c98b3",
+      "self": "/content_node/material_nodes/18b67e3c98b3/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -22020,7 +22020,7 @@
     "id": "fba7bde6b6a5",
     "contentTypeName": "Material",
     "materialItems": {
-      "href": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Ffba7bde6b6a5"
+      "href": "/content_node/material_nodes/fba7bde6b6a5/material_items"
     },
     "root": {
       "href": "/content_node/column_layouts/fcb048b79244"
@@ -22042,10 +22042,10 @@
       "load": "{}"
     }
   },
-  "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Ffba7bde6b6a5": {
+  "/content_node/material_nodes/fba7bde6b6a5/material_items": {
     "items": [],
     "_meta": {
-      "self": "/material_items?materialNode=%2Fapi%2Fcontent_node%2Fmaterial_nodes%2Ffba7bde6b6a5",
+      "self": "/content_node/material_nodes/fba7bde6b6a5/material_items",
       "loading": false,
       "reloading": false,
       "load": "{}"
@@ -22876,7 +22876,7 @@
     "id": "186994977e47",
     "itemCount": 0,
     "materialItems": {
-      "href": "/material_items?materialList=%2Fapi%2Fmaterial_lists%2F186994977e47"
+      "href": "/material_lists/186994977e47/material_items"
     },
     "camp": {
       "href": "/camps/5d28f99890bc"
@@ -22894,7 +22894,7 @@
     "id": "308765cf5631",
     "itemCount": 6,
     "materialItems": {
-      "href": "/material_items?materialList=%2Fapi%2Fmaterial_lists%2F308765cf5631"
+      "href": "/material_lists/308765cf5631/material_items"
     },
     "camp": {
       "href": "/camps/5d28f99890bc"
@@ -22912,7 +22912,7 @@
     "id": "049b1890fb94",
     "itemCount": 3,
     "materialItems": {
-      "href": "/material_items?materialList=%2Fapi%2Fmaterial_lists%2F049b1890fb94"
+      "href": "/material_lists/049b1890fb94/material_items"
     },
     "camp": {
       "href": "/camps/5d28f99890bc"
@@ -22930,7 +22930,7 @@
     "id": "b6f53a71078f",
     "itemCount": 1,
     "materialItems": {
-      "href": "/material_items?materialList=%2Fapi%2Fmaterial_lists%2Fb6f53a71078f"
+      "href": "/material_lists/b6f53a71078f/material_items"
     },
     "camp": {
       "href": "/camps/5d28f99890bc"
@@ -22948,7 +22948,7 @@
     "id": "f4268fba5b4b",
     "itemCount": 4,
     "materialItems": {
-      "href": "/material_items?materialList=%2Fapi%2Fmaterial_lists%2Ff4268fba5b4b"
+      "href": "/material_lists/f4268fba5b4b/material_items"
     },
     "camp": {
       "href": "/camps/5d28f99890bc"
@@ -22966,7 +22966,7 @@
     "id": "e06677070032",
     "itemCount": 5,
     "materialItems": {
-      "href": "/material_items?materialList=%2Fapi%2Fmaterial_lists%2Fe06677070032"
+      "href": "/material_lists/e06677070032/material_items"
     },
     "camp": {
       "href": "/camps/5d28f99890bc"
@@ -22986,7 +22986,7 @@
     "id": "2a66659e9aa5",
     "itemCount": 3,
     "materialItems": {
-      "href": "/material_items?materialList=%2Fapi%2Fmaterial_lists%2F2a66659e9aa5"
+      "href": "/material_lists/2a66659e9aa5/material_items"
     },
     "camp": {
       "href": "/camps/5d28f99890bc"
@@ -23006,7 +23006,7 @@
     "id": "235d4e49db04",
     "itemCount": 1,
     "materialItems": {
-      "href": "/material_items?materialList=%2Fapi%2Fmaterial_lists%2F235d4e49db04"
+      "href": "/material_lists/235d4e49db04/material_items"
     },
     "camp": {
       "href": "/camps/5d28f99890bc"
@@ -23026,7 +23026,7 @@
     "id": "6e3d8bf92360",
     "itemCount": 4,
     "materialItems": {
-      "href": "/material_items?materialList=%2Fapi%2Fmaterial_lists%2F6e3d8bf92360"
+      "href": "/material_lists/6e3d8bf92360/material_items"
     },
     "camp": {
       "href": "/camps/5d28f99890bc"
@@ -23046,7 +23046,7 @@
     "id": "fc33f57a7198",
     "itemCount": 1,
     "materialItems": {
-      "href": "/material_items?materialList=%2Fapi%2Fmaterial_lists%2Ffc33f57a7198"
+      "href": "/material_lists/fc33f57a7198/material_items"
     },
     "camp": {
       "href": "/camps/5d28f99890bc"
@@ -23066,7 +23066,7 @@
     "id": "cc18aaa03b18",
     "itemCount": 1,
     "materialItems": {
-      "href": "/material_items?materialList=%2Fapi%2Fmaterial_lists%2Fcc18aaa03b18"
+      "href": "/material_lists/cc18aaa03b18/material_items"
     },
     "camp": {
       "href": "/camps/5d28f99890bc"

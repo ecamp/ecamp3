@@ -121,4 +121,18 @@ class DeleteMaterialItemTest extends ECampApiTestCase {
             'detail' => 'Access Denied.',
         ]);
     }
+
+    public function testDeleteMaterialItemPurgesSubresourceCollections() {
+        $client = static::createClientWithCredentials();
+        $cacheManager = $this->mockCacheManager();
+
+        $materialItem = static::getFixture('materialItem1');
+        $client->request('DELETE', '/material_items/'.$materialItem->getId());
+
+        $this->assertResponseStatusCodeSame(204);
+        $tags = $cacheManager->getInvalidatedTags();
+        self::assertContains($materialItem->getId(), $tags);
+        self::assertContains('/material_lists/'.static::getFixture('materialList1')->getId().'/material_items', $tags);
+        self::assertContains('/content_node/material_nodes/'.static::getFixture('materialNode1')->getId().'/material_items', $tags);
+    }
 }
