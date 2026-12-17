@@ -9,6 +9,7 @@ use App\Entity\User;
 use App\Repository\CampCollaborationRepository;
 use App\State\InvitationAcceptProcessor;
 use Doctrine\ORM\EntityManagerInterface;
+use FOS\HttpCacheBundle\CacheManager;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -51,7 +52,8 @@ class InvitationAcceptProcessorTest extends TestCase {
             $this->pwHasherFactory,
             $this->collaborationRepository,
             $this->security,
-            $this->em
+            $this->em,
+            $this->createStub(CacheManager::class),
         );
     }
 

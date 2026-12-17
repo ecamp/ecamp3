@@ -93,12 +93,13 @@ class CacheSecurityDelegateGuardTest extends KernelTestCase {
         $this->assertSame([
             '/activities/{id}{._format}' => 'shared',
             '/camps/{campId}/activities{._format}' => 'shared',
-            '/camps/{campId}/categories{._format}' => 'user',
+            '/camps/{campId}/categories{._format}' => 'shared',
             '/camps/{campId}/checklists{._format}' => 'shared',
             '/content_types/{id}{._format}' => 'public',
             '/content_types{._format}' => 'public',
             '/periods/{periodId}/days{._format}' => 'shared',
             '/periods/{periodId}/schedule_entries{._format}' => 'shared',
+            '/users/{userId}/camps{._format}' => 'user',
         ], $cached);
     }
 

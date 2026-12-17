@@ -18,7 +18,7 @@ class PropertyChangeListener {
         ?\Closure $afterAction = null
     ): PropertyChangeListener {
         if (null == $beforeAction) {
-            $beforeAction = function ($data) {};
+            $beforeAction = fn ($data) => $data;
         }
         if (null == $afterAction) {
             $afterAction = function ($data) {};

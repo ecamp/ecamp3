@@ -14,6 +14,7 @@ use App\Service\Hitobito\ClientProvider;
 use App\Service\Hitobito\EventAccessChecker;
 use App\State\CampCreateProcessor;
 use Doctrine\ORM\EntityManagerInterface;
+use FOS\HttpCacheBundle\CacheManager;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Constraint\Callback;
 use PHPUnit\Framework\MockObject\Stub;
@@ -42,6 +43,7 @@ class CampCreateProcessorTest extends TestCase {
             $this->createStub(ClientProvider::class),
             $this->createStub(EventAccessChecker::class),
             $this->createStub(CampRepository::class),
+            $this->createStub(CacheManager::class),
         );
     }
 
