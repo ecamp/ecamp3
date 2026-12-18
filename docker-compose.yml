@@ -1,6 +1,6 @@
 services:
   frontend:
-    image: node:26.14.0
+    image: node:26.15.0
     container_name: 'ecamp3-frontend'
     ports:
       - '9229:9229' # jest debug
@@ -20,7 +20,7 @@ services:
     stop_signal: SIGKILL
 
   frontend-old:
-    image: node:26.14.0
+    image: node:26.15.0
     container_name: 'ecamp3-frontend-old'
     stdin_open: true
     tty: true
@@ -182,7 +182,7 @@ services:
       SERVER_PORT: 8080
 
   reverse-proxy:
-    image: traefik:v3.8.0
+    image: traefik:v3.8.1
     container_name: 'ecamp3-reverse-proxy'
     volumes:
       - ./dev-setup/traefik/.:/etc/traefik/.:ro
@@ -204,7 +204,7 @@ services:
     stop_signal: SIGKILL
 
   translation:
-    image: node:26.14.0
+    image: node:26.15.0
     profiles: ['translation']
     container_name: 'ecamp3-translation'
     volumes:
@@ -214,7 +214,7 @@ services:
     command: tail -F anything
 
   prettier:
-    image: node:26.14.0
+    image: node:26.15.0
     profiles: ['prettier']
     stdin_open: true
     tty: true
