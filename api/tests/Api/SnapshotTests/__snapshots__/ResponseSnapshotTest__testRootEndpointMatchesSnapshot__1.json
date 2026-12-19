@@ -13,7 +13,7 @@
             "templated": true
         },
         "campCollaborations": {
-            "href": "/camp_collaborations{/id}{/action}{?camp,camp[],activityResponsibles.activity,activityResponsibles.activity[]}",
+            "href": "/camp_collaborations{/id}{/action}",
             "templated": true
         },
         "camps": {

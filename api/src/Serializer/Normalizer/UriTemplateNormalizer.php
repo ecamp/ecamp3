@@ -25,25 +25,10 @@ class UriTemplateNormalizer implements NormalizerInterface {
 
     public function normalize($data, $format = null, array $context = []): array|\ArrayObject|bool|float|int|string|null {
         $result = $this->decorated->normalize($data, $format, $context);
+        $result['_links'] = ['self' => $result['_links']['self']];
 
-        foreach ($result['_links'] as $rel => $link) {
-            if ('self' === $rel) {
-                continue;
-            }
-
-            [$uriTemplate, $templated] = $this->uriTemplateFactory->createFromShortname($rel);
-            if (!$uriTemplate) {
-                continue;
-            }
-
-            $linkObject = $templated ? ['href' => $uriTemplate, 'templated' => true] : ['href' => $uriTemplate];
-
-            // pluralize() will never return an empty array
-            $pluralRel = $this->inflector->pluralize($rel)[0];
-
-            // Unset the old entry first, in case the plural matches the singular
-            unset($result['_links'][$rel]);
-            $result['_links'][$pluralRel] = $linkObject;
+        foreach ($this->uriTemplateFactory->getShortNames() as $shortName) {
+            $this->addTemplatedLink($result['_links'], $shortName);
         }
 
         $result['_links']['login'] = ['href' => $this->urlGenerator->generate('authentication_token')];
@@ -60,5 +45,17 @@ class UriTemplateNormalizer implements NormalizerInterface {
 
     public function getSupportedTypes(?string $format): array {
         return $this->decorated->getSupportedTypes($format);
+    }
+
+    private function addTemplatedLink(array &$links, string $shortName): void {
+        [$uriTemplate, $templated] = $this->uriTemplateFactory->createFromShortname($shortName, allowPostFallback: true);
+        if (!$uriTemplate) {
+            return;
+        }
+
+        // pluralize() will never return an empty array
+        $rel = $this->inflector->pluralize($shortName)[0];
+
+        $links[$rel] = $templated ? ['href' => $uriTemplate, 'templated' => true] : ['href' => $uriTemplate];
     }
 }

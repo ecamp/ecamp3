@@ -28,6 +28,8 @@ class CacheSecurityDelegateTest extends ECampApiTestCase {
             'activity' => ['/activities/{id}', 'activity1', 'camp1'],
             'camp activities' => ['/camps/{id}/activities', 'camp1', 'camp1'],
             'camp checklists' => ['/camps/{id}/checklists', 'camp1', 'camp1'],
+            'camp collaboration' => ['/camp_collaborations/{id}', 'campCollaboration2member', 'camp1'],
+            'camp collaborations' => ['/camps/{id}/camp_collaborations', 'camp1', 'camp1'],
             'period days' => ['/periods/{id}/days', 'period1', 'camp1'],
             'period schedule entries' => ['/periods/{id}/schedule_entries', 'period1', 'camp1'],
             'activity of another camp' => ['/activities/{id}', 'activity1camp2', 'camp2'],

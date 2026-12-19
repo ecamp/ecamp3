@@ -9,6 +9,7 @@ use ApiPlatform\Metadata\Resource\Factory\ResourceNameCollectionFactoryInterface
 use ApiPlatform\Test\Client;
 use App\Entity\Activity;
 use App\Entity\Camp;
+use App\Entity\CampCollaboration;
 use App\Entity\Period;
 use App\HttpCache\CacheableResponseListener;
 use App\HttpCache\CacheMode;
@@ -29,12 +30,14 @@ class CacheSecurityDelegateOperationsTest extends ECampApiTestCase {
         Camp::class => 'camp1',
         Period::class => 'period1',
         Activity::class => 'activity1',
+        CampCollaboration::class => 'campCollaboration2member',
     ];
 
     private const PUBLIC_CAMP_FIXTURES = [
         Camp::class => 'campPrototype',
         Period::class => 'period1campPrototype',
         Activity::class => 'activity1campPrototype',
+        CampCollaboration::class => 'campCollaboration1campPrototype',
     ];
 
     public function testEveryoneWhoCanReadTheDelegateCanReadOperationsOfAPrivateCamp() {
