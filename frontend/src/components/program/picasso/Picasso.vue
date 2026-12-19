@@ -29,11 +29,12 @@ Listing all given activity schedule entries in a calendar view.
       :weekday-format="() => null"
       color="primary"
       :event-ripple="false"
-      @mousedown:event="vCalendarListeners.entryMouseDown"
-      @mousedown:time="vCalendarListeners.timeMouseDown"
-      @mouseleave="onMouseleave"
-      @mousemove:time="vCalendarListeners.timeMouseMove"
-      @mouseup:time="vCalendarListeners.timeMouseUp"
+      @pointerdown:event="vCalendarListeners.entryMouseDown"
+      @pointerdown:time="vCalendarListeners.timeMouseDown"
+      @pointerleave="onMouseleave"
+      @pointercancel="onMouseleave"
+      @pointermove:time="vCalendarListeners.timeMouseMove"
+      @pointerup:time="vCalendarListeners.timeMouseUp"
       @mousedown.prevent="preventMiddleButtonFromStartingScrollBehaviour"
     >
       <!-- day header -->

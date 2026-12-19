@@ -48,6 +48,9 @@ export function useDragAndDropReminder(enabled, showReminder) {
 
   // triggered with MouseDown event anywhere on the calendar (independent of clicking on entry or not)
   const timeMouseDown = (nativeEvent, tms) => {
+    if (nativeEvent.pointerType === 'touch') {
+      return
+    }
     if (enabled.value) {
       return
     }
