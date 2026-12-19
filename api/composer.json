@@ -62,12 +62,10 @@
     "symfony/validator": "8.2.2",
     "symfony/yaml": "8.2.2",
     "twig/cssinliner-extra": "^3.4",
-    "twig/extra-bundle": "3.31.0",
-    "webonyx/graphql-php": "15.52.1"
+    "twig/extra-bundle": "3.31.0"
   },
   "require-dev": {
     "ext-intl": "*",
-    "api-platform/graphql": "5.0.13",
     "api-platform/hydra": "5.0.14",
     "api-platform/json-schema": "5.0.14",
     "api-platform/test": "5.0.13",

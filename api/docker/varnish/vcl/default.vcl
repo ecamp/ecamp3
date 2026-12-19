@@ -53,9 +53,8 @@ sub cache_reset_internal_headers {
 }
 
 sub cache_exclude_uncacheable_requests {
-  # exclude API documentation, profiler and graphql endpoint
+  # exclude API documentation and profiler
   if (var.get("originalUrl") ~ "^/api/docs"
-    || var.get("originalUrl") ~ "^/api/graphql"
     || var.get("originalUrl") ~ "^/api/bundles"
     || var.get("originalUrl") ~ "^/api/contexts"
     || var.get("originalUrl") ~ "^/api/_profiler"
