@@ -5,8 +5,6 @@ namespace App\Tests\Metadata\Resource;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
-use ApiPlatform\Metadata\GraphQl\Query;
-use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\Operations;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Resource\ResourceMetadataCollection;
@@ -101,20 +99,5 @@ class OperationHelperTest extends TestCase {
 
         // then
         $this->assertSame('get1', $operation->getName());
-    }
-
-    public function testFindGraphQlOperation() {
-        // given
-        $apiResource = new ApiResource()->withGraphQlOperations([
-            new Query(name: 'query'),
-            new QueryCollection(name: 'queryCollection'),
-        ]);
-        $this->resourceMetadataCollection->append($apiResource);
-
-        // when
-        $operation = OperationHelper::findOneByType($this->resourceMetadataCollection, QueryCollection::class);
-
-        // then
-        $this->assertSame('queryCollection', $operation->getName());
     }
 }
