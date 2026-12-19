@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "cbb8039cd30f86018d41c2566e396d93",
+    "content-hash": "45cbc38282e0841f629cea23df5631d1",
     "packages": [
         {
             "name": "api-platform/doctrine-common",
@@ -587,16 +587,16 @@
         },
         {
             "name": "api-platform/json-schema",
-            "version": "v5.0.13",
+            "version": "v5.0.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/json-schema.git",
-                "reference": "3b8e2c9f172f60299c16928db1ac31b8dd131757"
+                "reference": "628b7140d8da132e67f3f175feb7c6c60f41248b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/json-schema/zipball/3b8e2c9f172f60299c16928db1ac31b8dd131757",
-                "reference": "3b8e2c9f172f60299c16928db1ac31b8dd131757",
+                "url": "https://api.github.com/repos/api-platform/json-schema/zipball/628b7140d8da132e67f3f175feb7c6c60f41248b",
+                "reference": "628b7140d8da132e67f3f175feb7c6c60f41248b",
                 "shasum": ""
             },
             "require": {
@@ -662,10 +662,10 @@
                 "swagger"
             ],
             "support": {
-                "source": "https://github.com/api-platform/json-schema/tree/v5.0.13"
+                "source": "https://github.com/api-platform/json-schema/tree/v5.0.14"
             },
-            "time": "2026-12-08T11:07:00+00:00",
-            "published-time": "2026-12-08T15:43:13+00:00"
+            "time": "2026-12-11T10:34:34+00:00",
+            "published-time": "2026-12-11T11:47:31+00:00"
         },
         {
             "name": "api-platform/jsonld",
