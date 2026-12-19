@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a118f23e0feb3b3505f347dd8bece4ef",
+    "content-hash": "4ef79d9a9e196722196a904bbbef4ef0",
     "packages": [
         {
             "name": "api-platform/doctrine-common",
@@ -501,89 +501,6 @@
             },
             "time": "2026-11-06T08:24:20+00:00",
             "published-time": "2026-12-04T18:30:57+00:00"
-        },
-        {
-            "name": "api-platform/json-api",
-            "version": "v5.0.13",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/api-platform/json-api.git",
-                "reference": "9d7b7731f81c08e30feb0961fb20f5069df15057"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/json-api/zipball/9d7b7731f81c08e30feb0961fb20f5069df15057",
-                "reference": "9d7b7731f81c08e30feb0961fb20f5069df15057",
-                "shasum": ""
-            },
-            "require": {
-                "api-platform/documentation": "^5.0",
-                "api-platform/json-schema": "^5.0",
-                "api-platform/metadata": "^5.0",
-                "api-platform/serializer": "^5.0.6",
-                "api-platform/state": "^5.0",
-                "php": ">=8.2",
-                "symfony/error-handler": "^7.4 || ^8.0",
-                "symfony/http-foundation": "^7.4 || ^8.0",
-                "symfony/type-info": "^7.4 || ^8.0"
-            },
-            "require-dev": {
-                "phpspec/prophecy": "^1.19",
-                "phpspec/prophecy-phpunit": "^2.2",
-                "phpunit/phpunit": "^11.5 || ^12.2 || ^13.0",
-                "symfony/type-info": "^7.4 || ^8.0"
-            },
-            "type": "library",
-            "extra": {
-                "thanks": {
-                    "url": "https://github.com/api-platform/api-platform",
-                    "name": "api-platform/api-platform"
-                },
-                "symfony": {
-                    "require": "^7.4 || ^8.0"
-                },
-                "branch-alias": {
-                    "dev-3.4": "3.4.x-dev",
-                    "dev-4.1": "4.1.x-dev",
-                    "dev-4.2": "4.2.x-dev",
-                    "dev-main": "5.0.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "ApiPlatform\\JsonApi\\": ""
-                },
-                "exclude-from-classmap": [
-                    "/Tests/"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Kévin Dunglas",
-                    "email": "kevin@dunglas.fr",
-                    "homepage": "https://dunglas.fr"
-                },
-                {
-                    "name": "API Platform Community",
-                    "homepage": "https://api-platform.com/community/contributors"
-                }
-            ],
-            "description": "API JSON-API support",
-            "homepage": "https://api-platform.com",
-            "keywords": [
-                "api",
-                "jsonapi",
-                "rest"
-            ],
-            "support": {
-                "source": "https://github.com/api-platform/json-api/tree/v5.0.13"
-            },
-            "time": "2026-12-01T13:52:17+00:00",
-            "published-time": "2026-12-08T15:43:45+00:00"
         },
         {
             "name": "api-platform/json-schema",
