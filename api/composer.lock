@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "38518b33346b17b8d54f953e1a22e47e",
+    "content-hash": "046fcbdd78ffbcb4d42d6d809c8f66e6",
     "packages": [
         {
             "name": "api-platform/doctrine-common",
@@ -849,7 +849,7 @@
         },
         {
             "name": "api-platform/openapi",
-            "version": "v5.0.13",
+            "version": "v5.0.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/openapi.git",
@@ -934,10 +934,10 @@
                 "swagger"
             ],
             "support": {
-                "source": "https://github.com/api-platform/openapi/tree/v5.0.13"
+                "source": "https://github.com/api-platform/openapi/tree/v5.0.14"
             },
             "time": "2026-12-01T15:43:53+00:00",
-            "published-time": "2026-12-08T15:43:52+00:00"
+            "published-time": "2026-12-11T11:48:06+00:00"
         },
         {
             "name": "api-platform/serializer",
