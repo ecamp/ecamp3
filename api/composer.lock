@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "45cbc38282e0841f629cea23df5631d1",
+    "content-hash": "38518b33346b17b8d54f953e1a22e47e",
     "packages": [
         {
             "name": "api-platform/doctrine-common",
@@ -750,16 +750,16 @@
         },
         {
             "name": "api-platform/metadata",
-            "version": "v5.0.13",
+            "version": "v5.0.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/metadata.git",
-                "reference": "81db0ebf4a3d5e3b3a432f0a18c555d497b73991"
+                "reference": "e753d0d62630e3fad459042597e3325eda2b99bd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/metadata/zipball/81db0ebf4a3d5e3b3a432f0a18c555d497b73991",
-                "reference": "81db0ebf4a3d5e3b3a432f0a18c555d497b73991",
+                "url": "https://api.github.com/repos/api-platform/metadata/zipball/e753d0d62630e3fad459042597e3325eda2b99bd",
+                "reference": "e753d0d62630e3fad459042597e3325eda2b99bd",
                 "shasum": ""
             },
             "require": {
@@ -842,10 +842,10 @@
                 "swagger"
             ],
             "support": {
-                "source": "https://github.com/api-platform/metadata/tree/v5.0.13"
+                "source": "https://github.com/api-platform/metadata/tree/v5.0.14"
             },
-            "time": "2026-12-07T07:37:14+00:00",
-            "published-time": "2026-12-08T15:43:21+00:00"
+            "time": "2026-12-11T10:35:46+00:00",
+            "published-time": "2026-12-11T11:47:38+00:00"
         },
         {
             "name": "api-platform/openapi",
