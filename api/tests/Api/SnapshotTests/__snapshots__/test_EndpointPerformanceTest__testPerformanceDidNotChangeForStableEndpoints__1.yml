@@ -20,8 +20,8 @@
 /days/item: 11
 /day_responsibles: 5
 /day_responsibles/item: 8
-/material_lists: 6
-/material_lists/item: 6
+/material_lists: 10
+/material_lists/item: 7
 /periods: 5
 /periods/item: 11
 /profiles: 5
@@ -41,7 +41,7 @@
 '/material_items?materialList=': 6
 '/material_items?materialNode=': 6
 '/material_items?period=': 7
-'/material_lists?camp=': 6
+'/material_lists?camp=': 10
 '/profiles?user.collaborations.camp=': 5
 '/schedule_entries?period=': 12
 '/camps/{id}/activities': 13
@@ -50,7 +50,9 @@
 '/camps/{id}/categories': 7
 '/camps/{id}/checklists': 7
 '/checklists/{id}/checklist_items': 7
+'/content_node/material_nodes/{id}/material_items': 8
 '/days/{id}/day_responsibles': 8
+'/material_lists/{id}/material_items': 8
 '/periods/{id}/days': 13
 '/periods/{id}/schedule_entries': 13
 '/activities/{id}/comments': 8
