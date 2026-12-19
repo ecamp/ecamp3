@@ -123,7 +123,7 @@
     "jsdom": "31.2.0",
     "lint-staged": "17.7.0",
     "patch-package": "8.0.1",
-    "postcss": "8.5.34",
+    "postcss": "8.5.35",
     "postcss-scss": "4.0.9",
     "prettier": "3.10.2",
     "sass-embedded": "1.109.0",
