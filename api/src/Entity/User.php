@@ -304,8 +304,10 @@ class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUse
     public function getCamps(): array {
         $camps = [];
         foreach ($this->collaborations as $collaboration) {
-            if (CampCollaboration::STATUS_ESTABLISHED === $collaboration->status && null !== $collaboration->camp) {
-                $camps[] = $collaboration->camp;
+            if (CampCollaboration::STATUS_ESTABLISHED === $collaboration->status) {
+                /** @var Camp $camp */
+                $camp = $collaboration->camp;
+                $camps[] = $camp;
             }
         }
 
