@@ -23,13 +23,13 @@ const collectionXKeys =
   /* camps of castorUser (for detecting camps the user joins or leaves) */
   'caeba9f7e728^camps ' +
   /* Camp GRGR nach 2027 */
-  '246368fc3a1a 246368fc3a1a#campCollaborations 246368fc3a1a#periods 246368fc3a1a#materialLists ' +
+  '246368fc3a1a 246368fc3a1a#periods 246368fc3a1a#materialLists ' +
   /* Camp GRGR */
-  '3c79b99ab424 3c79b99ab424#campCollaborations 3c79b99ab424#periods 3c79b99ab424#materialLists ' +
+  '3c79b99ab424 3c79b99ab424#periods 3c79b99ab424#materialLists ' +
   /* Camp Basiskurs Wolfsstufe 2025 */
-  '5d28f99890bc 5d28f99890bc#campCollaborations 5d28f99890bc#periods 5d28f99890bc#materialLists ' +
+  '5d28f99890bc 5d28f99890bc#periods 5d28f99890bc#materialLists ' +
   /* Camp Harry Potter Lager */
-  '6973c230d6b1 6973c230d6b1#campCollaborations 6973c230d6b1#periods 6973c230d6b1#materialLists ' +
+  '6973c230d6b1 6973c230d6b1#periods 6973c230d6b1#materialLists ' +
   /* collection URI */
   '/api/users/caeba9f7e728/camps'
 

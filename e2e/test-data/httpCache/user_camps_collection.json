@@ -27,7 +27,7 @@
             "href": "/api/camps/246368fc3a1a"
           },
           "campCollaborations": {
-            "href": "/api/camp_collaborations?camp=%2Fapi%2Fcamps%2F246368fc3a1a"
+            "href": "/api/camps/246368fc3a1a/camp_collaborations"
           },
           "periods": {
             "href": "/api/periods?camp=%2Fapi%2Fcamps%2F246368fc3a1a"
@@ -82,7 +82,7 @@
             "href": "/api/camps/3c79b99ab424"
           },
           "campCollaborations": {
-            "href": "/api/camp_collaborations?camp=%2Fapi%2Fcamps%2F3c79b99ab424"
+            "href": "/api/camps/3c79b99ab424/camp_collaborations"
           },
           "periods": {
             "href": "/api/periods?camp=%2Fapi%2Fcamps%2F3c79b99ab424"
@@ -137,7 +137,7 @@
             "href": "/api/camps/5d28f99890bc"
           },
           "campCollaborations": {
-            "href": "/api/camp_collaborations?camp=%2Fapi%2Fcamps%2F5d28f99890bc"
+            "href": "/api/camps/5d28f99890bc/camp_collaborations"
           },
           "periods": {
             "href": "/api/periods?camp=%2Fapi%2Fcamps%2F5d28f99890bc"
@@ -192,7 +192,7 @@
             "href": "/api/camps/6973c230d6b1"
           },
           "campCollaborations": {
-            "href": "/api/camp_collaborations?camp=%2Fapi%2Fcamps%2F6973c230d6b1"
+            "href": "/api/camps/6973c230d6b1/camp_collaborations"
           },
           "periods": {
             "href": "/api/periods?camp=%2Fapi%2Fcamps%2F6973c230d6b1"
