@@ -1,0 +1,242 @@
+{
+  "_links": {
+    "self": {
+      "href": "/api/camps/5d28f99890bc/camp_collaborations.jsonhal"
+    },
+    "items": [
+      {
+        "href": "/api/camp_collaborations/146c0608237f"
+      },
+      {
+        "href": "/api/camp_collaborations/4b0f654bf743"
+      },
+      {
+        "href": "/api/camp_collaborations/83cdbbe00f85"
+      },
+      {
+        "href": "/api/camp_collaborations/af9f868f0a48"
+      },
+      {
+        "href": "/api/camp_collaborations/d03003838720"
+      },
+      {
+        "href": "/api/camp_collaborations/e64284adf2f2"
+      }
+    ]
+  },
+  "totalItems": 6,
+  "_embedded": {
+    "items": [
+      {
+        "_links": {
+          "self": {
+            "href": "/api/camp_collaborations/146c0608237f"
+          },
+          "user": {
+            "href": "/api/users/9145944210a7"
+          },
+          "camp": {
+            "href": "/api/camps/5d28f99890bc"
+          }
+        },
+        "_embedded": {
+          "user": {
+            "_links": {
+              "self": {
+                "href": "/api/users/9145944210a7"
+              },
+              "profile": {
+                "href": "/api/profiles/5e387cad273d"
+              }
+            },
+            "id": "9145944210a7",
+            "displayName": "Bi-Pi",
+            "color": "#6a209b",
+            "abbreviation": "⚜️"
+          }
+        },
+        "inviteEmail": null,
+        "status": "established",
+        "role": "manager",
+        "color": null,
+        "abbreviation": null,
+        "id": "146c0608237f"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "/api/camp_collaborations/4b0f654bf743"
+          },
+          "user": {
+            "href": "/api/users/130684395770"
+          },
+          "camp": {
+            "href": "/api/camps/5d28f99890bc"
+          }
+        },
+        "_embedded": {
+          "user": {
+            "_links": {
+              "self": {
+                "href": "/api/users/130684395770"
+              },
+              "profile": {
+                "href": "/api/profiles/22dce794d4e2"
+              }
+            },
+            "id": "130684395770",
+            "displayName": "Snoopy",
+            "color": null,
+            "abbreviation": null
+          }
+        },
+        "inviteEmail": null,
+        "status": "established",
+        "role": "manager",
+        "color": null,
+        "abbreviation": null,
+        "id": "4b0f654bf743"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "/api/camp_collaborations/83cdbbe00f85"
+          },
+          "user": {
+            "href": "/api/users/bae69a1c9fcc"
+          },
+          "camp": {
+            "href": "/api/camps/5d28f99890bc"
+          }
+        },
+        "_embedded": {
+          "user": {
+            "_links": {
+              "self": {
+                "href": "/api/users/bae69a1c9fcc"
+              },
+              "profile": {
+                "href": "/api/profiles/f9f1a2f9af25"
+              }
+            },
+            "id": "bae69a1c9fcc",
+            "displayName": "Baghira",
+            "color": null,
+            "abbreviation": null
+          }
+        },
+        "inviteEmail": null,
+        "status": "established",
+        "role": "member",
+        "color": "#ff0080",
+        "abbreviation": "🐈‍⬛",
+        "id": "83cdbbe00f85"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "/api/camp_collaborations/af9f868f0a48"
+          },
+          "user": {
+            "href": "/api/users/48f00685a292"
+          },
+          "camp": {
+            "href": "/api/camps/5d28f99890bc"
+          }
+        },
+        "_embedded": {
+          "user": {
+            "_links": {
+              "self": {
+                "href": "/api/users/48f00685a292"
+              },
+              "profile": {
+                "href": "/api/profiles/0870635edda6"
+              }
+            },
+            "id": "48f00685a292",
+            "displayName": "Idefix",
+            "color": null,
+            "abbreviation": null
+          }
+        },
+        "inviteEmail": null,
+        "status": "established",
+        "role": "guest",
+        "color": null,
+        "abbreviation": null,
+        "id": "af9f868f0a48"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "/api/camp_collaborations/d03003838720"
+          },
+          "user": {
+            "href": "/api/users/caeba9f7e728"
+          },
+          "camp": {
+            "href": "/api/camps/5d28f99890bc"
+          }
+        },
+        "_embedded": {
+          "user": {
+            "_links": {
+              "self": {
+                "href": "/api/users/caeba9f7e728"
+              },
+              "profile": {
+                "href": "/api/profiles/7d03c967be7e"
+              }
+            },
+            "id": "caeba9f7e728",
+            "displayName": "Castor",
+            "color": null,
+            "abbreviation": "C"
+          }
+        },
+        "inviteEmail": null,
+        "status": "established",
+        "role": "member",
+        "color": null,
+        "abbreviation": "Ca",
+        "id": "d03003838720"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "/api/camp_collaborations/e64284adf2f2"
+          },
+          "user": {
+            "href": "/api/users/bee7cf5b3871"
+          },
+          "camp": {
+            "href": "/api/camps/5d28f99890bc"
+          }
+        },
+        "_embedded": {
+          "user": {
+            "_links": {
+              "self": {
+                "href": "/api/users/bee7cf5b3871"
+              },
+              "profile": {
+                "href": "/api/profiles/d46337a76a2c"
+              }
+            },
+            "id": "bee7cf5b3871",
+            "displayName": "Salamander",
+            "color": null,
+            "abbreviation": null
+          }
+        },
+        "inviteEmail": null,
+        "status": "established",
+        "role": "manager",
+        "color": null,
+        "abbreviation": null,
+        "id": "e64284adf2f2"
+      }
+    ]
+  }
+}
