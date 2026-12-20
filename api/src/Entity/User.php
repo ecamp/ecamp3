@@ -9,6 +9,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use App\HttpCache\CanGenerateTagsInterface;
 use App\Repository\UserRepository;
 use App\State\UserActivateProcessor;
 use App\State\UserCreateProcessor;
@@ -72,7 +73,7 @@ use Symfony\Component\Validator\Constraints\When;
 )]
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: '`user`')]
-class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUserInterface {
+class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUserInterface, CanGenerateTagsInterface {
     public const ACTIVATE = 'activate';
 
     public const STATE_NONREGISTERED = 'non-registered';
@@ -240,6 +241,10 @@ class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUse
 
     public function getEmail(): ?string {
         return $this->profile->email;
+    }
+
+    public function getCacheTags(): array {
+        return [$this->profile->getId()];
     }
 
     public function getUserIdentifier(): string {

@@ -183,7 +183,7 @@
     "printYSLogoOnPicasso": true,
     "id": "5d28f99890bc",
     "campCollaborations": {
-      "href": "/camp_collaborations?camp=%2Fapi%2Fcamps%2F5d28f99890bc"
+      "href": "/camps/5d28f99890bc/camp_collaborations"
     },
     "periods": {
       "href": "/periods?camp=%2Fapi%2Fcamps%2F5d28f99890bc"
@@ -702,7 +702,7 @@
       "load": "{}"
     }
   },
-  "/camp_collaborations?camp=%2Fapi%2Fcamps%2F5d28f99890bc": {
+  "/camps/5d28f99890bc/camp_collaborations": {
     "items": [
       {
         "href": "/camp_collaborations/146c0608237f"
@@ -724,7 +724,7 @@
       }
     ],
     "_meta": {
-      "self": "/camp_collaborations?camp=%2Fapi%2Fcamps%2F5d28f99890bc",
+      "self": "/camps/5d28f99890bc/camp_collaborations",
       "loading": false,
       "reloading": false,
       "load": "{}"
