@@ -11,7 +11,6 @@
     "api-platform/documentation": "5.0.14",
     "api-platform/hal": "5.0.14",
     "api-platform/http-cache": "5.0.14",
-    "api-platform/json-api": "5.0.14",
     "api-platform/metadata": "5.0.14",
     "api-platform/openapi": "5.0.14",
     "api-platform/serializer": "5.0.14",
@@ -68,7 +67,6 @@
   "require-dev": {
     "ext-intl": "*",
     "api-platform/graphql": "5.0.14",
-    "api-platform/hydra": "5.0.14",
     "api-platform/json-schema": "5.0.14",
     "api-platform/test": "5.0.14",
     "brianium/paratest": "7.31.0",
