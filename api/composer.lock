@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b0cd757775c7dc115f9bf4ce9e61db15",
+    "content-hash": "01f1b21bbfe6939b04aaba19bb2629f0",
     "packages": [
         {
             "name": "api-platform/doctrine-common",
@@ -3726,16 +3726,16 @@
         },
         {
             "name": "knpuniversity/oauth2-client-bundle",
-            "version": "v2.20.2",
+            "version": "v2.20.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/knpuniversity/oauth2-client-bundle.git",
-                "reference": "9ce4fcea69dbbf4d19ee7368b8d623ec2d73d3c7"
+                "reference": "24afc60c1cfccebe2d3614ebd9ddf81a4cc3f98f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/knpuniversity/oauth2-client-bundle/zipball/9ce4fcea69dbbf4d19ee7368b8d623ec2d73d3c7",
-                "reference": "9ce4fcea69dbbf4d19ee7368b8d623ec2d73d3c7",
+                "url": "https://api.github.com/repos/knpuniversity/oauth2-client-bundle/zipball/24afc60c1cfccebe2d3614ebd9ddf81a4cc3f98f",
+                "reference": "24afc60c1cfccebe2d3614ebd9ddf81a4cc3f98f",
                 "shasum": ""
             },
             "require": {
@@ -3780,10 +3780,10 @@
             ],
             "support": {
                 "issues": "https://github.com/knpuniversity/oauth2-client-bundle/issues",
-                "source": "https://github.com/knpuniversity/oauth2-client-bundle/tree/v2.20.2"
+                "source": "https://github.com/knpuniversity/oauth2-client-bundle/tree/v2.20.3"
             },
-            "time": "2026-02-12T17:07:18+00:00",
-            "published-time": "2026-02-12T17:08:35+00:00"
+            "time": "2026-12-14T18:50:55+00:00",
+            "published-time": "2026-12-14T18:53:26+00:00"
         },
         {
             "name": "lcobucci/jwt",
