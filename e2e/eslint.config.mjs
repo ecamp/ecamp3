@@ -5,6 +5,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import js from '@eslint/js'
 import prettierRecommended from 'eslint-plugin-prettier/recommended'
+import promise from 'eslint-plugin-promise'
 import tseslint from 'typescript-eslint'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -22,6 +23,18 @@ export default tseslint.config(
   },
 
   includeIgnoreFile(gitignorePath),
+
+  {
+    plugins: { promise },
+
+    linterOptions: {
+      reportUnusedDisableDirectives: 'error',
+    },
+
+    rules: {
+      'promise/param-names': 'error',
+    },
+  },
 
   {
     languageOptions: {
