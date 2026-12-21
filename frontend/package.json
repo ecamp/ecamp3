@@ -69,7 +69,7 @@
     "html-parse-stringify": "4.0.1",
     "inter-ui": "3.19.3",
     "js-cookie": "3.0.8",
-    "linkify-it": "6.1.0",
+    "linkify-it": "6.1.1",
     "lodash-es": "4.18.1",
     "pdfkit": "0.21.0",
     "recaptcha-v3": "1.11.3",
