@@ -11,7 +11,7 @@
     },
     "dependencies": {
         "@pulumi/pulumi": "3.280.0",
-        "@pulumi/aws": "7.56.0",
+        "@pulumi/aws": "7.57.0",
         "@pulumi/awsx": "3.16.0"
     },
     "devDependencies": {
