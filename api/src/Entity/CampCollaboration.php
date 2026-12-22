@@ -2,7 +2,6 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Doctrine\Orm\Filter\IriFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -11,7 +10,6 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
 use App\InputFilter;
 use App\Repository\CampCollaborationRepository;
@@ -61,17 +59,6 @@ use Symfony\Component\Validator\Constraints as Assert;
             security: '(is_authenticated() && user === object.user) or is_granted("CAMP_MEMBER", object) or is_granted("CAMP_MANAGER", object)',
             validationContext: ['groups' => ['Default', 'resend_invitation']],
             processor: CampCollaborationResendInvitationProcessor::class
-        ),
-        new GetCollection(
-            normalizationContext: self::COLLECTION_NORMALIZATION_CONTEXT,
-            security: 'is_fully_authenticated()',
-            parameters: [
-                'camp' => new QueryParameter(filter: new IriFilter()),
-                'activityResponsibles.activity' => new QueryParameter(filter: new IriFilter(), property: 'activityResponsibles.activity'),
-            ],
-            extraProperties: [
-                'scoping_filters' => ['camp', 'activityResponsibles.activity'],
-            ]
         ),
         new GetCollection(
             uriTemplate: self::CAMP_SUBRESOURCE_URI_TEMPLATE,
