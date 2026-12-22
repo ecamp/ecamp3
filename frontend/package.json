@@ -38,6 +38,7 @@
     "@tiptap/extension-floating-menu": "3.35.2",
     "@tiptap/extension-hard-break": "3.35.2",
     "@tiptap/extension-history": "3.35.2",
+    "@tiptap/extension-image": "3.35.2",
     "@tiptap/extension-italic": "3.35.2",
     "@tiptap/extension-list-item": "3.35.2",
     "@tiptap/extension-ordered-list": "3.35.2",

@@ -8,7 +8,9 @@ use ApiPlatform\State\ProcessorInterface;
 use App\Entity\ContentNode\ColumnLayout;
 use App\Entity\ContentNode\SingleText;
 use App\InputFilter\CleanHTMLFilter;
+use App\Service\Image\ImageReferenceValidator;
 use App\State\ContentNode\SingleTextPersistProcessor;
+use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\MockObject\Exception;
 use PHPUnit\Framework\TestCase;
 
@@ -47,7 +49,7 @@ class SingleTextPersistProcessorTest extends TestCase {
         $this->contentNode->parent = new SingleText();
         $this->contentNode->parent->root = $this->root;
 
-        $this->processor = new SingleTextPersistProcessor($decoratedProcessor, $cleanHTMLFilter);
+        $this->processor = new SingleTextPersistProcessor($decoratedProcessor, $cleanHTMLFilter, new ImageReferenceValidator($this->createStub(EntityManagerInterface::class)));
     }
 
     public function testSetsRootFromParentOnCreate() {

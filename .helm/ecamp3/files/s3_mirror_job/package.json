@@ -1,0 +1,10 @@
+{
+  "name": "ecamp3-s3-mirror",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node mirror.mjs",
+    "test": "node --test mirror.test.mjs",
+    "lint:check": "node --check mirror.mjs && node --check mirror.test.mjs"
+  }
+}

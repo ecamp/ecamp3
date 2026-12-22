@@ -131,6 +131,15 @@ jobs:
 
       - run: |
           npm run lint:check:prettier
+          npm run lint:check:s3-mirror
+
+  s3-mirror-tests:
+    name: 'Tests: S3 mirror'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - run: docker compose -f .helm/ecamp3/files/s3_mirror_job/docker-compose.yml build
 
   frontend-eslint:
     name: 'Lint: Frontend (ESLint)'
@@ -222,6 +231,16 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - run: sudo apt-get update && sudo apt-get install --no-install-recommends -y librsvg2-bin fonts-dejavu-core util-linux
+
+      - name: Install FrankenPHP for Caddy integration tests
+        env:
+          # renovate: datasource=github-releases depName=php/frankenphp
+          FRANKENPHP_VERSION: 1.13.0
+        run: |
+          curl --fail --location --retry 3 "https://github.com/php/frankenphp/releases/download/v${FRANKENPHP_VERSION}/frankenphp-linux-x86_64-gnu" --output "$RUNNER_TEMP/frankenphp"
+          sudo install -m 755 "$RUNNER_TEMP/frankenphp" /usr/local/bin/frankenphp
 
       - uses: shivammathur/setup-php@v2
         with:
@@ -443,6 +462,7 @@ jobs:
   workflow-success:
     name: workflow-success
     needs:
+      - s3-mirror-tests
       - api-cs-check
       - frontend-eslint
       - e2e-lint
