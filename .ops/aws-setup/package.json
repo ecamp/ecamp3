@@ -11,7 +11,7 @@
     },
     "dependencies": {
         "@pulumi/pulumi": "3.280.0",
-        "@pulumi/aws": "7.56.0",
+        "@pulumi/aws": "7.57.0",
         "@pulumi/awsx": "3.16.0"
     },
     "devDependencies": {
@@ -24,7 +24,7 @@
         "eslint-plugin-prettier": "5.5.7",
         "eslint-plugin-promise": "7.3.0",
         "globals": "17.15.0",
-        "prettier": "3.10.2"
+        "prettier": "3.10.3"
     },
     "allowScripts": {
         "@pulumi/docker": false,
