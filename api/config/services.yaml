@@ -208,9 +208,21 @@ services:
 
     App\HttpCache\CampCollaborationCacheListener:
         tags:
-            - { name: doctrine.orm.entity_listener, event: postPersist, entity: App\Entity\CampCollaboration }
-            - { name: doctrine.orm.entity_listener, event: preUpdate, entity: App\Entity\CampCollaboration }
-            - { name: doctrine.orm.entity_listener, event: preRemove, entity: App\Entity\CampCollaboration }
+            - {
+                  name: doctrine.orm.entity_listener,
+                  event: postPersist,
+                  entity: App\Entity\CampCollaboration,
+              }
+            - {
+                  name: doctrine.orm.entity_listener,
+                  event: preUpdate,
+                  entity: App\Entity\CampCollaboration,
+              }
+            - {
+                  name: doctrine.orm.entity_listener,
+                  event: preRemove,
+                  entity: App\Entity\CampCollaboration,
+              }
 
     api_platform.http_cache.tag_collector:
         class: App\HttpCache\TagCollector
