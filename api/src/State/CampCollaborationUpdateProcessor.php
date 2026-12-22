@@ -5,12 +5,10 @@ namespace App\State;
 use ApiPlatform\State\ProcessorInterface;
 use App\Entity\CampCollaboration;
 use App\Entity\User;
-use App\HttpCache\CacheTag;
 use App\Service\MailService;
 use App\State\Util\AbstractPersistProcessor;
 use App\State\Util\PropertyChangeListener;
 use App\Util\IdGenerator;
-use FOS\HttpCacheBundle\CacheManager;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Symfony\Component\PasswordHasher\Hasher\PasswordHasherFactoryInterface;
@@ -26,17 +24,11 @@ class CampCollaborationUpdateProcessor extends AbstractPersistProcessor {
         private Security $security,
         private PasswordHasherFactoryInterface $passwordHasherFactory,
         private MailService $mailService,
-        private CacheManager $cacheManager,
     ) {
         $statusChangeListener = PropertyChangeListener::of(
             extractProperty: fn (CampCollaboration $data) => $data->status,
             beforeAction: $this->onBeforeStatusChange(...),
             afterAction: $this->onAfterStatusChange(...)
-        );
-
-        $leavingEstablishedListener = PropertyChangeListener::of(
-            extractProperty: fn (CampCollaboration $data) => $data->status,
-            afterAction: $this->purgeCampsOfUserWhenLeavingEstablished(...)
         );
 
         $roleChangeListener = PropertyChangeListener::of(
@@ -48,7 +40,6 @@ class CampCollaborationUpdateProcessor extends AbstractPersistProcessor {
             $decorated,
             propertyChangeListeners: [
                 $statusChangeListener,
-                $leavingEstablishedListener,
                 $roleChangeListener,
             ]
         );
@@ -83,11 +74,5 @@ class CampCollaborationUpdateProcessor extends AbstractPersistProcessor {
 
     public function onAfterStatusChange(CampCollaboration $data): void {
         $this->sendInviteEmail($data);
-    }
-
-    public function purgeCampsOfUserWhenLeavingEstablished(CampCollaboration $data, CampCollaboration $previous): void {
-        if (CampCollaboration::STATUS_ESTABLISHED === $previous->status && null !== $data->user) {
-            $this->cacheManager->invalidateTags([CacheTag::forCustomTag($data->user, User::CAMPS_CACHE_TAG)]);
-        }
     }
 }
