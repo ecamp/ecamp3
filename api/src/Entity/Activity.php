@@ -81,7 +81,7 @@ use Symfony\Component\Validator\Constraints as Assert;
             normalizationContext: self::ITEM_NORMALIZATION_CONTEXT,
             denormalizationContext: ['groups' => ['write', 'create']],
             securityPostDenormalize: 'is_granted("CAMP_MEMBER", object) or is_granted("CAMP_MANAGER", object) or object.category === null',
-            validationContext: ['groups' => ['Default', 'create']],
+            validationContext: ['groups' => ['Default', 'create', 'Activity:create']],
             processor: ActivityCreateProcessor::class
         ),
     ],
@@ -121,7 +121,7 @@ class Activity extends BaseEntity implements BelongsToCampInterface {
     #[Assert\Valid]
     #[AssertLastCollectionItemIsNotDeleted(message: 'Cannot delete the last schedule entry.', groups: ['ScheduleEntry:delete'])]
     #[Assert\Count(min: 1, groups: ['create'])]
-    #[AssertNoExistingItemsLinked(groups: ['create'])]
+    #[AssertNoExistingItemsLinked(groups: ['Activity:create'])]
     #[ApiProperty(
         writableLink: true,
         example: [['period' => '/periods/1a2b3c4a', 'start' => '2023-05-01T15:00:00+00:00', 'end' => '2023-05-01T16:00:00+00:00']],
