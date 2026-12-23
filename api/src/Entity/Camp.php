@@ -24,6 +24,7 @@ use App\State\CampRemoveProcessor;
 use App\State\CampUpdateProcessor;
 use App\Util\EntityMap;
 use App\Validator\AssertContainsAtLeastOneManager;
+use App\Validator\AssertNoExistingItemsLinked;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -139,6 +140,7 @@ class Camp extends BaseEntity implements BelongsToCampInterface, CopyFromPrototy
     #[Assert\Valid]
     #[Assert\Count(min: 1, groups: ['create'])]
     #[Assert\Count(min: 2, minMessage: 'A camp must have at least one period.', groups: ['Period:delete'])]
+    #[AssertNoExistingItemsLinked(groups: ['create'])]
     #[ApiProperty(
         writableLink: true,
         example: [['description' => 'Hauptlager', 'start' => '2022-01-01', 'end' => '2022-01-08']]

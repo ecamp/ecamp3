@@ -547,6 +547,22 @@ class CreateActivityTest extends ECampApiTestCase {
         ]);
     }
 
+    public function testCreateActivityRejectsLinkingExistingScheduleEntry() {
+        static::createClientWithCredentials()->request(
+            'POST',
+            '/activities',
+            ['json' => $this->getExampleWritePayload(
+                [
+                    'scheduleEntries' => [$this->getIriFor('scheduleEntry1period1camp1')],
+                ],
+                []
+            )]
+        );
+
+        $this->assertResponseStatusCodeSame(422);
+        $this->assertJsonContains(['violations' => [['propertyPath' => 'scheduleEntries[0]']]]);
+    }
+
     public function testCreateActivityValidatesMissingScheduleEntries() {
         static::createClientWithCredentials()->request(
             'POST',

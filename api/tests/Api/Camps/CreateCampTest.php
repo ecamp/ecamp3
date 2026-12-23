@@ -242,6 +242,17 @@ class CreateCampTest extends ECampApiTestCase {
         $this->assertCount(4, $woche2->days);
     }
 
+    public function testCreateCampRejectsLinkingExistingPeriod() {
+        static::createClientWithCredentials(['email' => static::$fixtures['user3guest']->getEmail()])
+            ->request('POST', '/camps', ['json' => $this->getExampleWritePayload([
+                'periods' => [$this->getIriFor('period1')],
+            ])])
+        ;
+
+        $this->assertResponseStatusCodeSame(422);
+        $this->assertJsonContains(['violations' => [['propertyPath' => 'periods[0]']]]);
+    }
+
     public function testCreateCampTrimsName() {
         static::createClientWithCredentials()->request('POST', '/camps', ['json' => $this->getExampleWritePayload([
             'shortTitle' => " So-La\t ",
