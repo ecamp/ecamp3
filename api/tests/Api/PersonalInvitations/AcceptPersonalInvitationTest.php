@@ -93,6 +93,33 @@ class AcceptPersonalInvitationTest extends ECampApiTestCase {
         ]);
     }
 
+    public function testAcceptPersonalInvitationPurgesCacheTags() {
+        /** @var CampCollaboration $campCollaboration */
+        $campCollaboration = static::getFixture('campCollaboration6invitedWithUser');
+
+        /** @var Profile $profile */
+        $profile = static::getFixture('profile6invited');
+        $client = static::createClientWithCredentials(['email' => $profile->email]);
+        $cacheManager = $this->mockCacheManager();
+
+        $client->request(
+            'PATCH',
+            "/personal_invitations/{$campCollaboration->getId()}/".PersonalInvitation::ACCEPT,
+            [
+                'json' => [],
+                'headers' => ['Content-Type' => 'application/merge-patch+json'],
+            ]
+        );
+
+        $this->assertResponseStatusCodeSame(200);
+
+        $user = $campCollaboration->user;
+        self::assertEqualsCanonicalizing([
+            $campCollaboration->getId(),
+            $user->getId().'^camps',
+        ], $cacheManager->getInvalidatedTags());
+    }
+
     /**
      * @throws RedirectionExceptionInterface
      * @throws DecodingExceptionInterface

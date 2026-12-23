@@ -175,6 +175,33 @@ class AbstractPersistProcessorTest extends TestCase {
         $processResult = $this->processor->process($newData, new Patch(), [], $context);
         self::assertThat($processResult, self::equalTo($newData));
     }
+
+    #[AllowMockObjectsWithoutExpectations]
+    public function testKeepsDataIfPropertyChangeListenerHasOnlyAfterAction() {
+        $oldData = new MyEntity();
+        $oldData->name = null;
+        $newData = new MyEntity();
+        $newData->name = 'test';
+
+        $processor = new MyEntityPersistProcessor(
+            decorated: $this->decoratedProcessor,
+            propertyChangeListeners: [PropertyChangeListener::of(
+                extractProperty: fn ($data) => $data->name,
+                afterAction: $this->closure->call(...),
+            )],
+            onBefore: $this->onBefore,
+            onAfter: $this->onAfter,
+        );
+        $this->decoratedProcessor->expects(self::once())
+            ->method('process')
+            ->with($newData)
+            ->willReturnArgument(0)
+        ;
+        $this->closure->expects(self::once())->method('call')->with($newData, $oldData);
+
+        $processResult = $processor->process($newData, new Patch(), [], ['previous_data' => $oldData]);
+        self::assertSame($newData, $processResult);
+    }
 }
 
 class MyEntityPersistProcessor extends AbstractPersistProcessor {

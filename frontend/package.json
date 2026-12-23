@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "@date-io/dayjs": "^3.2.0",
-    "@intlify/core": "11.4.29",
+    "@intlify/core": "11.5.2",
     "@leeoniya/ufuzzy": "1.0.19",
     "@mdi/font": "7.4.47",
     "@mdi/js": "7.4.47",
@@ -37,7 +37,6 @@
     "@tiptap/extension-document": "3.35.2",
     "@tiptap/extension-floating-menu": "3.35.2",
     "@tiptap/extension-hard-break": "3.35.2",
-    "@tiptap/extension-heading": "3.35.2",
     "@tiptap/extension-history": "3.35.2",
     "@tiptap/extension-italic": "3.35.2",
     "@tiptap/extension-list-item": "3.35.2",
@@ -58,33 +57,29 @@
     "@zxcvbn-ts/language-en": "4.1.2",
     "@zxcvbn-ts/language-fr": "4.1.3",
     "@zxcvbn-ts/language-it": "4.1.2",
-    "assert": "2.1.0",
     "axios": "1.22.0",
     "browser-update": "3.3.63",
     "colorjs.io": "0.7.1",
     "comlink": "4.4.2",
     "dayjs": "1.11.23",
     "deepmerge": "4.3.1",
-    "emoji-regex": "11.0.0",
     "file-saver": "2.0.5",
     "hal-json-vuex": "3.0.0-alpha.10",
     "html-entities": "2.6.0",
     "html-parse-stringify": "4.0.1",
     "inter-ui": "3.19.3",
     "js-cookie": "3.0.8",
-    "linkify-it": "6.1.0",
+    "linkify-it": "6.1.2",
     "lodash-es": "4.18.1",
     "pdfkit": "0.21.0",
+    "recaptcha-v3": "1.11.3",
     "runes": "0.4.3",
     "slugify": "1.6.9",
     "url-template": "3.1.1",
-    "util": "0.12.5",
     "v-resize-observer": "2.1.0",
     "vee-validate": "4.15.1",
     "vue": "3.5.47",
-    "vue-axios": "3.6.0",
-    "vue-i18n": "11.4.29",
-    "vue-recaptcha-v3": "2.0.1",
+    "vue-i18n": "11.5.2",
     "vue-router": "5.7.1",
     "vuedraggable": "4.1.0",
     "vuetify": "3.13.8",
@@ -113,22 +108,19 @@
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-local-rules": "3.0.6",
-    "eslint-plugin-n": "18.6.0",
     "eslint-plugin-prettier": "5.5.7",
-    "eslint-plugin-promise": "7.3.0",
     "eslint-plugin-vue": "10.13.0",
     "eslint-plugin-vue-scoped-css": "3.1.4",
     "flush-promises": "1.0.2",
     "globals": "17.15.0",
-    "jsdom": "31.2.0",
-    "lint-staged": "17.7.0",
+    "jsdom": "31.3.0",
     "patch-package": "8.0.1",
     "postcss": "8.5.35",
     "postcss-scss": "4.0.9",
-    "prettier": "3.10.2",
+    "prettier": "3.10.3",
     "sass-embedded": "1.109.0",
     "unplugin-vue-components": "32.1.0",
-    "vite": "8.4.2",
+    "vite": "8.4.4",
     "vite-plugin-comlink": "5.3.0",
     "vite-plugin-vuetify": "2.1.3",
     "vite-svg-loader": "5.1.3",
@@ -139,7 +131,7 @@
   "overrides": {
     "uri-js": "npm:uri-js-replace",
     "js-beautify": {
-      "glob": "15.0.3"
+      "glob": "15.0.5"
     }
   },
   "postcss": {
@@ -152,19 +144,6 @@
     "last 2 versions",
     "not ie <= 8"
   ],
-  "gitHooks": {
-    "pre-commit": "lint-staged"
-  },
-  "lint-staged": {
-    "*.js": [
-      "eslint . --ext .vue,.js --fix --ignore-path .gitignore",
-      "git add"
-    ],
-    "*.vue": [
-      "eslint . --ext .vue,.js --fix --ignore-path .gitignore",
-      "git add"
-    ]
-  },
   "allowScripts": {
     "@parcel/watcher": false,
     "@sentry/cli": false,

@@ -27,7 +27,10 @@ class CacheSecurityDelegateTest extends ECampApiTestCase {
         return [
             'activity' => ['/activities/{id}', 'activity1', 'camp1'],
             'camp activities' => ['/camps/{id}/activities', 'camp1', 'camp1'],
+            'camp categories' => ['/camps/{id}/categories', 'camp1', 'camp1'],
             'camp checklists' => ['/camps/{id}/checklists', 'camp1', 'camp1'],
+            'camp collaboration' => ['/camp_collaborations/{id}', 'campCollaboration2member', 'camp1'],
+            'camp collaborations' => ['/camps/{id}/camp_collaborations', 'camp1', 'camp1'],
             'period days' => ['/periods/{id}/days', 'period1', 'camp1'],
             'period schedule entries' => ['/periods/{id}/schedule_entries', 'period1', 'camp1'],
             'activity of another camp' => ['/activities/{id}', 'activity1camp2', 'camp2'],
@@ -35,10 +38,10 @@ class CacheSecurityDelegateTest extends ECampApiTestCase {
         ];
     }
 
-    public function testCategoriesAreCachedPerUser() {
-        $id = static::getFixture('camp1')->getId();
+    public function testUserCampsAreCachedPerUser() {
+        $id = static::getFixture('user1manager')->getId();
 
-        $response = static::createClientWithCredentials()->request('GET', "/camps/{$id}/categories");
+        $response = static::createClientWithCredentials()->request('GET', "/users/{$id}/camps");
 
         $this->assertResponseStatusCodeSame(200);
         $this->assertSame(['user'], $response->getHeaders()[self::HEADER_MODE]);
@@ -47,9 +50,9 @@ class CacheSecurityDelegateTest extends ECampApiTestCase {
     }
 
     public function testPerUserResponseDoesNotOutliveTheToken() {
-        $id = static::getFixture('camp1')->getId();
+        $id = static::getFixture('user1manager')->getId();
 
-        $response = static::createClientWithCredentials()->request('GET', "/camps/{$id}/categories");
+        $response = static::createClientWithCredentials()->request('GET', "/users/{$id}/camps");
 
         preg_match('/s-maxage=(\d+)/', $response->getHeaders()['cache-control'][0], $matches);
         $this->assertGreaterThan(0, (int) $matches[1]);
