@@ -22748,6 +22748,12 @@ components:
           type:
             - 'null'
             - string
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -22790,6 +22796,12 @@ components:
           type:
             - 'null'
             - string
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -22832,6 +22844,12 @@ components:
           type:
             - 'null'
             - string
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -22874,6 +22892,12 @@ components:
           type:
             - 'null'
             - string
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -22910,6 +22934,12 @@ components:
           type:
             - 'null'
             - string
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -23085,6 +23115,12 @@ components:
           type:
             - 'null'
             - string
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -23127,6 +23163,12 @@ components:
           type:
             - 'null'
             - string
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -23169,6 +23211,12 @@ components:
           type:
             - 'null'
             - string
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -23211,6 +23259,12 @@ components:
           type:
             - 'null'
             - string
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -23247,6 +23301,12 @@ components:
           type:
             - 'null'
             - string
+        camps:
+          description: 'The camps in which this user is an established collaborator.'
+          example: 'https://example.com/'
+          format: iri-reference
+          readOnly: true
+          type: string
         color:
           description: 'A displayable name of the user.'
           example: '#ff0000'
@@ -32980,6 +33040,54 @@ paths:
       summary: 'Updates the User resource.'
       tags:
         - User
+  '/users/{userId}/camps':
+    get:
+      description: 'Retrieves the collection of Camp resources.'
+      operationId: api_users_userIdcamps_get_collection
+      parameters:
+        -
+          deprecated: false
+          description: 'User identifier'
+          explode: false
+          in: path
+          name: userId
+          required: true
+          schema:
+            type: string
+          style: simple
+      responses:
+        200:
+          content:
+            application/hal+json:
+              schema:
+                allOf:
+                  - { $ref: '#/components/schemas/HalCollectionBaseSchemaNoPagination' }
+                  - { properties: { _embedded: { additionalProperties: { items: { $ref: '#/components/schemas/Camp.jsonhal-read' }, type: array } } }, type: object }
+                description: 'Camp.jsonhal-read collection.'
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/Camp-read'
+                type: array
+            text/html:
+              schema:
+                items:
+                  $ref: '#/components/schemas/Camp.html-read'
+                type: array
+          description: 'Camp collection'
+        403:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Forbidden
+          links: []
+      summary: 'Retrieves the collection of Camp resources.'
+      tags:
+        - Camp
 security: []
 servers:
   -

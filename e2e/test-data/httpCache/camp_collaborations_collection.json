@@ -47,6 +47,9 @@
               },
               "profile": {
                 "href": "/api/profiles/5e387cad273d"
+              },
+              "camps": {
+                "href": "/api/users/9145944210a7/camps"
               }
             },
             "id": "9145944210a7",
@@ -82,6 +85,9 @@
               },
               "profile": {
                 "href": "/api/profiles/22dce794d4e2"
+              },
+              "camps": {
+                "href": "/api/users/130684395770/camps"
               }
             },
             "id": "130684395770",
@@ -117,6 +123,9 @@
               },
               "profile": {
                 "href": "/api/profiles/f9f1a2f9af25"
+              },
+              "camps": {
+                "href": "/api/users/bae69a1c9fcc/camps"
               }
             },
             "id": "bae69a1c9fcc",
@@ -152,6 +161,9 @@
               },
               "profile": {
                 "href": "/api/profiles/0870635edda6"
+              },
+              "camps": {
+                "href": "/api/users/48f00685a292/camps"
               }
             },
             "id": "48f00685a292",
@@ -187,6 +199,9 @@
               },
               "profile": {
                 "href": "/api/profiles/7d03c967be7e"
+              },
+              "camps": {
+                "href": "/api/users/caeba9f7e728/camps"
               }
             },
             "id": "caeba9f7e728",
@@ -222,6 +237,9 @@
               },
               "profile": {
                 "href": "/api/profiles/d46337a76a2c"
+              },
+              "camps": {
+                "href": "/api/users/bee7cf5b3871/camps"
               }
             },
             "id": "bee7cf5b3871",
