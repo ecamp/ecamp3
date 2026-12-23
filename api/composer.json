@@ -62,7 +62,7 @@
     "symfony/yaml": "8.2.2",
     "twig/cssinliner-extra": "^3.4",
     "twig/extra-bundle": "3.31.0",
-    "webonyx/graphql-php": "15.52.1"
+    "webonyx/graphql-php": "15.53.0"
   },
   "require-dev": {
     "ext-intl": "*",
