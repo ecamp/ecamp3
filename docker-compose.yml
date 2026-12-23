@@ -1,6 +1,6 @@
 services:
   frontend:
-    image: node:26.14.0
+    image: node:26.15.0
     container_name: 'ecamp3-frontend'
     ports:
       - '9229:9229' # jest debug
@@ -20,7 +20,7 @@ services:
     stop_signal: SIGKILL
 
   frontend-old:
-    image: node:26.14.0
+    image: node:26.15.0
     container_name: 'ecamp3-frontend-old'
     stdin_open: true
     tty: true
@@ -162,7 +162,7 @@ services:
     restart: on-failure
 
   e2e:
-    image: mcr.microsoft.com/playwright:v1.65.2-noble
+    image: mcr.microsoft.com/playwright:v1.66.0-noble
     profiles: ['e2e']
     container_name: 'ecamp3-e2e'
     user: ${USER_ID:-1000}
@@ -173,7 +173,7 @@ services:
     working_dir: /e2e
 
   mock-oauth2:
-    image: ghcr.io/navikt/mock-oauth2-server:6.0.5
+    image: ghcr.io/navikt/mock-oauth2-server:8.1.0
     volumes:
       - ./dev-setup/mock-oauth/mock-oauth2-config.json:/app/config.json:ro
       - ./dev-setup/mock-oauth/mock-oauth2-login.html:/app/login.html:ro
@@ -182,7 +182,7 @@ services:
       SERVER_PORT: 8080
 
   reverse-proxy:
-    image: traefik:v3.8.0
+    image: traefik:v3.8.1
     container_name: 'ecamp3-reverse-proxy'
     volumes:
       - ./dev-setup/traefik/.:/etc/traefik/.:ro
@@ -204,7 +204,7 @@ services:
     stop_signal: SIGKILL
 
   translation:
-    image: node:26.14.0
+    image: node:26.15.0
     profiles: ['translation']
     container_name: 'ecamp3-translation'
     volumes:
@@ -214,7 +214,7 @@ services:
     command: tail -F anything
 
   prettier:
-    image: node:26.14.0
+    image: node:26.15.0
     profiles: ['prettier']
     stdin_open: true
     tty: true

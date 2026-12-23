@@ -9,6 +9,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use App\HttpCache\CanGenerateTagsInterface;
 use App\Repository\UserRepository;
 use App\State\UserActivateProcessor;
 use App\State\UserCreateProcessor;
@@ -72,7 +73,7 @@ use Symfony\Component\Validator\Constraints\When;
 )]
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: '`user`')]
-class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUserInterface {
+class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUserInterface, CanGenerateTagsInterface {
     /** Custom cache tag on a user for the camps in which the user is an established collaborator. */
     public const string CAMPS_CACHE_TAG = 'camps';
 
@@ -245,6 +246,10 @@ class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUse
         return $this->profile->email;
     }
 
+    public function getCacheTags(): array {
+        return [$this->profile->getId()];
+    }
+
     public function getUserIdentifier(): string {
         return $this->profile->email;
     }
@@ -304,8 +309,10 @@ class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUse
     public function getCamps(): array {
         $camps = [];
         foreach ($this->collaborations as $collaboration) {
-            if (CampCollaboration::STATUS_ESTABLISHED === $collaboration->status && null !== $collaboration->camp) {
-                $camps[] = $collaboration->camp;
+            if (CampCollaboration::STATUS_ESTABLISHED === $collaboration->status) {
+                /** @var Camp $camp */
+                $camp = $collaboration->camp;
+                $camps[] = $camp;
             }
         }
 

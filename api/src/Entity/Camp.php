@@ -107,7 +107,16 @@ class Camp extends BaseEntity implements BelongsToCampInterface, CopyFromPrototy
         'swagger_definition_name' => 'read',
     ];
 
+    /**
+     * The people working on planning and carrying out the camp. Only collaborators have access
+     * to the camp's contents.
+     */
     #[AssertContainsAtLeastOneManager(groups: ['update'])]
+    #[ApiProperty(
+        writable: false,
+        example: '"/camps/1a2b3c4d/camp_collaborations"',
+        uriTemplate: CampCollaboration::CAMP_SUBRESOURCE_URI_TEMPLATE
+    )]
     #[SerializedName('campCollaborations')]
     #[Groups(['read'])]
     #[ORM\OneToMany(targetEntity: CampCollaboration::class, mappedBy: 'camp', orphanRemoval: true)]
@@ -542,16 +551,8 @@ class Camp extends BaseEntity implements BelongsToCampInterface, CopyFromPrototy
     }
 
     /**
-     * The people working on planning and carrying out the camp. Only collaborators have access
-     * to the camp's contents.
-     *
      * @return CampCollaboration[]
      */
-    #[ApiProperty(
-        writable: false,
-        example: '["/camps/1a2b3c4d/camp_collaborations"]',
-        uriTemplate: CampCollaboration::CAMP_SUBRESOURCE_URI_TEMPLATE
-    )]
     public function getCampCollaborations(): array {
         return [];
     }
@@ -562,7 +563,7 @@ class Camp extends BaseEntity implements BelongsToCampInterface, CopyFromPrototy
      *
      * @return CampCollaboration[]
      */
-    #[ApiProperty(writable: false, readableLink: true)]
+    #[ApiProperty(writable: false, readableLink: true, uriTemplate: CampCollaboration::CAMP_SUBRESOURCE_URI_TEMPLATE)]
     #[SerializedName('campCollaborations')]
     #[Groups('Camp:CampCollaborations')]
     public function getEmbeddedCampCollaborations(): array {

@@ -38,7 +38,7 @@ class CreateBaseEntityTest extends ECampApiTestCase {
 
         $this->assertResponseStatusCodeSame(400);
         $this->assertJsonContains([
-            'detail' => 'Extra attributes are not allowed ("id" is unknown).',
+            'detail' => 'Update is not allowed for this operation.',
         ]);
     }
 

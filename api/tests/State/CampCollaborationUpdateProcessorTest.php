@@ -9,7 +9,6 @@ use App\Entity\Profile;
 use App\Entity\User;
 use App\Service\MailService;
 use App\State\CampCollaborationUpdateProcessor;
-use FOS\HttpCacheBundle\CacheManager;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -64,7 +63,6 @@ class CampCollaborationUpdateProcessorTest extends TestCase {
             $security,
             $pwHashFactory,
             $this->mailService,
-            $this->createStub(CacheManager::class),
         );
     }
 
