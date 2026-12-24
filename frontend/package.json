@@ -131,7 +131,7 @@
   "overrides": {
     "uri-js": "npm:uri-js-replace",
     "js-beautify": {
-      "glob": "15.0.5"
+      "glob": "15.0.7"
     }
   },
   "postcss": {
