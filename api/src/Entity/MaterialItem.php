@@ -129,7 +129,7 @@ class MaterialItem extends BaseEntity implements BelongsToCampInterface, CopyFro
     #[Assert\Length(max: 64)]
     #[ApiProperty(example: 'Volleyball')]
     #[Groups(['read', 'write'])]
-    #[ORM\Column(type: 'text', nullable: false)]
+    #[ORM\Column(type: 'text', nullable: false, options: ['collation' => 'und-x-icu'])]
     public ?string $article = null;
 
     /**
