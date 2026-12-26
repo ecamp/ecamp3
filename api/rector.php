@@ -10,6 +10,8 @@ use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\If_\RemoveDeadInstanceOfRector;
 use Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector;
 use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
+use Rector\PHPUnit\CodeQuality\Rector\Class_\AddIntersectionVarToMockObjectPropertyRector;
+use Rector\PHPUnit\CodeQuality\Rector\Class_\AddSeeTestAnnotationRector;
 use Rector\PHPUnit\CodeQuality\Rector\Class_\PreferPHPUnitThisCallRector;
 use Rector\PHPUnit\CodeQuality\Rector\ClassMethod\AddInstanceofAssertForNullableArgumentRector;
 use Rector\PHPUnit\CodeQuality\Rector\ClassMethod\AddInstanceofAssertForNullableInstanceRector;
@@ -20,6 +22,7 @@ use Rector\PHPUnit\PHPUnit120\Rector\Class_\AllowMockObjectsWhereParentClassRect
 use Rector\Privatization\Rector\Class_\FinalizeTestCaseClassRector;
 use Rector\Renaming\Rector\FuncCall\RenameFunctionRector;
 use Rector\Symfony\Symfony73\Rector\Class_\ConstraintOptionsToNamedArgumentsRector;
+use Rector\TypeDeclaration\Rector\Class_\TypedPropertyFromCreateMockAssignRector;
 
 // @noinspection PhpUnhandledExceptionInspection
 return RectorConfig::configure()
@@ -33,14 +36,18 @@ return RectorConfig::configure()
     ->withComposerBased(doctrine: true, phpunit: true, symfony: true)
     ->withPreparedSets(deadCode: true, codeQuality: true, privatization: true, rectorPreset: true, phpunitCodeQuality: true, symfonyCodeQuality: true)
     ->withAttributesSets(all: true)
-    ->withPhpSets(php84: true)
+    ->withPhpSets(
+        php86: true
+    )
     ->withConfiguredRule(RenameFunctionRector::class, [
         'implode' => 'join',
         'join' => 'join',
     ])
     ->withSkip([
+        AddIntersectionVarToMockObjectPropertyRector::class,
         AddInstanceofAssertForNullableArgumentRector::class,
         AddInstanceofAssertForNullableInstanceRector::class,
+        AddSeeTestAnnotationRector::class,
         AllowMockObjectsWhereParentClassRector::class,
         AssertEmptyNullableObjectToAssertInstanceofRector::class,
         ClosureToArrowFunctionRector::class,
@@ -53,6 +60,7 @@ return RectorConfig::configure()
         RemoveDeadInstanceOfRector::class,
         SimplifyIfReturnBoolRector::class,
         ThrowWithPreviousExceptionRector::class,
+        TypedPropertyFromCreateMockAssignRector::class,
         UseIdenticalOverEqualWithSameTypeRector::class,
         ClassPropertyAssignToConstructorPromotionRector::class => [
             __DIR__.'/src/DTO/*',
