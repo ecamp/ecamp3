@@ -6,6 +6,7 @@
     :items-per-page="-1"
     :disable-filtering="layoutMode"
     :disable-sort="layoutMode"
+    :sort-by="sortBy"
     mobile-breakpoint="0"
     item-class="rowClass"
     class="bg-transparent"
@@ -14,6 +15,7 @@
       'ec-material-table--default': isDefaultVariant,
     }"
     hide-default-footer
+    @update:sort-by="updateSortBy"
   >
     <!-- skeleton loader (slot #body overrides all others) -->
     <template
@@ -172,18 +174,9 @@
       </div>
     </template>
 
-    <template #[`header.lastColumn`]>
-      <button
-        v-if="!hidePeriodFilter"
-        class="ec-material-table__filterbutton"
-        :class="{ 'primary--text': periodOnly }"
-        :disabled="layoutMode || !periodFilterEnabled"
-        @click="periodOnly = !periodOnly"
-      >
+    <template #[`header.lastColumn`]="{ column, getSortIcon }">
+      <div v-if="!hidePeriodFilter" class="v-data-table-header__content">
         <span>
-          <span v-if="!periodOnly" class="d-sr-only">{{
-            $t('global.button.filter')
-          }}</span>
           {{
             periodOnly
               ? $t('components.material.materialTable.periodOnly')
@@ -191,14 +184,25 @@
           }}
         </span>
         <v-icon
+          v-if="column.sortable && !layoutMode"
+          class="v-data-table-header__sort-icon"
+          :icon="getSortIcon(column)"
+        />
+        <button
           v-if="periodFilterEnabled"
-          aria-hidden="true"
-          size="small"
-          :color="periodOnly ? 'primary' : null"
+          type="button"
+          class="ec-material-table__filterbutton"
+          :aria-label="$t('components.material.materialTable.periodOnly')"
+          :aria-pressed="periodOnly"
+          :disabled="layoutMode"
+          @click.stop="periodOnly = !periodOnly"
+          @keydown.enter.stop
         >
-          {{ periodOnly ? 'mdi-filter' : 'mdi-filter-outline' }}
-        </v-icon>
-      </button>
+          <v-icon aria-hidden="true" size="small" :color="periodOnly ? 'primary' : null">
+            {{ periodOnly ? 'mdi-filter' : 'mdi-filter-outline' }}
+          </v-icon>
+        </button>
+      </div>
     </template>
 
     <template #[`body.append`]>
@@ -253,6 +257,7 @@ import { serverErrorToString } from '@/helpers/serverError.js'
 import PromptEntityDelete from '@/components/prompt/PromptEntityDelete.vue'
 import ApiNumberField from '@/components/form/api/ApiNumberField.vue'
 import { useToast } from '@/components/toast/useToast.js'
+import rankActivitiesChronologically from './rankActivitiesChronologically.js'
 
 // Non-breaking space
 const nbsp = '\u00A0'
@@ -308,6 +313,8 @@ export default {
     return {
       newMaterialItems: {},
       periodOnly: false,
+      sortBy: [],
+      activitiesAndMaterialNodesLoaded: false,
       clientWidth: 1000,
       loadMaterialNodesPromise: Promise.resolve(),
     }
@@ -369,7 +376,8 @@ export default {
           align: this.isDefaultVariant ? 'start' : 'end',
           width: this.isDefaultVariant ? '15%' : 'auto',
           value: 'lastColumn',
-          sortable: false,
+          sortable: true,
+          sortRaw: (a, b) => a.chronologicalRank - b.chronologicalRank,
         })
       } else {
         headers.push({
@@ -402,6 +410,7 @@ export default {
           article: item.article,
           listName: item.materialList ? item.materialList()?.name : '',
           entityObject: item,
+          chronologicalRank: this.chronologicalRank(item),
           readonly: this.disabled || (this.period && item.materialNode), // if complete component is in period overview, disable editing of material that belongs to materialNodes (Activity material)
           rowClass: 'readonly',
         }))
@@ -419,6 +428,7 @@ export default {
           listName: this.materialLists.find(
             (listItem) => listItem.value === mi.materialList
           ).text,
+          chronologicalRank: this.activityRanks.size,
           new: true,
           serverError: mi.serverError,
           readonly: true,
@@ -427,6 +437,10 @@ export default {
       }
 
       return items
+    },
+    activityRanks() {
+      if (!this.period || !this.activitiesAndMaterialNodesLoaded) return new Map()
+      return rankActivitiesChronologically(this.camp.activities().items, this.period)
     },
     isDefaultVariant() {
       return this.clientWidth > 710
@@ -441,6 +455,11 @@ export default {
 
     if (this.period) {
       this.loadMaterialNodesPromise = this.loadMaterialNodes()
+      await Promise.all([
+        this.camp.activities().$loadItems(),
+        this.loadMaterialNodesPromise,
+      ])
+      this.activitiesAndMaterialNodesLoaded = true
     }
   },
   methods: {
@@ -449,6 +468,16 @@ export default {
     },
     onResize({ width }) {
       this.clientWidth = width
+    },
+    updateSortBy(sortBy) {
+      this.sortBy = sortBy.filter(
+        ({ key, order }) => key !== 'lastColumn' || order === 'asc'
+      )
+    },
+    chronologicalRank(item) {
+      const last = this.activityRanks.size
+      if (last === 0 || !item.materialNode) return last
+      return this.activityRanks.get(item.materialNode().root()._meta.self) ?? last
     },
     renderQuantity(item) {
       if (item.quantity && item.unit) {
@@ -560,21 +589,8 @@ export default {
   }
 }
 
-.ec-material-table--default {
-  .ec-material-table__filterbutton {
-    width: fit-content;
-  }
-}
-
 .ec-material-table__filterbutton {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  text-align: left;
-  width: min-content;
-
-  span {
-    flex: 1 1 0;
-  }
 }
 </style>
