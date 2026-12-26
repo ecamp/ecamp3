@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "91d855197a19452201328bc53abbea6e",
+    "content-hash": "009a13a7014b842a39b74de2e5b17428",
     "packages": [
         {
             "name": "api-platform/doctrine-common",
@@ -766,16 +766,16 @@
         },
         {
             "name": "api-platform/openapi",
-            "version": "v5.0.14",
+            "version": "v5.0.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/openapi.git",
-                "reference": "864b05979319adce42597331e74a9360744b0b0e"
+                "reference": "2ea01eb015a2da95aee9a872af80062661501d03"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/openapi/zipball/864b05979319adce42597331e74a9360744b0b0e",
-                "reference": "864b05979319adce42597331e74a9360744b0b0e",
+                "url": "https://api.github.com/repos/api-platform/openapi/zipball/2ea01eb015a2da95aee9a872af80062661501d03",
+                "reference": "2ea01eb015a2da95aee9a872af80062661501d03",
                 "shasum": ""
             },
             "require": {
@@ -851,10 +851,10 @@
                 "swagger"
             ],
             "support": {
-                "source": "https://github.com/api-platform/openapi/tree/v5.0.14"
+                "source": "https://github.com/api-platform/openapi/tree/v5.0.15"
             },
-            "time": "2026-12-01T15:43:53+00:00",
-            "published-time": "2026-12-11T11:48:06+00:00"
+            "time": "2026-12-16T19:22:25+00:00",
+            "published-time": "2026-12-18T10:53:13+00:00"
         },
         {
             "name": "api-platform/serializer",
