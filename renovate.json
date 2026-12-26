@@ -8,7 +8,7 @@
   "ignorePresets": ["group:apiPlatform"],
   "constraints": {
     "node": "26.15.1",
-    "php": "8.5.13"
+    "php": "8.6.1"
   },
   "automergeType": "branch",
   "rebaseWhen": "conflicted",
