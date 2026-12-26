@@ -2,6 +2,7 @@ import vueEslintConfigPrettier from '@vue/eslint-config-prettier'
 
 import { includeIgnoreFile } from '@eslint/compat'
 import localRules from 'eslint-plugin-local-rules'
+import promise from 'eslint-plugin-promise'
 import vueEslint from 'eslint-plugin-vue'
 import vueScopedCssEslint from 'eslint-plugin-vue-scoped-css'
 import globals from 'globals'
@@ -27,6 +28,11 @@ export default [
   {
     plugins: {
       'local-rules': localRules,
+      promise,
+    },
+
+    linterOptions: {
+      reportUnusedDisableDirectives: 'error',
     },
 
     languageOptions: {
@@ -43,6 +49,7 @@ export default [
     rules: {
       'prefer-const': 'error',
       'prettier/prettier': 'error',
+      'promise/param-names': 'error',
 
       'vue/block-order': [
         'error',
