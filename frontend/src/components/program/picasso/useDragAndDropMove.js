@@ -96,6 +96,7 @@ export function useDragAndDropMove(
     // start Drag & Drop
     startX = nativeEvent.x
     startY = nativeEvent.y
+    nativeEvent.target.releasePointerCapture?.(nativeEvent.pointerId)
     draggedEntry = event
     mouseOffset = null // not know yet: will be populated by timeMouseDown event
   }
