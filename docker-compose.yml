@@ -77,7 +77,7 @@ services:
       - 'host.docker.internal:host-gateway'
 
   http-cache:
-    image: varnish:9.1.0
+    image: varnish:9.1.1
     container_name: 'ecamp3-http-cache'
     depends_on:
       api:
@@ -100,7 +100,7 @@ services:
       - VARNISH_HTTP_PORT=8080
 
   http-cache-logs:
-    image: varnish:9.1.0
+    image: varnish:9.1.1
     container_name: 'ecamp3-http-cache-logs'
     depends_on:
       - http-cache
