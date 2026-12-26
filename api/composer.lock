@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2ddba274863cc805491c917efee4fa5c",
+    "content-hash": "096920b97b2e98ac9993e500cb511b4b",
     "packages": [
         {
             "name": "api-platform/doctrine-common",
@@ -504,7 +504,7 @@
         },
         {
             "name": "api-platform/json-schema",
-            "version": "v5.0.14",
+            "version": "v5.0.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/json-schema.git",
@@ -579,10 +579,10 @@
                 "swagger"
             ],
             "support": {
-                "source": "https://github.com/api-platform/json-schema/tree/v5.0.14"
+                "source": "https://github.com/api-platform/json-schema/tree/v5.0.15"
             },
             "time": "2026-12-11T10:34:34+00:00",
-            "published-time": "2026-12-11T11:47:31+00:00"
+            "published-time": "2026-12-18T10:53:38+00:00"
         },
         {
             "name": "api-platform/jsonld",
