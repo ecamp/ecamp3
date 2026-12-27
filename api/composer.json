@@ -61,7 +61,7 @@
     "symfony/validator": "8.2.2",
     "symfony/yaml": "8.2.2",
     "twig/cssinliner-extra": "^3.4",
-    "twig/extra-bundle": "3.31.0"
+    "twig/extra-bundle": "3.32.0"
   },
   "require-dev": {
     "ext-intl": "*",
