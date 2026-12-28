@@ -8,6 +8,8 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\HttpOperation;
 use ApiPlatform\Metadata\IriConverterInterface;
 use ApiPlatform\Metadata\OpenApiParameterFilterInterface;
+use ApiPlatform\Metadata\Operation;
+use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\Metadata\Resource\Factory\ResourceMetadataCollectionFactoryInterface;
 use ApiPlatform\Metadata\Resource\Factory\ResourceNameCollectionFactoryInterface;
@@ -25,6 +27,8 @@ use Psr\Container\ContainerInterface;
  * Currently, multiple ApiResources per Class ist not implemented (refactoring needed to support this use-case)
  */
 class UriTemplateFactory {
+    public const array DEFAULT_OPERATION_TYPES = [GetCollection::class, Post::class];
+
     protected ?array $resourceNameMapping = [];
 
     public function __construct(
@@ -33,6 +37,7 @@ class UriTemplateFactory {
         ResourceNameCollectionFactoryInterface $resourceNameCollectionFactory,
         private readonly IriConverterInterface $iriConverter,
         private readonly PaginationOptions $paginationOptions,
+        private readonly UrlGeneratorInterface $urlGenerator,
     ) {
         foreach ($resourceNameCollectionFactory->create() as $className) {
             $shortName = $this->resourceMetadataCollectionFactory->create($className)[0]->getShortName();
@@ -43,38 +48,53 @@ class UriTemplateFactory {
     /**
      * Create an URI template based on the allowed parameters for the specified entity.
      *
+     * @param list<class-string<GetCollection|Post>> $operationTypes
+     *
      * @return array contains the templated URI (or null when not successful), as well as a boolean flag which
      *               indicates whether any template parameters are present in the URI
      *
      * @throws ResourceClassNotFoundException
      */
-    public function createFromShortname(string $shortName): array {
+    public function createFromShortname(string $shortName, array $operationTypes = self::DEFAULT_OPERATION_TYPES): array {
         $resourceClass = $this->resourceNameMapping[lcfirst($shortName)] ?? null;
 
         if (!$resourceClass) {
             return [null, false];
         }
 
-        return $this->createFromResourceClass($resourceClass);
+        return $this->createFromResourceClass($resourceClass, $operationTypes);
+    }
+
+    /**
+     * @return string[]
+     */
+    public function getShortNames(): array {
+        return array_keys($this->resourceNameMapping);
     }
 
     /**
      * Create an URI template based on the allowed parameters for the specified entity.
+     * Uses the first (non-subresource) operation of the first matching type.
+     *
+     * @param list<class-string<GetCollection|Post>> $operationTypes
      *
      * @return array contains the templated URI (or null when not successful), as well as a boolean flag which
      *               indicates whether any template parameters are present in the URI
      *
      * @throws ResourceClassNotFoundException
      */
-    public function createFromResourceClass(string $resourceClass): array {
+    public function createFromResourceClass(string $resourceClass, array $operationTypes = self::DEFAULT_OPERATION_TYPES): array {
         $resourceMetadataCollection = $this->resourceMetadataCollectionFactory->create($resourceClass);
-        $getCollectionOperation = OperationHelper::findOneByType($resourceMetadataCollection, GetCollection::class);
+        $baseOperation = $this->findTopLevelOperation($resourceMetadataCollection, $operationTypes);
+        if (null === $baseOperation) {
+            return [null, false];
+        }
 
-        $baseUri = $this->iriConverter->getIriFromResource($resourceClass, UrlGeneratorInterface::ABS_PATH, $getCollectionOperation);
-        $relativeUri = $this->iriConverter->getIriFromResource($resourceClass, UrlGeneratorInterface::REL_PATH, $getCollectionOperation);
+        $baseUri = $this->generateBaseUri($resourceClass, $baseOperation, UrlGeneratorInterface::ABS_PATH);
+        $relativeUri = $this->generateBaseUri($resourceClass, $baseOperation, UrlGeneratorInterface::REL_PATH);
 
         $idParameter = $this->getIdParameter($resourceMetadataCollection);
-        $queryParameters = $this->getQueryParameters($resourceClass, $resourceMetadataCollection);
+        $queryParameters = $baseOperation instanceof GetCollection ? $this->getQueryParameters($resourceClass, $baseOperation) : '';
         $additionalPathParameter = $this->allowsActionParameter($relativeUri, $resourceMetadataCollection) ? '{/action}' : '';
 
         return [
@@ -98,8 +118,8 @@ class UriTemplateFactory {
     /**
      * Collects all the query parameters and combines them into an optional URI parameter.
      */
-    protected function getQueryParameters(string $resourceClass, ResourceMetadataCollection $resourceMetadataCollection): string {
-        $parameters = array_merge($this->getFilterParameters($resourceClass, $resourceMetadataCollection), $this->getPaginationParameters($resourceMetadataCollection));
+    protected function getQueryParameters(string $resourceClass, GetCollection $operation): string {
+        $parameters = array_merge($this->getFilterParameters($resourceClass, $operation), $this->getPaginationParameters($operation));
 
         return [] === $parameters ? '' : '{?'.join(',', $parameters).'}';
     }
@@ -108,17 +128,16 @@ class UriTemplateFactory {
      * Gets parameters corresponding to enabled filters.
      * Based on API Platform's OpenApiFactory::getFilterParameters.
      */
-    protected function getFilterParameters(string $resourceClass, ResourceMetadataCollection $resourceMetadataCollection) {
+    protected function getFilterParameters(string $resourceClass, GetCollection $operation) {
         $parameters = [];
-        $operation = OperationHelper::findOneByType($resourceMetadataCollection, GetCollection::class);
 
-        foreach ($operation?->getParameters() ?? [] as $key => $parameter) {
+        foreach ($operation->getParameters() ?? [] as $key => $parameter) {
             if ($parameter instanceof QueryParameter) {
                 array_push($parameters, ...$this->getParameterNames($key, $parameter));
             }
         }
 
-        foreach ($operation?->getFilters() ?? [] as $filterId) {
+        foreach ($operation->getFilters() ?? [] as $filterId) {
             if (!$filter = $this->filterLocator->get($filterId)) {
                 continue;
             }
@@ -135,13 +154,12 @@ class UriTemplateFactory {
      * Gets parameters corresponding to enabled pagination parameters.
      * Based on API Platform's OpenApiFactory::getPaginationParameters.
      */
-    protected function getPaginationParameters(ResourceMetadataCollection $resourceMetadataCollection) {
+    protected function getPaginationParameters(GetCollection $operation) {
         if (!$this->paginationOptions->isPaginationEnabled()) {
             return [];
         }
 
         $parameters = [];
-        $operation = OperationHelper::findOneByType($resourceMetadataCollection, GetCollection::class);
 
         if ($operation->getPaginationEnabled() ?? $this->paginationOptions->isPaginationEnabled()) {
             $parameters[] = $this->paginationOptions->getPaginationPageParameterName();
@@ -177,6 +195,40 @@ class UriTemplateFactory {
         }
 
         return false;
+    }
+
+    private function generateBaseUri(string $resourceClass, Operation $baseOperation, int $referenceType): string {
+        if ($baseOperation instanceof Post) {
+            return $this->urlGenerator->generate($baseOperation->getRouteName() ?? $baseOperation->getName(), [], $referenceType);
+        }
+
+        return $this->iriConverter->getIriFromResource($resourceClass, $referenceType, $baseOperation);
+    }
+
+    private function findTopLevelOperation(ResourceMetadataCollection $resourceMetadataCollection, array $operationTypes): ?Operation {
+        foreach ($operationTypes as $operationType) {
+            $operation = $this->findTopLevelOperationByType($resourceMetadataCollection, $operationType);
+            if (null !== $operation) {
+                return $operation;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Finds the first operation of the given type, which is not nested under another resource.
+     */
+    private function findTopLevelOperationByType(ResourceMetadataCollection $resourceMetadataCollection, string $operationClassName): ?Operation {
+        foreach ($resourceMetadataCollection as $resourceMetadata) {
+            foreach ($resourceMetadata->getOperations() ?? [] as $operation) {
+                if ($operation instanceof $operationClassName && [] === ($operation->getUriVariables() ?? [])) {
+                    return $operation;
+                }
+            }
+        }
+
+        return null;
     }
 
     /**

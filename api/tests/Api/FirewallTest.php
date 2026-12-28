@@ -100,7 +100,13 @@ class FirewallTest extends ECampApiTestCase {
         $responseArray = $response->toArray();
         $onlyUrls = array_map(fn (array $item) => $item['href'], $responseArray['_links']);
 
-        return array_map(fn (string $uriTemplate) => preg_replace('/\{[^}]*}/', '', $uriTemplate), $onlyUrls);
+        $endpoints = array_map(fn (string $uriTemplate) => preg_replace('/\{[^}]*}/', '', $uriTemplate), $onlyUrls);
+
+        return array_filter($endpoints, fn (string $endpoint) => !self::isWithoutGetRoute($endpoint));
+    }
+
+    private static function isWithoutGetRoute(string $endpoint): bool {
+        return in_array($endpoint, ['/camp_collaborations']);
     }
 
     private static function isProtectedByFirewall(mixed $endpoint): bool {

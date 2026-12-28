@@ -13,7 +13,7 @@
             "templated": true
         },
         "campCollaborations": {
-            "href": "/camp_collaborations{/id}{/action}{?camp,camp[],activityResponsibles.activity,activityResponsibles.activity[]}",
+            "href": "/camp_collaborations{/id}{/action}",
             "templated": true
         },
         "camps": {
@@ -118,11 +118,7 @@
         "refreshToken": {
             "href": "/token/refresh"
         },
-        "resendActivation": {
-            "href": "/auth/resend_activation",
-            "templated": false
-        },
-        "resetPassword": {
+        "resetPasswords": {
             "href": "/auth/reset_password{/id}",
             "templated": true
         },
@@ -144,6 +140,9 @@
         "storyboards": {
             "href": "/content_node/storyboards{/id}{?contentType,contentType[],root,root[],camp,period,isRoot}",
             "templated": true
+        },
+        "userActivations": {
+            "href": "/auth/resend_activation"
         },
         "users": {
             "href": "/users{/id}{/action}",

@@ -169,7 +169,6 @@ class CreateCampCollaborationTest extends ECampApiTestCase {
         $camp = static::getFixture('camp1');
         $user = static::getFixture('user4unrelated');
         self::assertEqualsCanonicalizing([
-            '/camp_collaborations',
             '/camps/'.$camp->getId().'/camp_collaborations',
             '/material_lists',
             $camp->getId().'#campCollaborations',

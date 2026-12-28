@@ -195,7 +195,7 @@ class RelatedCollectionLinkNormalizerTest extends TestCase {
         $this->uriTemplateFactory
             ->expects($this->once())
             ->method('createFromResourceClass')
-            ->with('App\Entity\DummyEntity')
+            ->with('App\Entity\DummyEntity', [GetCollection::class])
             ->willReturn(['/relatedEntities{/id}{?test_param}', true])
         ;
         $this->uriTemplate

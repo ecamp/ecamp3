@@ -80,7 +80,7 @@ class ResponseSnapshotTest extends ECampApiTestCase {
      * @throws ServerExceptionInterface
      * @throws TransportExceptionInterface
      */
-    #[DataProvider('getCollectionEndpoints')]
+    #[DataProvider('getListableCollectionEndpoints')]
     #[DataProvider('getCollectionEndpointsFiltered')]
     public function testGetCollectionMatchesStructure(Client $client, string $endpoint) {
         if (!str_contains($endpoint, '?')) {
@@ -91,6 +91,51 @@ class ResponseSnapshotTest extends ECampApiTestCase {
 
         assertThat($response->getStatusCode(), equalTo(200));
         $this->assertMatchesEscapedResponseSnapshot($response);
+    }
+
+    /**
+     * @throws RedirectionExceptionInterface
+     * @throws DecodingExceptionInterface
+     * @throws ClientExceptionInterface
+     * @throws TransportExceptionInterface
+     * @throws ServerExceptionInterface
+     */
+    public static function getListableCollectionEndpoints() {
+        return array_filter(self::getCollectionEndpoints(), function (array $endpoint) {
+            return match ($endpoint[1]) {
+                '/camp_collaborations' => false,
+                default => true,
+            };
+        });
+    }
+
+    /**
+     * @throws RedirectionExceptionInterface
+     * @throws DecodingExceptionInterface
+     * @throws ClientExceptionInterface
+     * @throws TransportExceptionInterface
+     * @throws ServerExceptionInterface
+     */
+    public static function getCollectionEndpointsFiltered() {
+        static::bootKernel();
+        $client = static::createClientWithCredentials();
+        $client->disableReboot();
+        $client->request('GET', '/');
+
+        return [
+            [$client, '/content_nodes?camp=/camps/'.self::getFixtureFor('/camps')->getId()],
+            [$client, '/content_node/checklist_nodes?camp=/camps/'.self::getFixtureFor('/camps')->getId()],
+            [$client, '/content_node/column_layouts?camp=/camps/'.self::getFixtureFor('/camps')->getId()],
+            [$client, '/content_node/material_nodes?camp=/camps/'.self::getFixtureFor('/camps')->getId()],
+            [$client, '/content_node/multi_selects?camp=/camps/'.self::getFixtureFor('/camps')->getId()],
+            [$client, '/content_node/responsive_layouts?camp=/camps/'.self::getFixtureFor('/camps')->getId()],
+            [$client, '/content_node/single_texts?camp=/camps/'.self::getFixtureFor('/camps')->getId()],
+            [$client, '/content_node/storyboards?camp=/camps/'.self::getFixtureFor('/camps')->getId()],
+            [$client, '/checklist_items?checklist=/checklists/'.self::getFixtureFor('/checklists')->getId()],
+            [$client, '/material_items?camp=/camps/'.self::getFixtureFor('/camps')->getId()],
+            [$client, '/comments?camp=/camps/'.self::getFixtureFor('/camps')->getId()],
+            [$client, '/activities/'.self::getFixtureFor('/activities')->getId().'/comments'],
+        ];
     }
 
     /**
@@ -147,35 +192,6 @@ class ResponseSnapshotTest extends ECampApiTestCase {
         });
 
         return $withUrlAsKey;
-    }
-
-    /**
-     * @throws RedirectionExceptionInterface
-     * @throws DecodingExceptionInterface
-     * @throws ClientExceptionInterface
-     * @throws TransportExceptionInterface
-     * @throws ServerExceptionInterface
-     */
-    public static function getCollectionEndpointsFiltered() {
-        static::bootKernel();
-        $client = static::createClientWithCredentials();
-        $client->disableReboot();
-        $client->request('GET', '/');
-
-        return [
-            [$client, '/content_nodes?camp=/camps/'.self::getFixtureFor('/camps')->getId()],
-            [$client, '/content_node/checklist_nodes?camp=/camps/'.self::getFixtureFor('/camps')->getId()],
-            [$client, '/content_node/column_layouts?camp=/camps/'.self::getFixtureFor('/camps')->getId()],
-            [$client, '/content_node/material_nodes?camp=/camps/'.self::getFixtureFor('/camps')->getId()],
-            [$client, '/content_node/multi_selects?camp=/camps/'.self::getFixtureFor('/camps')->getId()],
-            [$client, '/content_node/responsive_layouts?camp=/camps/'.self::getFixtureFor('/camps')->getId()],
-            [$client, '/content_node/single_texts?camp=/camps/'.self::getFixtureFor('/camps')->getId()],
-            [$client, '/content_node/storyboards?camp=/camps/'.self::getFixtureFor('/camps')->getId()],
-            [$client, '/checklist_items?checklist=/checklists/'.self::getFixtureFor('/checklists')->getId()],
-            [$client, '/material_items?camp=/camps/'.self::getFixtureFor('/camps')->getId()],
-            [$client, '/comments?camp=/camps/'.self::getFixtureFor('/camps')->getId()],
-            [$client, '/activities/'.self::getFixtureFor('/activities')->getId().'/comments'],
-        ];
     }
 
     /**

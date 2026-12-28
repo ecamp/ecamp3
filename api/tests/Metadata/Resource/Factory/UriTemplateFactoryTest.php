@@ -7,12 +7,15 @@ use ApiPlatform\Metadata\FilterInterface;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\IriConverterInterface;
+use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Operations;
 use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Resource\Factory\ResourceMetadataCollectionFactoryInterface;
 use ApiPlatform\Metadata\Resource\Factory\ResourceNameCollectionFactoryInterface;
 use ApiPlatform\Metadata\Resource\ResourceMetadataCollection;
 use ApiPlatform\Metadata\Resource\ResourceNameCollection;
+use ApiPlatform\Metadata\UrlGeneratorInterface;
 use ApiPlatform\State\Pagination\PaginationOptions;
 use App\Metadata\Resource\Factory\UriTemplateFactory;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -28,6 +31,7 @@ class UriTemplateFactoryTest extends TestCase {
     private MockObject|ResourceMetadataCollectionFactoryInterface $resourceMetadataCollectionFactory;
     private MockObject|ResourceNameCollectionFactoryInterface $resourceNameCollectionFactory;
     private IriConverterInterface|MockObject $iriConverter;
+    private MockObject|UrlGeneratorInterface $urlGenerator;
     private PaginationOptions $paginationOptions;
     private ResourceNameCollection $resourceNameCollection;
     private ResourceMetadataCollection $resourceMetadataCollection;
@@ -38,6 +42,7 @@ class UriTemplateFactoryTest extends TestCase {
         $this->resourceMetadataCollectionFactory = $this->createStub(ResourceMetadataCollectionFactoryInterface::class);
         $this->resourceNameCollectionFactory = $this->createStub(ResourceNameCollectionFactoryInterface::class);
         $this->iriConverter = $this->createStub(IriConverterInterface::class);
+        $this->urlGenerator = $this->createStub(UrlGeneratorInterface::class);
         $this->paginationOptions = new PaginationOptions(false);
         $this->resourceNameCollection = new ResourceNameCollection(['Dummy']);
         $this->resourceMetadataCollection = new ResourceMetadataCollection('Dummy');
@@ -58,6 +63,9 @@ class UriTemplateFactoryTest extends TestCase {
 
         $this->iriConverter->method('getIriFromResource')->willReturnCallback(function (object|string $resourceClass): string {
             return '/'.lcfirst($resourceClass).'s';
+        });
+        $this->urlGenerator->method('generate')->willReturnCallback(fn (string $routeName): string => match ($routeName) {
+            '_api_/dummys{._format}_post' => '/dummys',
         });
     }
 
@@ -187,6 +195,9 @@ class UriTemplateFactoryTest extends TestCase {
             new Get(
                 name: '_api_/dummys/{id}{._format}_get'
             ),
+            new GetCollection(
+                name: '_api_/dummys{._format}_get_collection'
+            ),
             new Get(
                 uriTemplate: '/dummys/{inviteKey}/find{._format}',
                 name: '_api_/dummys/{id}/find{._format}_get',
@@ -216,6 +227,9 @@ class UriTemplateFactoryTest extends TestCase {
             new Get(
                 uriTemplate: '/dummys{inviteKey}{._format}',
             ),
+            new GetCollection(
+                name: '_api_/dummys{._format}_get_collection'
+            ),
         ])));
         $this->createFactory();
 
@@ -237,6 +251,9 @@ class UriTemplateFactoryTest extends TestCase {
             new Get(
                 uriTemplate: '/profiles{/id}/ignoreThis{._format}',
             ),
+            new GetCollection(
+                name: '_api_/dummys{._format}_get_collection'
+            ),
         ])));
         $this->createFactory();
 
@@ -248,6 +265,132 @@ class UriTemplateFactoryTest extends TestCase {
         self::assertThat($templated, self::isTrue());
     }
 
+    public function testReturnsShortNamesOfAllResources() {
+        // given
+        $this->resourceMetadataCollection->append($this->apiResource);
+        $this->createFactory();
+
+        // when
+        $shortNames = $this->uriTemplateFactory->getShortNames();
+
+        // then
+        self::assertThat($shortNames, self::equalTo(['dummy']));
+    }
+
+    public function testCantCreateUriTemplateForResourceWithoutCollectionOrPost() {
+        // given
+        $resource = 'Dummy';
+        $this->resourceMetadataCollection->append(new ApiResource()->withShortName('Dummy')->withOperations(new Operations([
+            new Get(
+                name: '_api_/dummys/{id}{._format}_get'
+            ),
+        ])));
+        $this->createFactory();
+
+        // when
+        [$uri, $templated] = $this->uriTemplateFactory->createFromShortname($resource);
+
+        // then
+        self::assertThat($uri, self::equalTo(null));
+        self::assertThat($templated, self::isFalse());
+    }
+
+    public function testIgnoresNestedCollection() {
+        // given
+        $resource = 'Dummy';
+        $this->resourceMetadataCollection->append(new ApiResource()->withShortName('Dummy')->withOperations(new Operations([
+            new Get(
+                name: '_api_/dummys/{id}{._format}_get'
+            ),
+            new GetCollection(
+                uriTemplate: '/parents/{parentId}/dummys{._format}',
+                uriVariables: ['parentId' => new Link(fromClass: 'Parent')],
+                filters: ['some_filter_identifier'],
+                name: '_api_/parents/{parentId}/dummys{._format}_get_collection'
+            ),
+            new Post(
+                name: '_api_/dummys{._format}_post'
+            ),
+        ])));
+        $filter = $this->createStub(FilterInterface::class);
+        $filter->method('getDescription')->willReturn(['some_filter' => 'something']);
+        $this->filterLocator->method('get')->willReturn($filter);
+        $this->createFactory();
+
+        // when
+        [$uri, $templated] = $this->uriTemplateFactory->createFromShortname($resource);
+
+        // then
+        self::assertThat($uri, self::equalTo('/dummys{/id}'));
+        self::assertThat($templated, self::isTrue());
+    }
+
+    public function testFallsBackToPostForResourceWithoutCollection() {
+        // given
+        $resource = 'Dummy';
+        $this->paginationOptions = new PaginationOptions(true);
+        $this->resourceMetadataCollection->append(new ApiResource()->withShortName('Dummy')->withOperations(new Operations([
+            new Get(
+                name: '_api_/dummys/{id}{._format}_get'
+            ),
+            new Post(
+                name: '_api_/dummys{._format}_post'
+            ),
+            new Patch(
+                uriTemplate: '/dummys/{id}/resend{._format}',
+                name: '_api_/dummys/{id}/resend{._format}_patch',
+            ),
+        ])));
+        $this->createFactory();
+
+        // when
+        [$uri, $templated] = $this->uriTemplateFactory->createFromShortname($resource);
+
+        // then
+        self::assertThat($uri, self::equalTo('/dummys{/id}{/action}'));
+        self::assertThat($templated, self::isTrue());
+    }
+
+    public function testIgnoresOperationTypesNotRequested() {
+        // given
+        $resource = 'Dummy';
+        $this->resourceMetadataCollection->append(new ApiResource()->withShortName('Dummy')->withOperations(new Operations([
+            new Post(
+                name: '_api_/dummys{._format}_post'
+            ),
+        ])));
+        $this->createFactory();
+
+        // when
+        [$uri, $templated] = $this->uriTemplateFactory->createFromShortname($resource, [GetCollection::class]);
+
+        // then
+        self::assertThat($uri, self::equalTo(null));
+        self::assertThat($templated, self::isFalse());
+    }
+
+    public function testUsesFirstMatchingOperationTypeInRequestedOrder() {
+        // given
+        $resource = 'Dummy';
+        $this->resourceMetadataCollection->append(new ApiResource()->withShortName('Dummy')->withOperations(new Operations([
+            new GetCollection(
+                name: '_api_/dummys{._format}_get_collection'
+            ),
+            new Post(
+                name: '_api_/dummys{._format}_post'
+            ),
+        ])));
+        $this->paginationOptions = new PaginationOptions(true);
+        $this->createFactory();
+
+        // when
+        [$uri, $templated] = $this->uriTemplateFactory->createFromShortname($resource, [Post::class, GetCollection::class]);
+
+        // then
+        self::assertThat($uri, self::equalTo('/dummys'));
+        self::assertThat($templated, self::isFalse());
+    }
+
     protected function createFactory() {
         $this->uriTemplateFactory = new UriTemplateFactory(
             $this->filterLocator,
@@ -255,6 +398,7 @@ class UriTemplateFactoryTest extends TestCase {
             $this->resourceNameCollectionFactory,
             $this->iriConverter,
             $this->paginationOptions,
+            $this->urlGenerator,
         );
     }
 }
