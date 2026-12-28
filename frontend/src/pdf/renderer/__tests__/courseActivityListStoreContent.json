@@ -134,11 +134,11 @@
     "refreshToken": {
       "href": "/token/refresh"
     },
-    "resetPassword": {
+    "resetPasswords": {
       "href": "/api/auth/reset_password{/id}",
       "templated": true
     },
-    "resendActivation": {
+    "userActivations": {
       "href": "/auth/resend_activation",
       "templated": false
     },

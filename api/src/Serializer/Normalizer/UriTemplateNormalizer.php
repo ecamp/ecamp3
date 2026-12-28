@@ -37,8 +37,6 @@ class UriTemplateNormalizer implements NormalizerInterface {
         $result['_links']['oauthCevidb'] = ['href' => $this->urlGenerator->generate('connect_cevidb_start').'{?callback}', 'templated' => true];
         $result['_links']['oauthJubladb'] = ['href' => $this->urlGenerator->generate('connect_jubladb_start').'{?callback}', 'templated' => true];
         $result['_links']['refreshToken'] = ['href' => $this->urlGenerator->generate('api_refresh_token')];
-        $result['_links']['resetPassword'] = ['href' => $this->urlGenerator->generate('_api_/auth/reset_password{._format}_post').'{/id}', 'templated' => true];
-        $result['_links']['resendActivation'] = ['href' => $this->urlGenerator->generate('_api_/auth/resend_activation{._format}_post'), 'templated' => false];
 
         return $result;
     }
@@ -48,7 +46,7 @@ class UriTemplateNormalizer implements NormalizerInterface {
     }
 
     private function addTemplatedLink(array &$links, string $shortName): void {
-        [$uriTemplate, $templated] = $this->uriTemplateFactory->createFromShortname($shortName, allowPostFallback: true);
+        [$uriTemplate, $templated] = $this->uriTemplateFactory->createFromShortname($shortName);
         if (!$uriTemplate) {
             return;
         }

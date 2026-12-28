@@ -250,11 +250,11 @@ function getUrlsToMeasure() {
         'href': '/api/auth/jubladb{?callback}',
         'templated': true,
       },
-      'resetPassword': {
+      'resetPasswords': {
         'href': '/api/auth/reset_password{/id}',
         'templated': true,
       },
-      'resendActivation': {
+      'userActivations': {
         'href': '/api/auth/resend_activation',
         'templated': false,
       },

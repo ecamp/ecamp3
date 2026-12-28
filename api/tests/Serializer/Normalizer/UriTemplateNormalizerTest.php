@@ -37,8 +37,6 @@ class UriTemplateNormalizerTest extends TestCase {
                 'connect_cevidb_start' => '/auth/cevidb',
                 'connect_jubladb_start' => '/auth/jubladb',
                 'api_refresh_token' => '/token/refresh',
-                '_api_/auth/resend_activation{._format}_post' => '/auth/resend_activation',
-                '_api_/auth/reset_password{._format}_post' => '/auth/reset_password',
                 default => null,
             };
         });
@@ -70,14 +68,6 @@ class UriTemplateNormalizerTest extends TestCase {
                 'href' => '/auth/jubladb{?callback}',
                 'templated' => true,
             ],
-            'resendActivation' => [
-                'href' => '/auth/resend_activation',
-                'templated' => false,
-            ],
-            'resetPassword' => [
-                'href' => '/auth/reset_password{/id}',
-                'templated' => true,
-            ],
             'refreshToken' => [
                 'href' => '/token/refresh',
             ],
@@ -93,7 +83,7 @@ class UriTemplateNormalizerTest extends TestCase {
         ]]);
         $resource = new Entrypoint(new ResourceNameCollection([Camp::class]));
         $this->uriTemplateFactory->method('getShortNames')->willReturn(['camp']);
-        $this->uriTemplateFactory->expects($this->once())->method('createFromShortname')->with('camp', true)->willReturn(['/camps', false]);
+        $this->uriTemplateFactory->expects($this->once())->method('createFromShortname')->with('camp')->willReturn(['/camps', false]);
 
         // when
         $normalize = $this->uriTemplateNormalizer->normalize($resource);

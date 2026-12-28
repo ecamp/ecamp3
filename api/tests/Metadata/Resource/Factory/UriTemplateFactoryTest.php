@@ -18,8 +18,6 @@ use ApiPlatform\Metadata\Resource\ResourceNameCollection;
 use ApiPlatform\Metadata\UrlGeneratorInterface;
 use ApiPlatform\State\Pagination\PaginationOptions;
 use App\Metadata\Resource\Factory\UriTemplateFactory;
-use Doctrine\Persistence\ManagerRegistry;
-use Doctrine\Persistence\ObjectManager;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
@@ -34,8 +32,6 @@ class UriTemplateFactoryTest extends TestCase {
     private MockObject|ResourceNameCollectionFactoryInterface $resourceNameCollectionFactory;
     private IriConverterInterface|MockObject $iriConverter;
     private MockObject|UrlGeneratorInterface $urlGenerator;
-    private ManagerRegistry|MockObject $managerRegistry;
-    private bool $isDoctrineEntity = true;
     private PaginationOptions $paginationOptions;
     private ResourceNameCollection $resourceNameCollection;
     private ResourceMetadataCollection $resourceMetadataCollection;
@@ -47,7 +43,6 @@ class UriTemplateFactoryTest extends TestCase {
         $this->resourceNameCollectionFactory = $this->createStub(ResourceNameCollectionFactoryInterface::class);
         $this->iriConverter = $this->createStub(IriConverterInterface::class);
         $this->urlGenerator = $this->createStub(UrlGeneratorInterface::class);
-        $this->managerRegistry = $this->createStub(ManagerRegistry::class);
         $this->paginationOptions = new PaginationOptions(false);
         $this->resourceNameCollection = new ResourceNameCollection(['Dummy']);
         $this->resourceMetadataCollection = new ResourceMetadataCollection('Dummy');
@@ -72,9 +67,6 @@ class UriTemplateFactoryTest extends TestCase {
         $this->urlGenerator->method('generate')->willReturnCallback(fn (string $routeName): string => match ($routeName) {
             '_api_/dummys{._format}_post' => '/dummys',
         });
-        $this->managerRegistry->method('getManagerForClass')->willReturnCallback(
-            fn (): ?ObjectManager => $this->isDoctrineEntity ? $this->createStub(ObjectManager::class) : null
-        );
     }
 
     public function testCantCreateUriTemplateForNonexistentResource() {
@@ -326,14 +318,14 @@ class UriTemplateFactoryTest extends TestCase {
         $this->createFactory();
 
         // when
-        [$uri, $templated] = $this->uriTemplateFactory->createFromShortname($resource, allowPostFallback: true);
+        [$uri, $templated] = $this->uriTemplateFactory->createFromShortname($resource);
 
         // then
         self::assertThat($uri, self::equalTo('/dummys{/id}'));
         self::assertThat($templated, self::isTrue());
     }
 
-    public function testFallsBackToPostForDoctrineEntityWithoutCollection() {
+    public function testFallsBackToPostForResourceWithoutCollection() {
         // given
         $resource = 'Dummy';
         $this->paginationOptions = new PaginationOptions(true);
@@ -352,14 +344,14 @@ class UriTemplateFactoryTest extends TestCase {
         $this->createFactory();
 
         // when
-        [$uri, $templated] = $this->uriTemplateFactory->createFromShortname($resource, allowPostFallback: true);
+        [$uri, $templated] = $this->uriTemplateFactory->createFromShortname($resource);
 
         // then
         self::assertThat($uri, self::equalTo('/dummys{/id}{/action}'));
         self::assertThat($templated, self::isTrue());
     }
 
-    public function testDoesNotFallBackToPostByDefault() {
+    public function testIgnoresOperationTypesNotRequested() {
         // given
         $resource = 'Dummy';
         $this->resourceMetadataCollection->append(new ApiResource()->withShortName('Dummy')->withOperations(new Operations([
@@ -370,29 +362,32 @@ class UriTemplateFactoryTest extends TestCase {
         $this->createFactory();
 
         // when
-        [$uri, $templated] = $this->uriTemplateFactory->createFromShortname($resource);
+        [$uri, $templated] = $this->uriTemplateFactory->createFromShortname($resource, [GetCollection::class]);
 
         // then
         self::assertThat($uri, self::equalTo(null));
         self::assertThat($templated, self::isFalse());
     }
 
-    public function testDoesNotFallBackToPostForNonDoctrineResource() {
+    public function testUsesFirstMatchingOperationTypeInRequestedOrder() {
         // given
         $resource = 'Dummy';
-        $this->isDoctrineEntity = false;
         $this->resourceMetadataCollection->append(new ApiResource()->withShortName('Dummy')->withOperations(new Operations([
+            new GetCollection(
+                name: '_api_/dummys{._format}_get_collection'
+            ),
             new Post(
                 name: '_api_/dummys{._format}_post'
             ),
         ])));
+        $this->paginationOptions = new PaginationOptions(true);
         $this->createFactory();
 
         // when
-        [$uri, $templated] = $this->uriTemplateFactory->createFromShortname($resource, allowPostFallback: true);
+        [$uri, $templated] = $this->uriTemplateFactory->createFromShortname($resource, [Post::class, GetCollection::class]);
 
         // then
-        self::assertThat($uri, self::equalTo(null));
+        self::assertThat($uri, self::equalTo('/dummys'));
         self::assertThat($templated, self::isFalse());
     }
 
@@ -404,7 +399,6 @@ class UriTemplateFactoryTest extends TestCase {
             $this->iriConverter,
             $this->paginationOptions,
             $this->urlGenerator,
-            $this->managerRegistry,
         );
     }
 }

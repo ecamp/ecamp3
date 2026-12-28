@@ -120,7 +120,7 @@
       "href": "/api/auth/jubladb{?callback}",
       "templated": true
     },
-    "resetPassword": {
+    "resetPasswords": {
       "href": "/api/auth/reset_password{/id}",
       "templated": true
     },
