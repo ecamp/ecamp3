@@ -2,16 +2,19 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Doctrine\Orm\State\Options;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use App\Doctrine\Filter\CampCollaboratorFilter;
 use App\Doctrine\Filter\IsTrueFilter;
+use App\Doctrine\UserCampsLinksHandler;
 use App\InputFilter;
 use App\Repository\CampRepository;
 use App\Serializer\Normalizer\RelatedCollectionLink;
@@ -60,6 +63,20 @@ use Symfony\Component\Validator\Constraints as Assert;
                 'scoping_filters' => ['campCollaborator', 'isPrototype'],
             ]
         ),
+        new GetCollection(
+            uriTemplate: self::USER_SUBRESOURCE_URI_TEMPLATE,
+            uriVariables: [
+                'userId' => new Link(
+                    fromClass: User::class,
+                    security: 'collaborator === user',
+                    securityObjectName: 'collaborator',
+                ),
+            ],
+            stateOptions: new Options(handleLinks: UserCampsLinksHandler::class),
+            extraProperties: [
+                'http_cache' => ['mode' => 'user'],
+            ],
+        ),
         new Post(
             normalizationContext: self::ITEM_NORMALIZATION_CONTEXT,
             denormalizationContext: ['groups' => ['write', 'create']],
@@ -83,12 +100,23 @@ class Camp extends BaseEntity implements BelongsToCampInterface, CopyFromPrototy
     /** Custom cache tag on a camp for the numbers of all of its days. */
     public const string DAY_NUMBERS_CACHE_TAG = 'dayNumbers';
 
+    public const USER_SUBRESOURCE_URI_TEMPLATE = '/users/{userId}/camps{._format}';
+
     public const ITEM_NORMALIZATION_CONTEXT = [
         'groups' => ['read', 'Camp:Periods', 'Period:Days', 'Camp:CampCollaborations', 'CampCollaboration:User'],
         'swagger_definition_name' => 'read',
     ];
 
+    /**
+     * The people working on planning and carrying out the camp. Only collaborators have access
+     * to the camp's contents.
+     */
     #[AssertContainsAtLeastOneManager(groups: ['update'])]
+    #[ApiProperty(
+        writable: false,
+        example: '"/camps/1a2b3c4d/camp_collaborations"',
+        uriTemplate: CampCollaboration::CAMP_SUBRESOURCE_URI_TEMPLATE
+    )]
     #[SerializedName('campCollaborations')]
     #[Groups(['read'])]
     #[ORM\OneToMany(targetEntity: CampCollaboration::class, mappedBy: 'camp', orphanRemoval: true)]
@@ -523,16 +551,8 @@ class Camp extends BaseEntity implements BelongsToCampInterface, CopyFromPrototy
     }
 
     /**
-     * The people working on planning and carrying out the camp. Only collaborators have access
-     * to the camp's contents.
-     *
      * @return CampCollaboration[]
      */
-    #[ApiProperty(
-        writable: false,
-        example: '["/camps/1a2b3c4d/camp_collaborations"]',
-        uriTemplate: CampCollaboration::CAMP_SUBRESOURCE_URI_TEMPLATE
-    )]
     public function getCampCollaborations(): array {
         return [];
     }
@@ -543,7 +563,7 @@ class Camp extends BaseEntity implements BelongsToCampInterface, CopyFromPrototy
      *
      * @return CampCollaboration[]
      */
-    #[ApiProperty(writable: false, readableLink: true)]
+    #[ApiProperty(writable: false, readableLink: true, uriTemplate: CampCollaboration::CAMP_SUBRESOURCE_URI_TEMPLATE)]
     #[SerializedName('campCollaborations')]
     #[Groups('Camp:CampCollaborations')]
     public function getEmbeddedCampCollaborations(): array {

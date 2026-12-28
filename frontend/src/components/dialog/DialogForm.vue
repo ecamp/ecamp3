@@ -112,9 +112,12 @@ export default {
     async doSubmit() {
       this.isSaving = true
       this.$emit('update:savingOverride', true)
-      await this.submitAction()
-      this.isSaving = false
-      this.$emit('update:savingOverride', false)
+      try {
+        await this.submitAction()
+      } finally {
+        this.isSaving = false
+        this.$emit('update:savingOverride', false)
+      }
     },
     doCancel() {
       this.isSaving = false

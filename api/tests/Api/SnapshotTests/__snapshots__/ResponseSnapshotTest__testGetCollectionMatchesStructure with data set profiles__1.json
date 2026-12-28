@@ -5,6 +5,9 @@
                 "_embedded": {
                     "user": {
                         "_links": {
+                            "camps": {
+                                "href": "escaped_value"
+                            },
                             "profile": {
                                 "href": "escaped_value"
                             },
@@ -40,6 +43,9 @@
                 "_embedded": {
                     "user": {
                         "_links": {
+                            "camps": {
+                                "href": "escaped_value"
+                            },
                             "profile": {
                                 "href": "escaped_value"
                             },
@@ -75,6 +81,9 @@
                 "_embedded": {
                     "user": {
                         "_links": {
+                            "camps": {
+                                "href": "escaped_value"
+                            },
                             "profile": {
                                 "href": "escaped_value"
                             },
@@ -110,6 +119,9 @@
                 "_embedded": {
                     "user": {
                         "_links": {
+                            "camps": {
+                                "href": "escaped_value"
+                            },
                             "profile": {
                                 "href": "escaped_value"
                             },

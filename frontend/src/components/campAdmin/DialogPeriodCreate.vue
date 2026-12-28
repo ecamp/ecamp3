@@ -56,7 +56,7 @@ export default {
   methods: {
     createPeriod() {
       return this.create().then(() => {
-        this.api.reload(this.camp)
+        return this.api.reload(this.camp)
       })
     },
   },

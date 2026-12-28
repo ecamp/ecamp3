@@ -80,13 +80,8 @@ class TagCollector implements TagCollectorInterface {
         $format = $context['format'] ?? null;
         $data = $context['data'] ?? null;
 
-        // resource was normalized into JSONAPI link format
-        if ('jsonapi' === $format && isset($data['data']) && \is_array($data['data']) && array_keys($data['data']) === ['type', 'id']) {
-            return true;
-        }
-
         // resource was normalized into a string IRI only
-        if (\in_array($format, ['jsonld', 'jsonhal'], true) && \is_string($data)) {
+        if ('jsonhal' === $format && \is_string($data)) {
             return true;
         }
 

@@ -131,39 +131,4 @@ class TagCollectorTest extends TestCase {
             'data' => '/test-iri',
         ]);
     }
-
-    public function testNoTagForJsonLdLinks() {
-        // then
-        $this->responseTagger
-            ->expects(never())
-            ->method('addTags')
-        ;
-
-        // when
-        $this->tagCollector->collect([
-            'iri' => '/test-iri',
-            'format' => 'jsonld',
-            'data' => '/test-iri',
-        ]);
-    }
-
-    public function testNoTagForJsonApiLinks() {
-        // then
-        $this->responseTagger
-            ->expects(never())
-            ->method('addTags')
-        ;
-
-        // when
-        $this->tagCollector->collect([
-            'iri' => '/test-iri',
-            'format' => 'jsonapi',
-            'data' => [
-                'data' => [
-                    'type' => 'dummy',
-                    'id' => '/test-iri',
-                ],
-            ],
-        ]);
-    }
 }

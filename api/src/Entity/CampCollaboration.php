@@ -36,7 +36,10 @@ use Symfony\Component\Validator\Constraints as Assert;
     operations: [
         new Get(
             normalizationContext: self::ITEM_NORMALIZATION_CONTEXT,
-            security: 'is_granted("CAMP_COLLABORATOR", object) or is_granted("CAMP_IS_PUBLIC", object)'
+            security: 'is_granted("CAMP_COLLABORATOR", object) or is_granted("CAMP_IS_PUBLIC", object)',
+            extraProperties: [
+                'http_cache' => ['mode' => 'shared', 'security_delegate' => 'object.getCamp()'],
+            ]
         ),
         new Patch(
             normalizationContext: self::ITEM_NORMALIZATION_CONTEXT,
@@ -81,7 +84,11 @@ use Symfony\Component\Validator\Constraints as Assert;
                 ),
             ],
             normalizationContext: self::COLLECTION_NORMALIZATION_CONTEXT,
-            security: 'is_fully_authenticated()'
+            security: 'is_fully_authenticated()',
+            extraProperties: [
+                'filter_by_current_user' => false,
+                'http_cache' => ['mode' => 'shared', 'security_delegate' => 'camp'],
+            ]
         ),
         new Post(
             openapi: new OpenApiOperation(description: 'Also sends an invitation email to the inviteEmail address, if specified.'),
@@ -117,7 +124,7 @@ class CampCollaboration extends BaseEntity implements BelongsToCampInterface {
         'swagger_definition_name' => 'read',
     ];
     public const COLLECTION_NORMALIZATION_CONTEXT = [
-        'groups' => ['read', 'CampCollaboration:Camp', 'CampCollaboration:User'],
+        'groups' => ['read', 'CampCollaboration:User'],
     ];
     public const RESEND_INVITATION = 'resend_invitation';
 
@@ -256,13 +263,6 @@ class CampCollaboration extends BaseEntity implements BelongsToCampInterface {
     }
 
     public function getCamp(): ?Camp {
-        return $this->camp;
-    }
-
-    #[ApiProperty(readableLink: true)]
-    #[SerializedName('camp')]
-    #[Groups('CampCollaboration:Camp')]
-    public function getEmbeddedCamp(): ?Camp {
         return $this->camp;
     }
 

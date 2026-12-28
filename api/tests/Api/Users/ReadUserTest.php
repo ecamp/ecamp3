@@ -66,6 +66,9 @@ class ReadUserTest extends ECampApiTestCase {
                 'profile' => [
                     'href' => $this->getIriFor('profile1manager'),
                 ],
+                'camps' => [
+                    'href' => '/users/'.$user->getId().'/camps',
+                ],
             ],
         ]);
     }
@@ -86,6 +89,9 @@ class ReadUserTest extends ECampApiTestCase {
                 ],
                 'profile' => [
                     'href' => $this->getIriFor('profile2member'),
+                ],
+                'camps' => [
+                    'href' => '/users/'.$user->getId().'/camps',
                 ],
             ],
         ]);
