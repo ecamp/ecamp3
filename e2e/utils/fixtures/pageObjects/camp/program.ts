@@ -7,15 +7,11 @@ export class CampProgram {
     private readonly _page: Page,
     private readonly _campId: string,
     private readonly _periodDescription: string,
-    _periodSwitcherButton = _page.locator('.ec-period-switcher__button'),
-    _periodSwitcherSelectOptionsPanel = _page.locator(
-      '.v-overlay--active:not(.v-dialog)'
-    ),
-    private readonly _periodSwitcher = new ESelect(
-      _periodSwitcherButton,
-      _periodSwitcherButton,
-      _page
-    ),
+    private readonly _periodSwitcherButton = _page.locator('.ec-period-switcher__button'),
+    private readonly _periodLink = _page
+      .locator('.v-overlay--active:not(.v-dialog)')
+      .getByRole('link')
+      .filter({ has: _page.getByText(_periodDescription, { exact: true }) }),
     private readonly _createActivityButton = _page.locator('.fab--bottom_nav'),
     private readonly _createActivityDialog = _page.locator('.v-overlay--active.v-dialog'),
     private readonly _activityTitleInput = _createActivityDialog.getByLabel('Titel'),
@@ -34,8 +30,9 @@ export class CampProgram {
   @boxedStep
   async goto() {
     await this._page.goto(`/camps/${this._campId}/program`)
-    await this._periodSwitcher.open()
-    await this._periodSwitcher.select(this._periodDescription)
+    await this._periodSwitcherButton.click()
+    await this._periodLink.click()
+    await expect(this._periodSwitcherButton).toHaveText(this._periodDescription)
     await expect(this._createActivityButton).toBeVisible()
     return this
   }
