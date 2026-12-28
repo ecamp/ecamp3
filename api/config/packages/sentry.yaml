@@ -3,6 +3,20 @@ sentry:
     register_error_listener: false # Disables the ErrorListener to avoid duplicated log in sentry
     options:
         environment: '%env(SENTRY_ENVIRONMENT)%'
+        data_collection:
+            user_info: false
+            cookies:
+                mode: 'off'
+            http_headers:
+                request:
+                    mode: denyList
+                    terms: [x-forwarded-for, x-real-ip]
+            http_bodies: [incomingRequest]
+            gen_ai:
+                inputs: false
+                outputs: false
+            database_query_data: false
+            queues: false
         ignore_exceptions:
             - 'Symfony\Component\Debug\Exception\FatalErrorException'
             - 'Symfony\Component\ErrorHandler\Error\FatalError'
@@ -15,12 +29,13 @@ sentry:
 #            - 'Symfony\Component\Serializer\Exception\UnexpectedValueException'
 
 services:
-    # Configure the Sentry Monolog handler as a service for monolog-bundle v4
-    Sentry\Monolog\Handler:
+    Sentry\Monolog\ExceptionToSentryIssueHandler:
         arguments:
-            $hub: '@Sentry\State\HubInterface'
             $level: !php/const Monolog\Logger::ERROR
-            $fillExtraContext: false
+
+    Sentry\Monolog\LogToSentryIssueHandler:
+        arguments:
+            $level: !php/const Monolog\Logger::ERROR
 
 monolog:
     handlers:
@@ -32,5 +47,13 @@ monolog:
             buffer_size: 50 # How many messages should be saved? Prevent memory leaks
 
         sentry_main:
+            type: group
+            members: [sentry_exceptions, sentry_logs]
+
+        sentry_exceptions:
             type: service
-            id: Sentry\Monolog\Handler
+            id: Sentry\Monolog\ExceptionToSentryIssueHandler
+
+        sentry_logs:
+            type: service
+            id: Sentry\Monolog\LogToSentryIssueHandler
