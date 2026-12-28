@@ -19,7 +19,9 @@ export class ESelect {
 
   @boxedStep
   async select(value: string) {
-    const option = this._page.getByRole('option', { name: value, exact: true })
+    const option = this._page
+      .getByRole('option')
+      .filter({ has: this._page.getByText(value, { exact: true }) })
     await expect(option).toBeVisible()
     await option.click()
     await expect(this._selectActivator).toHaveAttribute('aria-expanded', 'false')
