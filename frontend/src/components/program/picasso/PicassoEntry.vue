@@ -101,7 +101,7 @@
     <div
       v-if="!scheduleEntry.tmpEvent"
       class="e-picasso-entry__drag-bottom"
-      @pointerdown.stop="$emit('startResize')"
+      @pointerdown.stop="$emit('startResize', $event)"
       @mousedown.stop=""
     />
 
@@ -391,7 +391,6 @@ export default {
   border-color: black;
   border-style: dashed;
   transition: transform 0.1s;
-  touch-action: none;
 
   &:hover {
     translate: -1.5px -1.5px;

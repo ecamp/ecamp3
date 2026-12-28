@@ -25,6 +25,10 @@ export function useDragAndDropMove(
   // time offset between (dragged) entry startTimestamp and mouse location
   let mouseOffset = null
 
+  // original times of entry which is being dragged
+  let originalStartTimestamp = null
+  let originalEndTimestamp = null
+
   // coordinates of mouse down event
   let startX = null
   let startY = null
@@ -68,6 +72,8 @@ export function useDragAndDropMove(
 
     mouseOffset = null
     draggedEntry = null
+    originalStartTimestamp = null
+    originalEndTimestamp = null
     startX = null
     startY = null
     dragging = false
@@ -96,8 +102,9 @@ export function useDragAndDropMove(
     // start Drag & Drop
     startX = nativeEvent.x
     startY = nativeEvent.y
-    nativeEvent.target.releasePointerCapture?.(nativeEvent.pointerId)
     draggedEntry = event
+    originalStartTimestamp = event.startTimestamp
+    originalEndTimestamp = event.endTimestamp
     mouseOffset = null // not know yet: will be populated by timeMouseDown event
   }
 
@@ -159,6 +166,15 @@ export function useDragAndDropMove(
     timeMouseUp()
   }
 
+  // abort operation and restore the original times
+  const cancel = () => {
+    if (draggedEntry) {
+      draggedEntry.startTimestamp = originalStartTimestamp
+      draggedEntry.endTimestamp = originalEndTimestamp
+    }
+    clear()
+  }
+
   return {
     vCalendarListeners: {
       entryMouseDown,
@@ -167,5 +183,6 @@ export function useDragAndDropMove(
       timeMouseUp,
     },
     nativeMouseLeave,
+    cancel,
   }
 }

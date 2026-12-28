@@ -81,6 +81,14 @@ export function useDragAndDropResize(enabled, update, maxTimestamp) {
     timeMouseUp()
   }
 
+  // abort operation and restore the original end time
+  const cancel = () => {
+    if (resizedEntry) {
+      resizedEntry.endTimestamp = originalEndTimestamp
+    }
+    clear()
+  }
+
   // start resize operation (needs to be called manually from resize handle)
   const startResize = (event) => {
     if (!event.filterMatch) return
@@ -96,5 +104,6 @@ export function useDragAndDropResize(enabled, update, maxTimestamp) {
     },
     nativeMouseLeave,
     startResize,
+    cancel,
   }
 }
