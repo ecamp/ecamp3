@@ -109,7 +109,7 @@
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-local-rules": "3.0.6",
     "eslint-plugin-prettier": "5.5.7",
-    "eslint-plugin-vue": "10.13.0",
+    "eslint-plugin-vue": "10.14.0",
     "eslint-plugin-vue-scoped-css": "3.1.4",
     "flush-promises": "1.0.2",
     "globals": "17.15.0",
