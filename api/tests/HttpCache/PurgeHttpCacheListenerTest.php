@@ -805,7 +805,7 @@ class PurgeHttpCacheListenerTest extends TestCase {
         // given
         $toDelete = $this->createDummyWithRelatedDummy('1', '100');
         $deletedByDatabase = $this->createDummyWithRelatedDummy('2', '101');
-        $nulledByDatabase = $this->createDummyWithRelatedDummy('3', '102');
+        $unlinkedByDatabase = $this->createDummyWithRelatedDummy('3', '102');
 
         $this->uowProphecy = $this->createStub(UnitOfWork::class);
         $this->uowProphecy->method('getScheduledEntityInsertions')->willReturn([]);
@@ -817,9 +817,9 @@ class PurgeHttpCacheListenerTest extends TestCase {
 
         $databaseCascadeResolver = $this->createMock(DatabaseCascadeResolver::class);
         $databaseCascadeResolver->expects($this->once())
-            ->method('resolve')
+            ->method('findAffectedEntities')
             ->with([$toDelete])
-            ->willReturn(['deleted' => [$deletedByDatabase], 'nulled' => [$nulledByDatabase]])
+            ->willReturn(['deleted' => [$deletedByDatabase], 'unlinked' => [$unlinkedByDatabase]])
         ;
 
         $iriConverter = $this->createStub(IriConverterInterface::class);
@@ -890,7 +890,7 @@ class PurgeHttpCacheListenerTest extends TestCase {
 
     private function databaseCascadeResolver(): DatabaseCascadeResolver {
         $databaseCascadeResolver = $this->createStub(DatabaseCascadeResolver::class);
-        $databaseCascadeResolver->method('resolve')->willReturn(['deleted' => [], 'nulled' => []]);
+        $databaseCascadeResolver->method('findAffectedEntities')->willReturn(['deleted' => [], 'unlinked' => []]);
 
         return $databaseCascadeResolver;
     }

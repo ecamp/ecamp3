@@ -96,13 +96,13 @@ final readonly class PurgeHttpCacheListener {
             $this->gatherRelationTags($originalEntity);
         }
 
-        $databaseCascades = $this->databaseCascadeResolver->resolve($deletions);
-        foreach ($databaseCascades['deleted'] as $entity) {
+        $affectedByDatabase = $this->databaseCascadeResolver->findAffectedEntities($deletions);
+        foreach ($affectedByDatabase['deleted'] as $entity) {
             $this->addTagForItem($entity);
             $this->gatherResourceTags($entity);
             $this->gatherRelationTags($entity);
         }
-        foreach ($databaseCascades['nulled'] as $entity) {
+        foreach ($affectedByDatabase['unlinked'] as $entity) {
             $this->addTagForItem($entity);
             $this->gatherResourceTags($entity);
         }
