@@ -75,6 +75,28 @@ class DeleteCampCollaborationTest extends ECampApiTestCase {
         $this->assertNull($this->getEntityManager()->getRepository(CampCollaboration::class)->find($campCollaboration->getId()));
     }
 
+    public function testDeleteCampCollaborationPurgesCacheTags() {
+        $client = static::createClientWithCredentials();
+        $cacheManager = $this->mockCacheManager();
+
+        $campCollaboration = static::getFixture('campCollaboration5inactive');
+        $client->request('DELETE', '/camp_collaborations/'.$campCollaboration->getId());
+
+        $this->assertResponseStatusCodeSame(204);
+
+        $camp = static::getFixture('camp1');
+        $user = static::getFixture('user5inactive');
+        $authoredComment = static::getFixture('comment2');
+        self::assertEqualsCanonicalizing([
+            '/camp_collaborations',
+            '/camps/'.$camp->getId().'/camp_collaborations',
+            $campCollaboration->getId(),
+            $camp->getId().'#campCollaborations',
+            $user->getId().'#collaborations',
+            $authoredComment->getId(),
+        ], $cacheManager->getInvalidatedTags());
+    }
+
     public function testDeleteCampCollaborationKeepsTheNameOnItsComments() {
         $campCollaboration = static::getFixture('campCollaboration5inactive');
         $displayName = static::getFixture('user5inactive')->getDisplayName();

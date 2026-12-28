@@ -74,6 +74,9 @@ use Symfony\Component\Validator\Constraints\When;
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: '`user`')]
 class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUserInterface, CanGenerateTagsInterface {
+    /** Custom cache tag on a user for the camps in which the user is an established collaborator. */
+    public const string CAMPS_CACHE_TAG = 'camps';
+
     public const ACTIVATE = 'activate';
 
     public const STATE_NONREGISTERED = 'non-registered';
@@ -294,6 +297,26 @@ class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUse
         }
 
         return $this;
+    }
+
+    /**
+     * The camps in which this user is an established collaborator.
+     *
+     * @return Camp[]
+     */
+    #[ApiProperty(writable: false, uriTemplate: Camp::USER_SUBRESOURCE_URI_TEMPLATE)]
+    #[Groups(['read'])]
+    public function getCamps(): array {
+        $camps = [];
+        foreach ($this->collaborations as $collaboration) {
+            if (CampCollaboration::STATUS_ESTABLISHED === $collaboration->status) {
+                /** @var Camp $camp */
+                $camp = $collaboration->camp;
+                $camps[] = $camp;
+            }
+        }
+
+        return $camps;
     }
 
     /**

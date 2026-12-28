@@ -83,10 +83,7 @@ export default {
         if (!this.isOwnCampCollaboration) {
           return
         }
-        this.api
-          .get()
-          .camps({ campCollaborator: this.$store.getters.getLoggedInUser?._meta.self })
-          .$reload()
+        this.$store.getters.getLoggedInUser?.camps().$reload()
         this.$router.push({ name: 'camps' })
       })
 

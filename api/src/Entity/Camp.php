@@ -2,16 +2,19 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Doctrine\Orm\State\Options;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use App\Doctrine\Filter\CampCollaboratorFilter;
 use App\Doctrine\Filter\IsTrueFilter;
+use App\Doctrine\UserCampsLinksHandler;
 use App\InputFilter;
 use App\Repository\CampRepository;
 use App\Serializer\Normalizer\RelatedCollectionLink;
@@ -60,6 +63,20 @@ use Symfony\Component\Validator\Constraints as Assert;
                 'scoping_filters' => ['campCollaborator', 'isPrototype'],
             ]
         ),
+        new GetCollection(
+            uriTemplate: self::USER_SUBRESOURCE_URI_TEMPLATE,
+            uriVariables: [
+                'userId' => new Link(
+                    fromClass: User::class,
+                    security: 'collaborator === user',
+                    securityObjectName: 'collaborator',
+                ),
+            ],
+            stateOptions: new Options(handleLinks: UserCampsLinksHandler::class),
+            extraProperties: [
+                'http_cache' => ['mode' => 'user'],
+            ],
+        ),
         new Post(
             normalizationContext: self::ITEM_NORMALIZATION_CONTEXT,
             denormalizationContext: ['groups' => ['write', 'create']],
@@ -82,6 +99,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 class Camp extends BaseEntity implements BelongsToCampInterface, CopyFromPrototypeInterface {
     /** Custom cache tag on a camp for the numbers of all of its days. */
     public const string DAY_NUMBERS_CACHE_TAG = 'dayNumbers';
+
+    public const USER_SUBRESOURCE_URI_TEMPLATE = '/users/{userId}/camps{._format}';
 
     public const ITEM_NORMALIZATION_CONTEXT = [
         'groups' => ['read', 'Camp:Periods', 'Period:Days', 'Camp:CampCollaborations', 'CampCollaboration:User'],

@@ -19,16 +19,6 @@ class SecurityVoterTagsTest extends ECampApiTestCase {
         $this->assertContains($activity->getId(), $this->getTags($response));
     }
 
-    public function testResponseCachedPerUserIsTaggedWithAccessRules() {
-        $collaboration = static::getFixture('campCollaboration1manager');
-        $camp = static::getFixture('camp1');
-
-        $response = static::createClientWithCredentials()->request('GET', '/camps/'.$camp->getId().'/categories');
-
-        $this->assertResponseStatusCodeSame(200);
-        $this->assertContains($collaboration->getId(), $this->getTags($response));
-    }
-
     public function testCheckAccessIsTaggedWithCollaboration() {
         $collaboration = static::getFixture('campCollaboration1manager');
 

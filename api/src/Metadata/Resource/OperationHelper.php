@@ -20,12 +20,6 @@ class OperationHelper {
                 }
             }
 
-            foreach ($metadata->getGraphQlOperations() ?? [] as $operation) {
-                if ($operation instanceof $operationClassName) {
-                    return $operation;
-                }
-            }
-
             $it->next();
         }
 

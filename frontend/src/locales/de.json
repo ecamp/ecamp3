@@ -131,11 +131,16 @@
       },
       "campPeriodsListItem": {
         "changePeriodDescription": "Bezeichnung ändern",
-        "deleteWarning": "Möchtest du diesen Lagerabschnitt wirklich löschen?",
+        "deletePeriod": {
+          "explanation": "Diese Aktion kann nicht rückgängig gemacht werden. Dadurch werden der Lagerabschnitt, seine Zeitplaneinträge und Materialeinträge gelöscht.",
+          "label": "Bitte gib zur Bestätigung \"{periodDescription}\" ein."
+        },
+        "deleteWarning": "Möchtest du den Lagerabschnitt \"{periodDescription}\" wirklich löschen?",
         "lastPeriodNotDeletable": "Der letzte Lagerabschnitt kann nicht gelöscht werden.",
         "movePeriod": "Lagerabschnitt verschieben",
         "periodChangeEnd": "Am Ende Tage hinzufügen/entfernen",
-        "periodChangeStart": "Zu Begin Tage hinzufügen/entfernen"
+        "periodChangeStart": "Zu Begin Tage hinzufügen/entfernen",
+        "scheduleEntriesWarning": "Dieser Lagerabschnitt enthält aktuell keine Zeitplaneinträge | Dieser Lagerabschnitt enthält aktuell 1 Zeitplaneintrag | Dieser Lagerabschnitt enthält aktuell {count} Zeitplaneinträge"
       },
       "campSettings": {
         "title": "Beschreibung"

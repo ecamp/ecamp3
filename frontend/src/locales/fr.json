@@ -131,11 +131,16 @@
       },
       "campPeriodsListItem": {
         "changePeriodDescription": "Modifier la description",
-        "deleteWarning": "Veux-tu vraiment supprimer cette période ?",
+        "deletePeriod": {
+          "explanation": "Cette action ne peut pas être annulée. La période, ses inscriptions au calendrier et ses entrées de matériel seront supprimées.",
+          "label": "Veuillez saisir \"{periodDescription}\" pour confirmer."
+        },
+        "deleteWarning": "Veux-tu vraiment supprimer la période \"{periodDescription}\"?",
         "lastPeriodNotDeletable": "La dernière période ne peut pas être supprimée",
         "movePeriod": "Déplacer la période",
         "periodChangeEnd": "Ajouter/supprimer des jours à la fin",
-        "periodChangeStart": "Ajouter/supprimer des jours au début"
+        "periodChangeStart": "Ajouter/supprimer des jours au début",
+        "scheduleEntriesWarning": "Cette période ne contient actuellement aucune inscription au calendrier | Cette période contient actuellement 1 inscription au calendrier | Cette période contient actuellement {count} inscriptions au calendrier"
       },
       "campSettings": {
         "title": "Paramètres"

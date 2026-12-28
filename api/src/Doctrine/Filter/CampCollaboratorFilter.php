@@ -7,14 +7,15 @@ use ApiPlatform\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use ApiPlatform\Metadata\BackwardCompatibleFilterDescriptionTrait;
 use ApiPlatform\Metadata\IriConverterInterface;
 use ApiPlatform\Metadata\Operation;
+use App\Doctrine\FiltersByEstablishedCollaborator;
 use App\Entity\BelongsToCampInterface;
 use App\Entity\Camp;
-use App\Entity\CampCollaboration;
 use App\Util\QueryBuilderHelper;
 use Doctrine\ORM\QueryBuilder;
 
 final class CampCollaboratorFilter implements FilterInterface {
     use BackwardCompatibleFilterDescriptionTrait;
+    use FiltersByEstablishedCollaborator;
 
     public function __construct(private readonly IriConverterInterface $iriConverter) {}
 
@@ -39,14 +40,6 @@ final class CampCollaboratorFilter implements FilterInterface {
         // load user from query parameter value
         $collaborator = $this->iriConverter->getResourceFromIri($value);
 
-        $campsQry = $queryBuilder->getEntityManager()->createQueryBuilder();
-        $campsQry->select('identity(cc.camp)');
-        $campsQry->from(CampCollaboration::class, 'cc');
-        $campsQry->andWhere('cc.user = :collaborator');
-        $campsQry->andWhere('cc.status = :status_established');
-
-        $queryBuilder->andWhere($queryBuilder->expr()->in($campAlias, $campsQry->getDQL()));
-        $queryBuilder->setParameter('collaborator', $collaborator);
-        $queryBuilder->setParameter('status_established', CampCollaboration::STATUS_ESTABLISHED);
+        $this->filterByEstablishedCollaborator($queryBuilder, $collaborator, $campAlias);
     }
 }

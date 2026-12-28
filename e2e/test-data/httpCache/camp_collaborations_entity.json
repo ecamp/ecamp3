@@ -18,6 +18,9 @@
         },
         "profile": {
           "href": "/api/profiles/5e387cad273d"
+        },
+        "camps": {
+          "href": "/api/users/9145944210a7/camps"
         }
       },
       "id": "9145944210a7",
