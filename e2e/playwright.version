@@ -1,5 +1,5 @@
 # renovate: datasource=npm depName=@playwright/test
-PLAYWRIGHT_VERSION=1.66.0
+PLAYWRIGHT_VERSION=1.66.1
 
 # renovate: datasource=npm depName=@playwright/test
-PLAYWRIGHT_DOCKER_VERSION=1.66.0-noble
+PLAYWRIGHT_DOCKER_VERSION=1.66.1-noble
