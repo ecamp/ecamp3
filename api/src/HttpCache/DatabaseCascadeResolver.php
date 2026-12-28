@@ -5,19 +5,16 @@ declare(strict_types=1);
 namespace App\HttpCache;
 
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Mapping\ToOneOwningSideMapping;
 
 /**
  * Finds the entities which the database deletes or updates on its own (onDelete: CASCADE or SET NULL)
  * when Doctrine deletes entities, as Doctrine does not know about them.
- *
- * @phpstan-type DatabaseCascade array{parentClass: class-string, childClass: class-string, property: string, deletesChild: bool, handledByDoctrine: bool}
  */
 class DatabaseCascadeResolver {
-    /** @var null|list<DatabaseCascade> */
-    private ?array $cascades = null;
-
-    public function __construct(private readonly EntityManagerInterface $em) {}
+    public function __construct(
+        private readonly EntityManagerInterface $em,
+        private readonly DatabaseCascadeMetadata $databaseCascadeMetadata,
+    ) {}
 
     /**
      * @param object[] $deletedByDoctrine the entities Doctrine deletes in the current flush
@@ -30,8 +27,8 @@ class DatabaseCascadeResolver {
             return ['deleted' => [], 'unlinked' => []];
         }
 
-        $cascades = $this->getCascades();
-        $cascadesNotHandledByDoctrine = array_filter($cascades, fn (array $cascade) => !$cascade['handledByDoctrine']);
+        $cascades = $this->databaseCascadeMetadata->getCascades();
+        $cascadesNotHandledByDoctrine = array_filter($cascades, fn (DatabaseCascade $cascade) => !$cascade->handledByDoctrine);
 
         ['deleted' => $deleted, 'unlinked' => $unlinked] = $this->findDirectlyAffectedEntities($deletedByDoctrine, $cascadesNotHandledByDoctrine);
 
@@ -61,7 +58,7 @@ class DatabaseCascadeResolver {
         $unlinked = [];
 
         foreach ($cascades as $cascade) {
-            $matchingParents = array_values(array_filter($parents, fn (object $entity) => $entity instanceof $cascade['parentClass']));
+            $matchingParents = array_values(array_filter($parents, fn (object $entity) => $entity instanceof $cascade->parentClass));
             if ([] === $matchingParents) {
                 continue;
             }
@@ -70,7 +67,7 @@ class DatabaseCascadeResolver {
                 if ($uow->isScheduledForDelete($child)) {
                     continue;
                 }
-                if ($cascade['deletesChild']) {
+                if ($cascade->deletesChild) {
                     $deleted[spl_object_id($child)] = $child;
                 } else {
                     $unlinked[spl_object_id($child)] = $child;
@@ -82,53 +79,18 @@ class DatabaseCascadeResolver {
     }
 
     /**
-     * @param DatabaseCascade $cascade
-     * @param list<object>    $parents
+     * @param list<object> $parents
      *
      * @return list<object>
      */
-    private function findChildren(array $cascade, array $parents): array {
+    private function findChildren(DatabaseCascade $cascade, array $parents): array {
         return $this->em->createQueryBuilder()
             ->select('child')
-            ->from($cascade['childClass'], 'child')
-            ->where("child.{$cascade['property']} IN (:parents)")
+            ->from($cascade->childClass, 'child')
+            ->where("child.{$cascade->parentProperty} IN (:parents)")
             ->setParameter('parents', $parents)
             ->getQuery()
             ->getResult()
         ;
-    }
-
-    /**
-     * @return list<DatabaseCascade>
-     */
-    private function getCascades(): array {
-        if (null !== $this->cascades) {
-            return $this->cascades;
-        }
-
-        $cascades = [];
-        foreach ($this->em->getMetadataFactory()->getAllMetadata() as $metadata) {
-            foreach ($metadata->getAssociationMappings() as $property => $mapping) {
-                if (!$mapping instanceof ToOneOwningSideMapping || null !== $mapping->inherited) {
-                    continue;
-                }
-
-                $onDelete = strtolower($mapping->joinColumns[0]->onDelete ?? '');
-                if (!in_array($onDelete, ['cascade', 'set null'], true)) {
-                    continue;
-                }
-
-                $cascades[] = [
-                    'parentClass' => $mapping->targetEntity,
-                    'childClass' => $metadata->getName(),
-                    'property' => $property,
-                    'deletesChild' => 'cascade' === $onDelete,
-                    'handledByDoctrine' => null !== $mapping->inversedBy
-                        && $this->em->getClassMetadata($mapping->targetEntity)->getAssociationMapping($mapping->inversedBy)->isCascadeRemove(),
-                ];
-            }
-        }
-
-        return $this->cascades = $cascades;
     }
 }
