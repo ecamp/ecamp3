@@ -325,6 +325,7 @@ class RequestTransactionListenerTest extends TestCase {
      * @throws Exception
      */
     public function testLogsReasonForRollbackWhenRollbackThrowsException() {
+        $reason = new \RuntimeException('reason');
         $this->request->expects(once())->method('getMethod')->willReturn('DELETE');
         $this->connection
             ->expects(once())
@@ -343,14 +344,14 @@ class RequestTransactionListenerTest extends TestCase {
         );
 
         $this->expectException(\RuntimeException::class);
-        $this->logger->expects(once())->method('error');
+        $this->logger->expects(once())->method('error')->with($this->anything(), ['exception' => $reason]);
 
         $this->requestTransactionListener->rollbackTransaction(
             new ExceptionEvent(
                 $this->kernel,
                 $this->request,
                 HttpKernelInterface::MAIN_REQUEST,
-                new \RuntimeException()
+                $reason
             )
         );
     }

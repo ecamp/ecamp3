@@ -108,7 +108,7 @@ final readonly class RequestTransactionListener implements EventSubscriberInterf
             } catch (\Exception $e) {
                 $this->logger->error(
                     'Rolling back the transaction failed, reason for rolling back the transaction:',
-                    [$event->getThrowable()]
+                    ['exception' => $event->getThrowable()]
                 );
 
                 throw $e;
