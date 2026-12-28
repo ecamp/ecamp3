@@ -56,7 +56,6 @@ class CreateCampTest extends ECampApiTestCase {
             '/periods',
             '/days',
             '/periods/'.$periodId.'/days',
-            '/camp_collaborations',
             '/camps/'.$campId.'/camp_collaborations',
             '/material_lists',
             $campId.'#periods',

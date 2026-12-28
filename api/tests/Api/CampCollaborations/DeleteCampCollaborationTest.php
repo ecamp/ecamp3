@@ -88,7 +88,6 @@ class DeleteCampCollaborationTest extends ECampApiTestCase {
         $user = static::getFixture('user5inactive');
         $authoredComment = static::getFixture('comment2');
         self::assertEqualsCanonicalizing([
-            '/camp_collaborations',
             '/camps/'.$camp->getId().'/camp_collaborations',
             $campCollaboration->getId(),
             $camp->getId().'#campCollaborations',
