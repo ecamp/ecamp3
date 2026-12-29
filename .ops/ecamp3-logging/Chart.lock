@@ -1,6 +1,6 @@
 dependencies:
 - name: fluent-operator
   repository: https://fluent.github.io/helm-charts
-  version: 4.4.0
-digest: sha256:456060586c3b3c7518a516a2639e61d591a693bd2c64d38aab89af9161164e26
-generated: "2026-11-14T15:47:47.086480894Z"
+  version: 4.5.0
+digest: sha256:2a8aa5f10dc00fd070c70ac261989f1e90873cb49321f5c43f47eab3296809d8
+generated: "2026-12-09T17:00:40.075549876Z"

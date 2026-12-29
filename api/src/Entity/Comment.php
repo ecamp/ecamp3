@@ -2,8 +2,7 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
+use ApiPlatform\Doctrine\Orm\Filter\IriFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -12,6 +11,7 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\QueryParameter;
 use App\InputFilter;
 use App\Repository\CommentRepository;
 use App\State\CommentCreateProcessor;
@@ -20,6 +20,7 @@ use App\Validator\AssertBelongsToSameCamp;
 use App\Validator\Comment\AssertSameAnchorAsParent;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -45,6 +46,10 @@ use Symfony\Component\Validator\Constraints as Assert;
         ),
         new GetCollection(
             security: 'is_authenticated()',
+            parameters: [
+                'camp' => new QueryParameter(filter: new IriFilter()),
+                'activity' => new QueryParameter(filter: new IriFilter()),
+            ],
             extraProperties: [
                 'scoping_filters' => ['camp', 'activity'],
             ]
@@ -70,7 +75,6 @@ use Symfony\Component\Validator\Constraints as Assert;
     denormalizationContext: ['groups' => ['write']],
     order: ['createTime' => \SortDirection::Ascending],
 )]
-#[ApiFilter(filterClass: SearchFilter::class, properties: ['camp', 'activity'])]
 #[ORM\Entity(repositoryClass: CommentRepository::class)]
 class Comment extends BaseEntity implements BelongsToCampInterface {
     public const ACTIVITY_SUBRESOURCE_URI_TEMPLATE = '/activities/{activityId}/comments{._format}';
@@ -183,8 +187,8 @@ class Comment extends BaseEntity implements BelongsToCampInterface {
      */
     #[ApiProperty(writable: false, example: '2022-01-01T00:00:00+00:00')]
     #[Groups(['read'])]
-    #[ORM\Column(type: 'datetime', nullable: true)]
-    public ?\DateTimeInterface $resolvedAt = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    public ?\DateTimeImmutable $resolvedAt = null;
 
     /**
      * The camp collaboration of the person who resolved the thread. Null if the comment is
@@ -231,7 +235,7 @@ class Comment extends BaseEntity implements BelongsToCampInterface {
 
     #[ApiProperty(writable: false)]
     #[Groups(['read'])]
-    public function getCreateTime(): \DateTime {
+    public function getCreateTime(): \DateTimeImmutable {
         return $this->createTime;
     }
 }

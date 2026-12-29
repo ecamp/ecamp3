@@ -10,7 +10,11 @@ export const grgrPeriodId = '76be24bce434'
 export const harryMainPeriodId = 'fe47dfd2b541'
 export const harrySecondPeriodId = 'c550b8707c26'
 
+export const bipiUserId = '9145944210a7'
+export const castorUserId = 'caeba9f7e728'
+
 export const bipiUser = 'test@example.com'
 export const castorUser = 'castor@example.com'
 export const felicitySmoakUser = 'felicity@smoak.com'
 export const bruceWayneUser = 'bruce@wayne.com'
+export const adminUser = 'admin@example.com'

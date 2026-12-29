@@ -119,11 +119,16 @@
       },
       "campPeriodsListItem": {
         "changePeriodDescription": "Cambia la descrizione",
-        "deleteWarning": "Volete davvero cancellarlo?",
+        "deletePeriod": {
+          "explanation": "Questa azione non può essere annullata. Il periodo, i suoi inserimenti nel programma e le sue voci di materiale verranno eliminati.",
+          "label": "Digita \"{periodDescription}\" per confermare."
+        },
+        "deleteWarning": "Volete davvero cancellarlo il periodo \"{periodDescription}\"?",
         "lastPeriodNotDeletable": "L'ultimo periodo non è cancellabile.",
         "movePeriod": "Periodo di spostamento",
         "periodChangeEnd": "Aggiungi/rimuovi giorni alla fine",
-        "periodChangeStart": "Aggiungi/rimuovi giorni all'inizio"
+        "periodChangeStart": "Aggiungi/rimuovi giorni all'inizio",
+        "scheduleEntriesWarning": "Questo periodo non contiene attualmente inserimenti nel programma | Questo periodo contiene attualmente 1 inserimento nel programma | Questo periodo contiene attualmente {count} inserimenti nel programma"
       },
       "campSettings": {
         "title": "Impostazioni"

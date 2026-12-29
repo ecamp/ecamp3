@@ -25,25 +25,10 @@ class UriTemplateNormalizer implements NormalizerInterface {
 
     public function normalize($data, $format = null, array $context = []): array|\ArrayObject|bool|float|int|string|null {
         $result = $this->decorated->normalize($data, $format, $context);
+        $result['_links'] = ['self' => $result['_links']['self']];
 
-        foreach ($result['_links'] as $rel => $link) {
-            if ('self' === $rel) {
-                continue;
-            }
-
-            [$uriTemplate, $templated] = $this->uriTemplateFactory->createFromShortname($rel);
-            if (!$uriTemplate) {
-                continue;
-            }
-
-            $linkObject = $templated ? ['href' => $uriTemplate, 'templated' => true] : ['href' => $uriTemplate];
-
-            // pluralize() will never return an empty array
-            $pluralRel = $this->inflector->pluralize($rel)[0];
-
-            // Unset the old entry first, in case the plural matches the singular
-            unset($result['_links'][$rel]);
-            $result['_links'][$pluralRel] = $linkObject;
+        foreach ($this->uriTemplateFactory->getShortNames() as $shortName) {
+            $this->addTemplatedLink($result['_links'], $shortName);
         }
 
         $result['_links']['login'] = ['href' => $this->urlGenerator->generate('authentication_token')];
@@ -52,13 +37,23 @@ class UriTemplateNormalizer implements NormalizerInterface {
         $result['_links']['oauthCevidb'] = ['href' => $this->urlGenerator->generate('connect_cevidb_start').'{?callback}', 'templated' => true];
         $result['_links']['oauthJubladb'] = ['href' => $this->urlGenerator->generate('connect_jubladb_start').'{?callback}', 'templated' => true];
         $result['_links']['refreshToken'] = ['href' => $this->urlGenerator->generate('api_refresh_token')];
-        $result['_links']['resetPassword'] = ['href' => $this->urlGenerator->generate('_api_/auth/reset_password{._format}_post').'{/id}', 'templated' => true];
-        $result['_links']['resendActivation'] = ['href' => $this->urlGenerator->generate('_api_/auth/resend_activation{._format}_post'), 'templated' => false];
 
         return $result;
     }
 
     public function getSupportedTypes(?string $format): array {
         return $this->decorated->getSupportedTypes($format);
+    }
+
+    private function addTemplatedLink(array &$links, string $shortName): void {
+        [$uriTemplate, $templated] = $this->uriTemplateFactory->createFromShortname($shortName);
+        if (!$uriTemplate) {
+            return;
+        }
+
+        // pluralize() will never return an empty array
+        $rel = $this->inflector->pluralize($shortName)[0];
+
+        $links[$rel] = $templated ? ['href' => $uriTemplate, 'templated' => true] : ['href' => $uriTemplate];
     }
 }

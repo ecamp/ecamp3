@@ -7,19 +7,17 @@ use App\Entity\BelongsToCampInterface;
 use App\Entity\Camp;
 
 class EntityMap {
-    use ClassInfoTrait;
-
     private $map = [];
 
     public function __construct(private Camp $targetCamp) {}
 
     public function add(BaseEntity $prototype, BaseEntity $entity) {
-        $key = $this->getObjectClass($prototype).'#'.$prototype->getId();
+        $key = $prototype::class.'#'.$prototype->getId();
         $this->map[$key] = $entity;
     }
 
     public function get(BaseEntity $prototype): BaseEntity {
-        $key = $this->getObjectClass($prototype).'#'.$prototype->getId();
+        $key = $prototype::class.'#'.$prototype->getId();
         $keyExists = array_key_exists($key, $this->map);
 
         return $keyExists ? $this->map[$key] : $prototype;

@@ -40,6 +40,34 @@ class CreateCampTest extends ECampApiTestCase {
         ]));
     }
 
+    public function testCreateCampPurgesCacheTags() {
+        $client = static::createClientWithCredentials();
+        $cacheManager = $this->mockCacheManager();
+
+        $response = $client->request('POST', '/camps', ['json' => $this->getExampleWritePayload()]);
+
+        $this->assertResponseStatusCodeSame(201);
+
+        $user = static::getFixture('user1manager');
+        $campId = $response->toArray()['id'];
+        $periodId = $response->toArray()['_embedded']['periods'][0]['id'];
+        self::assertEqualsCanonicalizing([
+            '/camps',
+            '/periods',
+            '/days',
+            '/periods/'.$periodId.'/days',
+            '/camps/'.$campId.'/camp_collaborations',
+            '/material_lists',
+            $campId.'#periods',
+            $campId.'#campCollaborations',
+            $campId.'#materialLists',
+            $periodId.'#days',
+            $user->getId().'#collaborations',
+            $user->getId().'#ownedCamps',
+            $user->getId().'^camps',
+        ], $cacheManager->getInvalidatedTags());
+    }
+
     public function testCreateCampDoesntExposeCampPrototypeId() {
         $response = static::createClientWithCredentials()->request('POST', '/camps', ['json' => $this->getExampleWritePayload()]);
 
@@ -211,6 +239,17 @@ class CreateCampTest extends ECampApiTestCase {
 
         $woche2 = $camp->periods[1];
         $this->assertCount(4, $woche2->days);
+    }
+
+    public function testCreateCampRejectsLinkingExistingPeriod() {
+        static::createClientWithCredentials(['email' => static::$fixtures['user3guest']->getEmail()])
+            ->request('POST', '/camps', ['json' => $this->getExampleWritePayload([
+                'periods' => [$this->getIriFor('period1')],
+            ])])
+        ;
+
+        $this->assertResponseStatusCodeSame(422);
+        $this->assertJsonContains(['violations' => [['propertyPath' => 'periods[0]']]]);
     }
 
     public function testCreateCampTrimsName() {
@@ -782,7 +821,7 @@ class CreateCampTest extends ECampApiTestCase {
                         'key' => 'symfony.component.validator.constraints.length',
                         'parameters' => [
                             'value' => '"This camp name has 33 characters!"',
-                            'limit' => '32',
+                            'limit' => 32,
                         ],
                         'translations' => [
                             'en' => 'This value is too long. It should have 32 characters or less.',

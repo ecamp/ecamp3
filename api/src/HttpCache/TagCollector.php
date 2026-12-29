@@ -8,8 +8,6 @@ use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Serializer\TagCollectorInterface;
 use App\Entity\HasId;
-use Doctrine\Common\Util\ClassUtils;
-use Symfony\Component\Serializer\NameConverter\NameConverterInterface;
 
 /**
  * Collects cache tags during normalization.
@@ -19,7 +17,7 @@ use Symfony\Component\Serializer\NameConverter\NameConverterInterface;
 class TagCollector implements TagCollectorInterface {
     public function __construct(
         private readonly ResponseTagger $responseTagger,
-        private readonly NameConverterInterface $nameConverter,
+        private readonly RelationTagResolver $relationTagResolver,
     ) {}
 
     /**
@@ -63,10 +61,15 @@ class TagCollector implements TagCollectorInterface {
     }
 
     private function addCacheTagForRelation(array $context, string $iri): void {
-        $class = isset($context['object']) ? ClassUtils::getClass($context['object']) : null;
-        $relation = $this->nameConverter->normalize($context['api_attribute'], $class);
-        $cacheTag = CacheTag::forRelation($iri, $relation);
-        $this->responseTagger->addTags([$cacheTag]);
+        $object = $context['object'] ?? null;
+        if (!$object) {
+            return;
+        }
+
+        $tag = $this->relationTagResolver->createRelationTag($iri, $object::class, $context['api_attribute']);
+        if (null !== $tag) {
+            $this->responseTagger->addTags([$tag]);
+        }
     }
 
     /**
@@ -77,13 +80,8 @@ class TagCollector implements TagCollectorInterface {
         $format = $context['format'] ?? null;
         $data = $context['data'] ?? null;
 
-        // resource was normalized into JSONAPI link format
-        if ('jsonapi' === $format && isset($data['data']) && \is_array($data['data']) && array_keys($data['data']) === ['type', 'id']) {
-            return true;
-        }
-
         // resource was normalized into a string IRI only
-        if (\in_array($format, ['jsonld', 'jsonhal'], true) && \is_string($data)) {
+        if ('jsonhal' === $format && \is_string($data)) {
             return true;
         }
 

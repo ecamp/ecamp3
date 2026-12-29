@@ -48,8 +48,8 @@ const i18n = createI18n({
       'rm-CH-scout': rmCHScout,
     },
   ]),
-  silentTranslationWarn: true,
-  silentFallbackWarn: true,
+  missingWarn: false,
+  fallbackWarn: false,
   legacy: false,
 })
 

@@ -59,7 +59,6 @@ services:
         decorates: 'api_platform.hal.normalizer.item'
         arguments:
             - '@.inner'
-            - '@api_platform.filter_locator'
             - '@serializer.name_converter.metadata_aware'
             - '@Rize\UriTemplate'
 
@@ -202,14 +201,33 @@ services:
             $iriConverter: '@api_platform.iri_converter'
             $resourceClassResolver: '@api_platform.resource_class_resolver'
             $propertyAccessor: '@api_platform.property_accessor'
-            $nameConverter: '@serializer.name_converter.metadata_aware'
         tags:
             - { name: doctrine.event_listener, event: preUpdate }
             - { name: doctrine.event_listener, event: onFlush }
             - { name: doctrine.event_listener, event: postFlush }
 
+    App\HttpCache\CampCollaborationCacheListener:
+        tags:
+            - {
+                  name: doctrine.orm.entity_listener,
+                  event: postPersist,
+                  entity: App\Entity\CampCollaboration,
+              }
+            - {
+                  name: doctrine.orm.entity_listener,
+                  event: preUpdate,
+                  entity: App\Entity\CampCollaboration,
+              }
+            - {
+                  name: doctrine.orm.entity_listener,
+                  event: preRemove,
+                  entity: App\Entity\CampCollaboration,
+              }
+
     api_platform.http_cache.tag_collector:
         class: App\HttpCache\TagCollector
+
+    App\HttpCache\RelationTagResolver:
         arguments:
             $nameConverter: '@serializer.name_converter.metadata_aware'
 
@@ -221,6 +239,15 @@ services:
                   method: onKernelResponse,
                   priority: 12,
               }
+
+    App\HttpCache\CacheableResponseListener:
+        tags:
+            - {
+                  name: kernel.event_listener,
+                  event: kernel.response,
+                  method: onKernelResponse,
+                  priority: 5,
+              } # priority 5, executed after FOSHttpCacheBundle Listeners, which set the defaults
 
     App\HttpCache\CacheControlListener:
         arguments:
@@ -239,10 +266,6 @@ services:
         arguments:
             $apiCacheEnabled: '%env(API_CACHE_ENABLED)%'
             $varnishApiUrl: '%env(VARNISH_API_URL)%'
-
-    App\HttpCache\ResponseTagger:
-        arguments:
-            $matchPath: '%app.httpCache.matchPath%'
 
     # Entity Filter
     App\Doctrine\FilterByCurrentUserExtension:

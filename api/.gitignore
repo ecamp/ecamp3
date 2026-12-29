@@ -7,6 +7,7 @@
 /.env.local.php
 /.env.*.local
 /config/reference.php
+/config/schema.json
 /config/secrets/prod/prod.decrypt.private.php
 /public/bundles/
 /var/
