@@ -112,7 +112,7 @@
     "eslint-plugin-vue": "10.14.0",
     "eslint-plugin-vue-scoped-css": "3.1.4",
     "flush-promises": "1.0.2",
-    "globals": "17.15.0",
+    "globals": "17.15.1",
     "jsdom": "31.3.0",
     "patch-package": "8.0.1",
     "postcss": "8.5.35",
