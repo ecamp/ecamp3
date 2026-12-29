@@ -305,7 +305,7 @@ components:
         - scheduleEntries
         - title
       type: object
-    Activity-read_Activity.Category_Activity.ActivityProgressLabel_Activity.ActivityResponsibles_Activity.ScheduleEntries_Activity.ContentNodes_validation.Default_create:
+    Activity-read_Activity.Category_Activity.ActivityProgressLabel_Activity.ActivityResponsibles_Activity.ScheduleEntries_Activity.ContentNodes_validation.Default_create_Activity.create:
       description: 'A piece of programme that will be carried out once or multiple times in a camp.'
       properties:
         activityResponsibles:
@@ -558,7 +558,7 @@ components:
         - scheduleEntries
         - title
       type: object
-    Activity-write_create_validation.Default_create:
+    Activity-write_create_validation.Default_create_Activity.create:
       description: 'A piece of programme that will be carried out once or multiple times in a camp.'
       properties:
         category:
@@ -992,7 +992,7 @@ components:
         - scheduleEntries
         - title
       type: object
-    Activity.html-read_Activity.Category_Activity.ActivityProgressLabel_Activity.ActivityResponsibles_Activity.ScheduleEntries_Activity.ContentNodes_validation.Default_create:
+    Activity.html-read_Activity.Category_Activity.ActivityProgressLabel_Activity.ActivityResponsibles_Activity.ScheduleEntries_Activity.ContentNodes_validation.Default_create_Activity.create:
       description: 'A piece of programme that will be carried out once or multiple times in a camp.'
       properties:
         activityResponsibles:
@@ -1245,7 +1245,7 @@ components:
         - scheduleEntries
         - title
       type: object
-    Activity.html-write_create_validation.Default_create:
+    Activity.html-write_create_validation.Default_create_Activity.create:
       description: 'A piece of programme that will be carried out once or multiple times in a camp.'
       properties:
         category:
@@ -1425,10 +1425,10 @@ components:
               type: object
           type: object
       description: 'A piece of programme that will be carried out once or multiple times in a camp.'
-    Activity.jsonhal-read_Activity.Category_Activity.ActivityProgressLabel_Activity.ActivityResponsibles_Activity.ScheduleEntries_Activity.ContentNodes_validation.Default_create:
+    Activity.jsonhal-read_Activity.Category_Activity.ActivityProgressLabel_Activity.ActivityResponsibles_Activity.ScheduleEntries_Activity.ContentNodes_validation.Default_create_Activity.create:
       allOf:
         -
-          $ref: '#/components/schemas/Activity-read_Activity.Category_Activity.ActivityProgressLabel_Activity.ActivityResponsibles_Activity.ScheduleEntries_Activity.ContentNodes_validation.Default_create'
+          $ref: '#/components/schemas/Activity-read_Activity.Category_Activity.ActivityProgressLabel_Activity.ActivityResponsibles_Activity.ScheduleEntries_Activity.ContentNodes_validation.Default_create_Activity.create'
         -
           properties:
             _links:
@@ -1453,10 +1453,10 @@ components:
               type: object
           type: object
       description: 'A piece of programme that will be carried out once or multiple times in a camp.'
-    Activity.jsonhal-write_create_validation.Default_create:
+    Activity.jsonhal-write_create_validation.Default_create_Activity.create:
       allOf:
         -
-          $ref: '#/components/schemas/Activity-write_create_validation.Default_create'
+          $ref: '#/components/schemas/Activity-write_create_validation.Default_create_Activity.create'
         -
           properties:
             _links:
@@ -23576,13 +23576,13 @@ paths:
         content:
           application/hal+json:
             schema:
-              $ref: '#/components/schemas/Activity.jsonhal-write_create_validation.Default_create'
+              $ref: '#/components/schemas/Activity.jsonhal-write_create_validation.Default_create_Activity.create'
           application/json:
             schema:
-              $ref: '#/components/schemas/Activity-write_create_validation.Default_create'
+              $ref: '#/components/schemas/Activity-write_create_validation.Default_create_Activity.create'
           text/html:
             schema:
-              $ref: '#/components/schemas/Activity.html-write_create_validation.Default_create'
+              $ref: '#/components/schemas/Activity.html-write_create_validation.Default_create_Activity.create'
         description: 'The new Activity resource'
         required: true
       responses:
@@ -23590,13 +23590,13 @@ paths:
           content:
             application/hal+json:
               schema:
-                $ref: '#/components/schemas/Activity.jsonhal-read_Activity.Category_Activity.ActivityProgressLabel_Activity.ActivityResponsibles_Activity.ScheduleEntries_Activity.ContentNodes_validation.Default_create'
+                $ref: '#/components/schemas/Activity.jsonhal-read_Activity.Category_Activity.ActivityProgressLabel_Activity.ActivityResponsibles_Activity.ScheduleEntries_Activity.ContentNodes_validation.Default_create_Activity.create'
             application/json:
               schema:
-                $ref: '#/components/schemas/Activity-read_Activity.Category_Activity.ActivityProgressLabel_Activity.ActivityResponsibles_Activity.ScheduleEntries_Activity.ContentNodes_validation.Default_create'
+                $ref: '#/components/schemas/Activity-read_Activity.Category_Activity.ActivityProgressLabel_Activity.ActivityResponsibles_Activity.ScheduleEntries_Activity.ContentNodes_validation.Default_create_Activity.create'
             text/html:
               schema:
-                $ref: '#/components/schemas/Activity.html-read_Activity.Category_Activity.ActivityProgressLabel_Activity.ActivityResponsibles_Activity.ScheduleEntries_Activity.ContentNodes_validation.Default_create'
+                $ref: '#/components/schemas/Activity.html-read_Activity.Category_Activity.ActivityProgressLabel_Activity.ActivityResponsibles_Activity.ScheduleEntries_Activity.ContentNodes_validation.Default_create_Activity.create'
           description: 'Activity resource created'
           links: []
         400:
