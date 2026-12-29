@@ -1,6 +1,7 @@
-FROM debian:13.7-slim
+FROM debian:13.8-slim
 
-ENV DEBIAN_FRONTEND="noninteractive"
+ENV DEBIAN_FRONTEND="noninteractive" \
+    GNUPGHOME="/tmp"
 RUN apt-get update && \
     apt-get install -y \
                  curl ca-certificates && \
@@ -12,4 +13,10 @@ RUN apt-get update && \
     apt-get install -y \
             awscli=2.23.6-1 \
             gpg \
-            postgresql-client-18
+            postgresql-client-18 \
+    && \
+    mkdir -p /var/backup-dir && \
+    chgrp 0 /var/backup-dir && \
+    chmod g+w /var/backup-dir
+
+USER 30685

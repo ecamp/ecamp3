@@ -119,17 +119,17 @@ async function login(email, password) {
 }
 
 async function resetPasswordRequest(email, recaptchaToken) {
-  const url = await apiStore.href(apiStore.get(), 'resetPassword')
+  const url = await apiStore.href(apiStore.get(), 'resetPasswords')
   return apiStore.post(url, { email: email, recaptchaToken: recaptchaToken })
 }
 
 async function resetPassword(id, password, recaptchaToken) {
-  const url = await apiStore.href(apiStore.get(), 'resetPassword', { id: id })
+  const url = await apiStore.href(apiStore.get(), 'resetPasswords', { id: id })
   return apiStore.patch(url, { password: password, recaptchaToken: recaptchaToken })
 }
 
 async function resendUserActivation(email, recaptchaToken) {
-  const url = await apiStore.href(apiStore.get(), 'resendActivation')
+  const url = await apiStore.href(apiStore.get(), 'userActivations')
   return apiStore.post(url, { email: email, recaptchaToken: recaptchaToken })
 }
 

@@ -37,8 +37,6 @@ class UriTemplateNormalizerTest extends TestCase {
                 'connect_cevidb_start' => '/auth/cevidb',
                 'connect_jubladb_start' => '/auth/jubladb',
                 'api_refresh_token' => '/token/refresh',
-                '_api_/auth/resend_activation{._format}_post' => '/auth/resend_activation',
-                '_api_/auth/reset_password{._format}_post' => '/auth/reset_password',
                 default => null,
             };
         });
@@ -70,14 +68,6 @@ class UriTemplateNormalizerTest extends TestCase {
                 'href' => '/auth/jubladb{?callback}',
                 'templated' => true,
             ],
-            'resendActivation' => [
-                'href' => '/auth/resend_activation',
-                'templated' => false,
-            ],
-            'resetPassword' => [
-                'href' => '/auth/reset_password{/id}',
-                'templated' => true,
-            ],
             'refreshToken' => [
                 'href' => '/token/refresh',
             ],
@@ -92,7 +82,8 @@ class UriTemplateNormalizerTest extends TestCase {
             'camp' => ['href' => '/camps'],
         ]]);
         $resource = new Entrypoint(new ResourceNameCollection([Camp::class]));
-        $this->uriTemplateFactory->expects($this->once())->method('createFromShortname')->willReturn(['/camps', false]);
+        $this->uriTemplateFactory->method('getShortNames')->willReturn(['camp']);
+        $this->uriTemplateFactory->expects($this->once())->method('createFromShortname')->with('camp')->willReturn(['/camps', false]);
 
         // when
         $normalize = $this->uriTemplateNormalizer->normalize($resource);
@@ -121,6 +112,7 @@ class UriTemplateNormalizerTest extends TestCase {
             'camp' => ['href' => '/camps'],
         ]]);
         $resource = new Entrypoint(new ResourceNameCollection([Camp::class]));
+        $this->uriTemplateFactory->method('getShortNames')->willReturn(['camp']);
         $this->uriTemplateFactory->expects($this->once())->method('createFromShortname')->willReturn(['/camps{/id}', true]);
 
         // when
@@ -151,6 +143,7 @@ class UriTemplateNormalizerTest extends TestCase {
             'activity' => ['href' => '/activities'],
         ]]);
         $resource = new Entrypoint(new ResourceNameCollection([Activity::class]));
+        $this->uriTemplateFactory->method('getShortNames')->willReturn(['activity']);
         $this->uriTemplateFactory->expects($this->once())->method('createFromShortname')->willReturn(['/activities{?camp,camp[]}', true]);
 
         // when
@@ -181,6 +174,7 @@ class UriTemplateNormalizerTest extends TestCase {
             'activity' => ['href' => '/activities'],
         ]]);
         $resource = new Entrypoint(new ResourceNameCollection([Activity::class]));
+        $this->uriTemplateFactory->method('getShortNames')->willReturn(['activity']);
         $this->uriTemplateFactory->expects($this->once())->method('createFromShortname')->willReturn(['/activities{/id}{?camp,camp[]}', true]);
 
         // when
@@ -195,6 +189,39 @@ class UriTemplateNormalizerTest extends TestCase {
                     ],
                     'activities' => [
                         'href' => '/activities{/id}{?camp,camp[]}',
+                        'templated' => true,
+                    ],
+                    ...$this->loginAndOauthLinks,
+                ],
+            ]
+        ));
+    }
+
+    #[AllowMockObjectsWithoutExpectations]
+    public function testSkipsResourcesWithoutUriTemplate() {
+        // given
+        $this->decorated->expects($this->once())->method('normalize')->willReturn(['_links' => [
+            'self' => ['href' => '/'],
+        ]]);
+        $resource = new Entrypoint(new ResourceNameCollection([Camp::class]));
+        $this->uriTemplateFactory->method('getShortNames')->willReturn(['camp', 'error']);
+        $this->uriTemplateFactory->method('createFromShortname')->willReturnCallback(fn (string $shortName) => match ($shortName) {
+            'camp' => ['/camps{/id}', true],
+            'error' => [null, false],
+        });
+
+        // when
+        $normalize = $this->uriTemplateNormalizer->normalize($resource);
+
+        // then
+        self::assertThat($normalize, self::equalTo(
+            [
+                '_links' => [
+                    'self' => [
+                        'href' => '/',
+                    ],
+                    'camps' => [
+                        'href' => '/camps{/id}',
                         'templated' => true,
                     ],
                     ...$this->loginAndOauthLinks,

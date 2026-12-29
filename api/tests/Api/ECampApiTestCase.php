@@ -128,7 +128,7 @@ abstract class ECampApiTestCase extends ApiTestCase {
     }
 
     protected static function createBasicClient(?array $headers = null): Client {
-        return static::createClient([], ['headers' => $headers ?: ['accept' => 'application/hal+json', 'content-type' => 'application/ld+json']]);
+        return static::createClient([], ['headers' => $headers ?: ['accept' => 'application/hal+json', 'content-type' => 'application/json']]);
     }
 
     /**

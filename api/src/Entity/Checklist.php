@@ -2,8 +2,7 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
+use ApiPlatform\Doctrine\Orm\Filter\IriFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -12,6 +11,7 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\QueryParameter;
 use App\Doctrine\Filter\IsTrueFilter;
 use App\InputFilter;
 use App\Repository\ChecklistRepository;
@@ -49,6 +49,10 @@ use Symfony\Component\Validator\Constraints as Assert;
         ),
         new GetCollection(
             security: 'is_authenticated()',
+            parameters: [
+                'camp' => new QueryParameter(filter: new IriFilter()),
+                'isPrototype' => new QueryParameter(filter: new IsTrueFilter()),
+            ],
             extraProperties: [
                 'scoping_filters' => ['camp', 'isPrototype'],
             ]
@@ -58,6 +62,7 @@ use Symfony\Component\Validator\Constraints as Assert;
             securityPostDenormalize: '(is_granted("CHECKLIST_IS_PROTOTYPE", object) and is_granted("ROLE_ADMIN")) or
                                       (!is_granted("CHECKLIST_IS_PROTOTYPE", object) and (is_granted("CAMP_MEMBER", object) or is_granted("CAMP_MANAGER", object) or object.camp === null))
                                      ',
+            validationContext: ['groups' => ['Default', 'create']],
             processor: ChecklistCreateProcessor::class
         ),
         new GetCollection(
@@ -72,6 +77,7 @@ use Symfony\Component\Validator\Constraints as Assert;
             ],
             extraProperties: [
                 'filter_by_current_user' => false,
+                'http_cache' => ['mode' => 'shared', 'security_delegate' => 'camp'],
             ]
         ),
     ],
@@ -79,8 +85,6 @@ use Symfony\Component\Validator\Constraints as Assert;
     denormalizationContext: ['groups' => ['write']],
     order: ['camp.id', 'name'],
 )]
-#[ApiFilter(filterClass: SearchFilter::class, properties: ['camp'])]
-#[ApiFilter(filterClass: IsTrueFilter::class, properties: ['isPrototype'])]
 #[ORM\Entity(repositoryClass: ChecklistRepository::class)]
 class Checklist extends BaseEntity implements BelongsToCampInterface, CopyFromPrototypeInterface {
     public const CAMP_SUBRESOURCE_URI_TEMPLATE = '/camps/{campId}/checklists{._format}';
@@ -90,8 +94,8 @@ class Checklist extends BaseEntity implements BelongsToCampInterface, CopyFromPr
      */
     #[ApiProperty(example: '/camps/1a2b3c4d')]
     #[Groups(['read', 'create'])]
-    #[Assert\Expression('!(this.isPrototype == true and this.camp != null)', 'This value should be null.')]
-    #[Assert\Expression('!(this.isPrototype == false and this.camp == null)', 'This value should not be null.')]
+    #[Assert\Expression('!(this.isPrototype == true and this.camp != null)', 'This value should be null.', groups: ['create'])]
+    #[Assert\Expression('!(this.isPrototype == false and this.camp == null)', 'This value should not be null.', groups: ['create'])]
     #[ORM\ManyToOne(targetEntity: Camp::class, inversedBy: 'checklists')]
     #[ORM\JoinColumn(onDelete: 'cascade')]
     public ?Camp $camp = null;

@@ -3,26 +3,32 @@ import { boxedStep } from '@/utils/decorators/boxedStep'
 
 export class ESelect {
   constructor(
-    private readonly _locator: Locator,
-    private readonly _activator = _locator.locator('input[aria-expanded]'),
-    private readonly _page = _locator.page()
+    private readonly _selectRootElement: Locator,
+    private readonly _selectActivator = _selectRootElement.locator(
+      'input[aria-expanded]'
+    ),
+    private readonly _page = _selectRootElement.page()
   ) {}
 
   @boxedStep
   async open() {
-    await this._locator.click()
-    await expect(this._activator).toHaveAttribute('aria-expanded', 'true')
+    await this._selectRootElement.click()
+    await expect(this._selectActivator).toHaveAttribute('aria-expanded', 'true')
     return this
   }
 
   @boxedStep
   async select(value: string) {
-    await this._page.getByRole('option', { name: value, exact: true }).click()
-    await expect(this._activator).toHaveAttribute('aria-expanded', 'false')
+    const option = this._page
+      .getByRole('option')
+      .filter({ has: this._page.getByText(value, { exact: true }) })
+    await expect(option).toBeVisible()
+    await option.click()
+    await expect(this._selectActivator).toHaveAttribute('aria-expanded', 'false')
     return this
   }
 
   get locator(): Locator {
-    return this._locator
+    return this._selectRootElement
   }
 }

@@ -23,25 +23,21 @@ use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Resource\Factory\ResourceMetadataCollectionFactoryInterface;
 use ApiPlatform\Metadata\ResourceClassResolverInterface;
 use ApiPlatform\Metadata\UrlGeneratorInterface;
-use ApiPlatform\Metadata\Util\ClassInfoTrait;
 use App\Entity\BaseEntity;
 use App\Entity\HasId;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Event\PreUpdateEventArgs;
 use Doctrine\ORM\Mapping\AssociationMapping;
-use Doctrine\ORM\Mapping\ClassMetadata;
+use Doctrine\ORM\Mapping\InverseSideMapping;
+use Doctrine\ORM\Mapping\OwningSideMapping;
 use Doctrine\ORM\PersistentCollection;
 use FOS\HttpCacheBundle\CacheManager;
-use Symfony\Component\PropertyAccess\Exception\NoSuchPropertyException;
 use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
-use Symfony\Component\Serializer\NameConverter\NameConverterInterface;
 
 /**
  * Purges responses containing modified entities from the proxy cache.
  */
 final readonly class PurgeHttpCacheListener {
-    use ClassInfoTrait;
-
     public function __construct(
         private IriConverterInterface $iriConverter,
         private ResourceClassResolverInterface $resourceClassResolver,
@@ -49,7 +45,7 @@ final readonly class PurgeHttpCacheListener {
         private ResourceMetadataCollectionFactoryInterface $resourceMetadataCollectionFactory,
         private CacheManager $cacheManager,
         private EntityManagerInterface $em,
-        private NameConverterInterface $nameConverter,
+        private RelationTagResolver $relationTagResolver,
     ) {}
 
     /**
@@ -64,8 +60,7 @@ final readonly class PurgeHttpCacheListener {
             if (!isset($associationMappings[$key])) {
                 continue;
             }
-            $mappings = $associationMappings[$key];
-            $relatedProperty = $mappings['isOwningSide'] ? $mappings['inversedBy'] : $mappings['mappedBy'];
+            $relatedProperty = $this->getRelatedProperty($associationMappings[$key]);
             if (!$relatedProperty) {
                 continue;
             }
@@ -120,18 +115,29 @@ final readonly class PurgeHttpCacheListener {
     private function addTagsForManyToManyRelations($collection, $entities) {
         $associationMapping = $collection->getMapping();
 
-        if (ClassMetadata::MANY_TO_MANY !== $associationMapping['type']) {
+        if (!$associationMapping->isManyToMany()) {
             return;
         }
 
         foreach ($entities as $entity) {
-            $relatedProperty = $associationMapping['isOwningSide'] ? $associationMapping['inversedBy'] : $associationMapping['mappedBy'];
+            $relatedProperty = $this->getRelatedProperty($associationMapping);
             if (!$relatedProperty) {
                 continue;
             }
 
             $this->addTagForItem($entity, $relatedProperty);
         }
+    }
+
+    /**
+     * Name of the property on the other side of the association, if the association is bidirectional.
+     */
+    private function getRelatedProperty(AssociationMapping $associationMapping): ?string {
+        if ($associationMapping instanceof InverseSideMapping) {
+            return $associationMapping->mappedBy;
+        }
+
+        return $associationMapping instanceof OwningSideMapping ? $associationMapping->inversedBy : null;
     }
 
     /**
@@ -158,7 +164,7 @@ final readonly class PurgeHttpCacheListener {
      * (e.g. for updating period on a ScheduleEntry and the IRI changes from /periods/1/schedule_entries to /periods/2/schedule_entries)
      */
     private function gatherResourceTags(object $entity, ?object $oldEntity = null): void {
-        $entityClass = $this->getObjectClass($entity);
+        $entityClass = $entity::class;
         if (!$this->resourceClassResolver->isResourceClass($entityClass)) {
             return;
         }
@@ -202,8 +208,8 @@ final readonly class PurgeHttpCacheListener {
         if ($this->canGenerateIri($operation, $entity)) {
             try {
                 $iri = $this->iriConverter->getIriFromResource($entity, UrlGeneratorInterface::ABS_PATH, $operation);
-            } catch (NoSuchPropertyException $e) { // @phpstan-ignore catch.neverThrown
-                // NoSuchPropertyException is thrown for cases where uri parameters cannot determined automatically
+            } catch (InvalidArgumentException $e) {
+                // InvalidArgumentException is thrown for cases where uri parameters cannot determined automatically
                 // (for example for the folowing route '/content_node/checklist_nodes/{checklistNodeId}/checklist_items{._format}')
                 // if such routes should be cached, custom logic is needed to purge the correct IRIs
             }
@@ -211,8 +217,8 @@ final readonly class PurgeHttpCacheListener {
         if ($oldEntity && $this->canGenerateIri($operation, $oldEntity)) {
             try {
                 $oldIri = $this->iriConverter->getIriFromResource($oldEntity, UrlGeneratorInterface::ABS_PATH, $operation);
-            } catch (NoSuchPropertyException $e) { // @phpstan-ignore catch.neverThrown
-                // NoSuchPropertyException is thrown for cases where uri parameters cannot determined automatically
+            } catch (InvalidArgumentException $e) {
+                // InvalidArgumentException is thrown for cases where uri parameters cannot determined automatically
                 // (for example for the folowing route '/content_node/checklist_nodes/{checklistNodeId}/checklist_items{._format}')
                 // if such routes should be cached, custom logic is needed to purge the correct IRIs
             }
@@ -229,19 +235,21 @@ final readonly class PurgeHttpCacheListener {
 
     /**
      * Invalidate all relation tags of foreign objects ($relatedObject), in which $entity appears.
-     *
-     * @psalm-suppress UndefinedClass
      */
     private function gatherRelationTags(object $entity): void {
         $associationMappings = $this->em->getClassMetadata($entity::class)->getAssociationMappings();
 
         foreach ($associationMappings as $property => $associationMapping) {
-            if ($associationMapping instanceof AssociationMapping && $associationMapping->targetEntity && !$this->resourceClassResolver->isResourceClass($associationMapping->targetEntity)) {
+            if (!$this->resourceClassResolver->isResourceClass($associationMapping->targetEntity)) {
                 continue;
             }
 
-            $relatedProperty = $associationMapping['isOwningSide'] ? $associationMapping['inversedBy'] : $associationMapping['mappedBy'];
+            $relatedProperty = $this->getRelatedProperty($associationMapping);
             if (!$relatedProperty) {
+                continue;
+            }
+
+            if (!$this->relationTagResolver->shouldTagProperty($associationMapping->targetEntity, $relatedProperty)) {
                 continue;
             }
 
@@ -281,7 +289,7 @@ final readonly class PurgeHttpCacheListener {
     }
 
     private function addTagForItem(mixed $value, ?string $property = null): void {
-        if (!$this->resourceClassResolver->isResourceClass($this->getObjectClass($value))) {
+        if (!$this->resourceClassResolver->isResourceClass($value::class)) {
             return;
         }
 
@@ -292,7 +300,7 @@ final readonly class PurgeHttpCacheListener {
                 $iri = $this->iriConverter->getIriFromResource($value);
             }
             if ($iri && $property) {
-                $iri = CacheTag::forRelation($iri, $this->nameConverter->normalize($property, $this->getObjectClass($value)));
+                $iri = $this->relationTagResolver->createRelationTag($iri, $value::class, $property);
             }
             if ($iri) {
                 $this->cacheManager->invalidateTags([$iri]);

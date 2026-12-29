@@ -2,8 +2,7 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
+use ApiPlatform\Doctrine\Orm\Filter\IriFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -12,12 +11,12 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\QueryParameter;
 use App\InputFilter;
 use App\Repository\CategoryRepository;
 use App\State\CategoryCreateProcessor;
 use App\State\CategoryRemoveProcessor;
 use App\State\CategoryUpdateProcessor;
-use App\Util\ClassInfoTrait;
 use App\Util\EntityMap;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -53,6 +52,9 @@ use Symfony\Component\Validator\Constraints as Assert;
         ),
         new GetCollection(
             security: 'is_authenticated()',
+            parameters: [
+                'camp' => new QueryParameter(filter: new IriFilter()),
+            ],
             extraProperties: [
                 'scoping_filters' => ['camp'],
             ]
@@ -76,6 +78,7 @@ use Symfony\Component\Validator\Constraints as Assert;
             normalizationContext: self::COLLECTION_NORMALIZATION_CONTEXT,
             extraProperties: [
                 'filter_by_current_user' => false,
+                'http_cache' => ['mode' => 'shared', 'security_delegate' => 'camp'],
             ],
         ),
     ],
@@ -83,10 +86,8 @@ use Symfony\Component\Validator\Constraints as Assert;
     denormalizationContext: ['groups' => ['write']],
     order: ['camp.id', 'short'],
 )]
-#[ApiFilter(filterClass: SearchFilter::class, properties: ['camp'])]
 #[ORM\Entity(repositoryClass: CategoryRepository::class)]
 class Category extends BaseEntity implements BelongsToCampInterface, CopyFromPrototypeInterface {
-    use ClassInfoTrait;
     use HasRootContentNodeTrait;
 
     public const CAMP_SUBRESOURCE_URI_TEMPLATE = '/camps/{campId}/categories{._format}';
@@ -293,7 +294,7 @@ class Category extends BaseEntity implements BelongsToCampInterface, CopyFromPro
         // copy rootContentNode
         $rootContentNodePrototype = $prototype->getRootContentNode();
         if (null != $rootContentNodePrototype) {
-            $rootContentNodeClass = $this->getObjectClass($rootContentNodePrototype);
+            $rootContentNodeClass = $rootContentNodePrototype::class;
             $rootContentNode = new $rootContentNodeClass();
 
             $this->setRootContentNode($rootContentNode);

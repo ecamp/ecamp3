@@ -102,11 +102,16 @@
       },
       "campPeriodsListItem": {
         "changePeriodDescription": "Midar la descripziun",
-        "deleteWarning": "Vuls ti propi stizzar questa part?",
+        "deletePeriod": {
+          "explanation": "Questa acziun na po betg vegnir revocada. La part dal champ, sias inscripziuns en il program e sias endataziuns da material vegnan stizzadas.",
+          "label": "Endatescha \"{periodDescription}\" per confermar."
+        },
+        "deleteWarning": "Vuls ti propi stizzar questa part \"{periodDescription}\"?",
         "lastPeriodNotDeletable": "Impussibel da stizzar l'ultima part.",
         "movePeriod": "Spustar questa part dal champ",
         "periodChangeEnd": "Agiuntar/allontanar dis a la fin",
-        "periodChangeStart": "Agiuntar/allontanar dis a l'entschatta"
+        "periodChangeStart": "Agiuntar/allontanar dis a l'entschatta",
+        "scheduleEntriesWarning": "Questa part dal champ na cuntegna actualmain naginas inscripziuns en il program | Questa part dal champ cuntegna actualmain 1 inscripziun en il program | Questa part dal champ cuntegna actualmain {count} inscripziuns en il program"
       },
       "campSettings": {
         "title": "Descripziun"
@@ -308,6 +313,7 @@
       },
       "printConfigurator": {
         "add": "Agiuntar cuntegn",
+        "collapsePreview": "Zuppentar la prevista",
         "config": {
           "Activity": "Singula activitad",
           "Cover": "Pagina da titel",
@@ -315,7 +321,12 @@
           "Program": "Program en detagl",
           "Story": "Fil cotschen",
           "Toc": "Tavla da cuntegn"
-        }
+        },
+        "configuration": "Parameters da stampa",
+        "moveDown": "Engiu",
+        "moveUp": "Ensi",
+        "preview": "Prevista",
+        "showPreview": "Activar la prevista"
       }
     },
     "program": {

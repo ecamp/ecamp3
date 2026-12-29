@@ -77,7 +77,7 @@
                   <div class="day-header__inner">
                     {{ dateLong(days[dayUri].start) }}
                     <AvatarRow
-                      v-if="!days[dayUri].dayResponsibles()._meta.loading"
+                      v-if="!periods[uri].dayResponsibles()._meta.loading"
                       :camp-collaborations="dayResponsibleCollaborators[dayUri]"
                       max-size="20"
                     />
@@ -162,6 +162,7 @@ import AvatarRow from '@/components/generic/AvatarRow.vue'
 import ScheduleEntryFilters from '@/components/program/ScheduleEntryFilters.vue'
 import dayjs from '@/helpers/dayjs.js'
 import { filterMatchScheduleEntry } from '@/helpers/filterMatchScheduleEntry.js'
+import { filterDayResponsiblesByDay } from '@/helpers/dayResponsibles.js'
 import { campRoleMixin } from '../../mixins/campRoleMixin.js'
 import CommentsToggleButton from '../../components/comments/CommentsToggleButton.vue'
 import { commentCountsByActivity } from '@/components/comments/commentHelpers.js'
@@ -235,7 +236,7 @@ export default {
     },
     dayResponsibleCollaborators() {
       return mapValues(this.days, (day) =>
-        day.dayResponsibles().items.map((item) => item.campCollaboration())
+        filterDayResponsiblesByDay(day).map((item) => item.campCollaboration())
       )
     },
     filteredScheduleEntries() {

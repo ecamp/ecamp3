@@ -409,6 +409,40 @@ class UpdateCampCollaborationTest extends ECampApiTestCase {
         ]);
     }
 
+    public function testPatchCampCollaborationStatusPurgesCacheTags() {
+        $client = static::createClientWithCredentials();
+        $cacheManager = $this->mockCacheManager();
+
+        $campCollaboration = static::getFixture('campCollaboration2member');
+        $client->request('PATCH', '/camp_collaborations/'.$campCollaboration->getId(), ['json' => [
+            'status' => CampCollaboration::STATUS_INACTIVE,
+        ], 'headers' => ['Content-Type' => 'application/merge-patch+json']]);
+
+        $this->assertResponseStatusCodeSame(200);
+
+        $user = static::getFixture('user2member');
+        self::assertEqualsCanonicalizing([
+            $campCollaboration->getId(),
+            $user->getId().'^camps',
+        ], $cacheManager->getInvalidatedTags());
+    }
+
+    public function testPatchCampCollaborationRolePurgesCacheTags() {
+        $client = static::createClientWithCredentials();
+        $cacheManager = $this->mockCacheManager();
+
+        $campCollaboration = static::getFixture('campCollaboration2member');
+        $client->request('PATCH', '/camp_collaborations/'.$campCollaboration->getId(), ['json' => [
+            'role' => CampCollaboration::ROLE_GUEST,
+        ], 'headers' => ['Content-Type' => 'application/merge-patch+json']]);
+
+        $this->assertResponseStatusCodeSame(200);
+
+        self::assertEqualsCanonicalizing([
+            $campCollaboration->getId(),
+        ], $cacheManager->getInvalidatedTags());
+    }
+
     public function testRejectsPatchStatusFromEstablishedToInvited() {
         $campCollaboration = static::getFixture('campCollaboration2member');
         static::createClientWithCredentials()->request('PATCH', '/camp_collaborations/'.$campCollaboration->getId(), ['json' => [

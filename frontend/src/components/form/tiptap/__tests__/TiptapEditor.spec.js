@@ -63,4 +63,16 @@ describe('TiptapEditor', () => {
 
     expect(wrapper.vm.editor.isEditable).toBe(false)
   })
+
+  it('emits the current content on consecutive edits within the same frame', () => {
+    const wrapper = mountEditor()
+
+    wrapper.vm.editor.commands.insertContent('a')
+    wrapper.vm.editor.commands.insertContent('b')
+
+    expect(wrapper.emitted('tiptapUpdate').map(([html]) => html)).toEqual([
+      '<p>a</p>',
+      '<p>ab</p>',
+    ])
+  })
 })

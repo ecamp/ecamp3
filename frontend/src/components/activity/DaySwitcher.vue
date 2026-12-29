@@ -41,7 +41,7 @@
     input-class="ec-day-switcher__select mt-0 pt-0"
     @update:model-value="changeDay"
   >
-    <template #selection="{ index, item }">
+    <template #selection="{ index }">
       <v-list-item
         v-if="index === 0"
         class="pl-4 pr-0 w-100"
@@ -50,39 +50,31 @@
         inactive
       >
         <template #prepend>
-          <strong class="basis-num mr-2">{{ item.title }}.</strong>
+          <strong class="basis-num mr-2">{{ daySelection.number }}.</strong>
         </template>
         <template #subtitle>
           {{ $date.utc(daySelection.start).format('dd. DD. MMM') }}
         </template>
         <template #append>
           <AvatarRow
-            :camp-collaborations="
-              daySelection
-                .dayResponsibles()
-                .items.map((responsible) => responsible.campCollaboration())
-            "
+            :camp-collaborations="responsibleCampCollaborations(daySelection)"
             min-size="28"
             max-size="28"
           />
         </template>
       </v-list-item>
     </template>
-    <template #item="{ item, props }">
+    <template #item="{ item: { raw: day }, props }">
       <v-list-item v-bind="props" :title="null">
         <template #prepend>
-          <strong class="basis-num mr-2">{{ item.raw.number }}.</strong>
+          <strong class="basis-num mr-2">{{ day.number }}.</strong>
         </template>
         <template #subtitle>
-          {{ $date.utc(item.raw.start).format('dd. DD. MMM') }}
+          {{ $date.utc(day.start).format('dd. DD. MMM') }}
         </template>
         <template #append>
           <AvatarRow
-            :camp-collaborations="
-              item.raw
-                .dayResponsibles()
-                .items.map((responsible) => responsible.campCollaboration())
-            "
+            :camp-collaborations="responsibleCampCollaborations(day)"
             min-size="28"
             max-size="28"
           />
@@ -95,6 +87,7 @@
 import AvatarRow from '@/components/generic/AvatarRow.vue'
 import { toRaw } from 'vue'
 import { reduce, sortBy } from 'lodash-es'
+import { filterDayResponsiblesByDay } from '@/helpers/dayResponsibles.js'
 
 export default {
   name: 'DaySwitcher',
@@ -131,6 +124,11 @@ export default {
     },
   },
   methods: {
+    responsibleCampCollaborations(day) {
+      return filterDayResponsiblesByDay(day).map((responsible) =>
+        responsible.campCollaboration()
+      )
+    },
     changeDay(value) {
       this.$emit('changeDay', toRaw(value))
     },

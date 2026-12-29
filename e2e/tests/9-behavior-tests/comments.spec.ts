@@ -30,6 +30,7 @@ test.describe('comments on an activity', () => {
 
     await comment.hover()
     await expect(comment.locator('button.ec-comment-card__delete')).toBeVisible()
+    await comment.locator('button.ec-comment-card__delete').focus()
     await comment.locator('button.ec-comment-card__delete').click()
     await page.locator('.v-overlay--active button.bg-error').click()
 
@@ -61,6 +62,7 @@ test.describe('comments on an activity', () => {
 
     await comment.hover()
     await expect(comment.locator('button.ec-comment-card__delete')).toBeVisible()
+    await comment.locator('button.ec-comment-card__delete').focus()
     await comment.locator('button.ec-comment-card__delete').click()
     await page.locator('.v-overlay--active button.bg-error').click()
 
@@ -80,8 +82,6 @@ test.describe('comments on an activity', () => {
     const composer = panel.getByTestId('comment-composer').last()
     await composer.locator('.ProseMirror').click()
     await composer.locator('.ProseMirror').pressSequentially(text, { delay: 30 })
-    // any further keydown makes ProseMirror read in the last typed character
-    await page.keyboard.press('End')
     await composer.getByTestId('comment-submit').click()
 
     const thread = panel.getByTestId('comment-thread').filter({ hasText: text })
@@ -94,7 +94,6 @@ test.describe('comments on an activity', () => {
     await expect(replyEditor).toBeVisible()
     await replyEditor.click()
     await replyEditor.pressSequentially(replyText, { delay: 30 })
-    await page.keyboard.press('End')
     await thread.getByTestId('comment-submit').click()
 
     const cards = thread.getByTestId('comment-card')
@@ -120,12 +119,14 @@ test.describe('comments on an activity', () => {
 
     const reply = thread.getByTestId('comment-card').filter({ hasText: replyText })
     await reply.hover()
+    await reply.locator('button.ec-comment-card__delete').focus()
     await reply.locator('button.ec-comment-card__delete').click()
     await page.locator('.v-overlay--active button.bg-error').click()
     await expect(reply).toHaveCount(0)
 
     const root = thread.getByTestId('comment-card').first()
     await root.hover()
+    await root.locator('button.ec-comment-card__delete').focus()
     await root.locator('button.ec-comment-card__delete').click()
     await page.locator('.v-overlay--active button.bg-error').click()
     await expect(thread).toHaveCount(0)

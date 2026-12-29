@@ -250,11 +250,11 @@ function getUrlsToMeasure() {
         'href': '/api/auth/jubladb{?callback}',
         'templated': true,
       },
-      'resetPassword': {
+      'resetPasswords': {
         'href': '/api/auth/reset_password{/id}',
         'templated': true,
       },
-      'resendActivation': {
+      'userActivations': {
         'href': '/api/auth/resend_activation',
         'templated': false,
       },
@@ -264,7 +264,7 @@ function getUrlsToMeasure() {
 
 function getCampRelations() {
   return [
-    "/api/camp_collaborations?camp=%2Fapi%2Fcamps/{id}/",
+    "/api/camps/{id}/camp_collaborations",
     "/api/periods?camp=%2Fapi%2Fcamps/{id}/",
     "/api/camps/{id}/categories",
     "/api/activity_progress_labels?camp=%2Fapi%2Fcamps/{id}/",

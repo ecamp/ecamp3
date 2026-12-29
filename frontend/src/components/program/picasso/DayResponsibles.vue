@@ -34,6 +34,7 @@
 <script>
 import { serverErrorToString } from '@/helpers/serverError.js'
 import campCollaborationDisplayName from '@/helpers/campCollaborationDisplayName.js'
+import { filterDayResponsiblesByDay } from '@/helpers/dayResponsibles.js'
 
 export default {
   name: 'DayResponsibles',
@@ -87,13 +88,10 @@ export default {
         })
     },
     currentCampCollaborationIRIs() {
-      return (
-        this.dayResponsibles?.items.map((item) => item.campCollaboration()._meta.self) ??
-        []
-      )
+      return this.dayResponsibles.map((item) => item.campCollaboration()._meta.self)
     },
     dayResponsibles() {
-      return this.day?.dayResponsibles()
+      return filterDayResponsiblesByDay(this.day)
     },
     campCollaborations() {
       return this.period.camp().campCollaborations()
@@ -114,11 +112,9 @@ export default {
     },
   },
   async mounted() {
-    await this.period.days().$reload()
-
     await Promise.all([
       this.period.camp().campCollaborations()._meta.load,
-      this.dayResponsibles?._meta.load,
+      this.period.dayResponsibles()._meta.load,
     ])
 
     this.isLoading = false
@@ -151,7 +147,7 @@ export default {
         (item) => !this.selectedCampCollaborations.includes(item)
       )
       removedItems.forEach((campCollaborationIRI) => {
-        const dayResponsible = this.dayResponsibles.items.find(
+        const dayResponsible = this.dayResponsibles.find(
           (item) => item.campCollaboration()._meta.self === campCollaborationIRI
         )
         if (dayResponsible !== undefined) {
@@ -164,7 +160,7 @@ export default {
 
       Promise.all(promises)
         .then(() => {
-          this.dayResponsibles.$reload()
+          this.period.dayResponsibles().$reload()
         })
         .catch((e) => {
           this.errorMessages.push(serverErrorToString(e))

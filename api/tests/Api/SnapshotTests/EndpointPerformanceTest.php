@@ -37,7 +37,7 @@ class EndpointPerformanceTest extends ECampApiTestCase {
         $queryExecutionTime = [];
         $collectionEndpoints = self::getCollectionEndpoints();
         foreach ($collectionEndpoints as $collectionEndpoint) {
-            if ('/users' !== $collectionEndpoint && !str_contains($collectionEndpoint, '/content_node')) {
+            if (!in_array($collectionEndpoint, ['/users', '/camp_collaborations']) && !str_contains($collectionEndpoint, '/content_node')) {
                 [$statusCode, $queryCount, $executionTimeSeconds] = $this->measurePerformanceFor($collectionEndpoint.self::scopingFilterFor($collectionEndpoint));
                 $responseCodes[$collectionEndpoint] = $statusCode;
                 $numberOfQueries[$collectionEndpoint] = $queryCount;
@@ -261,8 +261,6 @@ class EndpointPerformanceTest extends ECampApiTestCase {
             '/activities?camp=' => urlencode($this->getIriFor('camp1')),
             '/activity_progress_labels?camp=' => urlencode($this->getIriFor('camp1')),
             '/activity_responsibles?activity.camp=' => urlencode($this->getIriFor('camp1')),
-            '/camp_collaborations?camp=' => urlencode($this->getIriFor('camp1')),
-            '/camp_collaborations?activityResponsibles.activity=' => urlencode($this->getIriFor('activity1')),
             '/categories?camp=' => urlencode($this->getIriFor('camp1')),
             '/comments?camp=' => urlencode($this->getIriFor('camp1')),
             '/content_types?categories=' => urlencode($this->getIriFor('category1')),

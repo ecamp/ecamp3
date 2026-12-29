@@ -2,18 +2,17 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
+use ApiPlatform\Doctrine\Orm\Filter\IriFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\QueryParameter;
 use App\Doctrine\Filter\ContentNodeCampFilter;
 use App\Doctrine\Filter\ContentNodeIsRootFilter;
 use App\Doctrine\Filter\ContentNodePeriodFilter;
 use App\Entity\ContentNode\ColumnLayout;
 use App\InputFilter;
 use App\Repository\ContentNodeRepository;
-use App\Util\ClassInfoTrait;
 use App\Util\EntityMap;
 use App\Util\JsonMergePatch;
 use App\Validator\AssertNoLoop;
@@ -39,6 +38,13 @@ use Symfony\Component\Validator\Constraints as Assert;
     operations: [
         new GetCollection(
             security: 'is_authenticated()',
+            parameters: [
+                'contentType' => new QueryParameter(filter: new IriFilter()),
+                'root' => new QueryParameter(filter: new IriFilter()),
+                'camp' => new QueryParameter(filter: ContentNodeCampFilter::class),
+                'period' => new QueryParameter(filter: ContentNodePeriodFilter::class),
+                'isRoot' => new QueryParameter(filter: new ContentNodeIsRootFilter()),
+            ],
             extraProperties: [
                 'scoping_filters' => ['root', 'camp', 'period'],
             ]
@@ -48,18 +54,12 @@ use Symfony\Component\Validator\Constraints as Assert;
     denormalizationContext: ['groups' => ['write']],
     order: ['root.id', 'parent.id', 'slot', 'position']
 )]
-#[ApiFilter(filterClass: SearchFilter::class, properties: ['contentType', 'root'])]
-#[ApiFilter(filterClass: ContentNodeCampFilter::class)]
-#[ApiFilter(filterClass: ContentNodePeriodFilter::class)]
-#[ApiFilter(filterClass: ContentNodeIsRootFilter::class)]
 #[ORM\Entity(repositoryClass: ContentNodeRepository::class)]
 #[ORM\InheritanceType('SINGLE_TABLE')]
 #[ORM\DiscriminatorColumn(name: 'strategy', type: 'string')]
 #[ORM\UniqueConstraint(name: 'contentnode_parentid_slot_position_unique', columns: ['parentid', 'slot', 'position'])]
 #[ORM\Index(columns: ['id'], options: ['where' => '((strategy)::text = \'checklistnode\'::text)'])]
 abstract class ContentNode extends BaseEntity implements BelongsToCampInterface, BelongsToContentNodeTreeInterface, CopyFromPrototypeInterface, HasParentInterface {
-    use ClassInfoTrait;
-
     /**
      * The content node that is the root of the content node tree. Refers to itself in case this
      * content node is the root.
@@ -100,7 +100,7 @@ abstract class ContentNode extends BaseEntity implements BelongsToCampInterface,
     #[ORM\OrderBy(['slot' => \SortDirection::Ascending, 'position' => \SortDirection::Ascending])]
     public Collection $children;
 
-    #[ORM\Column(type: 'json', nullable: true, options: ['jsonb' => true])]
+    #[ORM\Column(type: 'jsonb', nullable: true)]
     public ?array $data = null;
 
     /**
@@ -274,7 +274,7 @@ abstract class ContentNode extends BaseEntity implements BelongsToCampInterface,
 
         // deep copy children
         foreach ($prototype->getChildren() as $childPrototype) {
-            $childClass = $this->getObjectClass($childPrototype);
+            $childClass = $childPrototype::class;
 
             /** @var ContentNode $childContentNode */
             $childContentNode = new $childClass();

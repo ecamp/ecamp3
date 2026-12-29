@@ -89,6 +89,31 @@ class AcceptInvitationTest extends ECampApiTestCase {
         ]);
     }
 
+    public function testAcceptInvitationPurgesCacheTags() {
+        /** @var CampCollaboration $campCollaboration */
+        $campCollaboration = static::getFixture('campCollaboration2invitedCampUnrelated');
+        $client = static::createClientWithCredentials();
+        $cacheManager = $this->mockCacheManager();
+
+        $client->request(
+            'PATCH',
+            "/invitations/{$campCollaboration->inviteKey}/".Invitation::ACCEPT,
+            [
+                'json' => [],
+                'headers' => ['Content-Type' => 'application/merge-patch+json'],
+            ]
+        );
+
+        $this->assertResponseStatusCodeSame(200);
+
+        $user = static::getFixture('user1manager');
+        self::assertEqualsCanonicalizing([
+            $campCollaboration->getId(),
+            $user->getId().'#collaborations',
+            $user->getId().'^camps',
+        ], $cacheManager->getInvalidatedTags());
+    }
+
     /**
      * @throws RedirectionExceptionInterface
      * @throws DecodingExceptionInterface
