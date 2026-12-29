@@ -153,9 +153,11 @@ spec:
             - mountPath: /app/config/jwt/public.pem
               name: jwt-keypair
               subPath: public.pem
+              readOnly: true
             - mountPath: /app/config/jwt/private.pem
               name: jwt-keypair
               subPath: private.pem
+              readOnly: true
           lifecycle:
             preStop:
               exec:

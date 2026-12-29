@@ -108,10 +108,15 @@ COPY --link templates templates/
 COPY --link translations translations/
 
 RUN set -eux; \
-	mkdir -p var/cache var/log; \
+    setcap -r /usr/local/bin/frankenphp; \
+	mkdir -p var/cache var/log /config/caddy /data/caddy/; \
+    touch /config/caddy/autosave.json; \
+    chgrp -R 0 var/cache var/log /data/caddy/ /config/caddy/autosave.json; \
+    setfacl -R -m u:www-data:rwX -m g:0:rwX var /data/caddy/ /config/caddy/autosave.json; \
+    setfacl -dR -m u:www-data:rwX -m g:0:rwX var /data/caddy/; \
 	composer dump-autoload --classmap-authoritative --no-dev; \
 	composer dump-env prod; \
 	composer run-script --no-dev post-install-cmd; \
 	chmod +x bin/console; sync;
 
-
+USER 31859
