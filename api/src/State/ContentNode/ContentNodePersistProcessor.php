@@ -17,8 +17,7 @@ class ContentNodePersistProcessor extends AbstractPersistProcessor {
      * @param T $data
      */
     #[\Override]
-    public function onBefore($data, Operation $operation, array $uriVariables = [], array $context = []): ContentNode {
-        /** @var ContentNode $data */
+    public function onBefore($data, Operation $operation, array $uriVariables = [], array $context = []): T {
         $data = parent::onBefore($data, $operation, $uriVariables, $context);
 
         if ($operation instanceof Post) {
