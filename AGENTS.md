@@ -116,7 +116,7 @@ See [README.md](e2e/README.md)
 `@mature` marks e2e tests proven stable by repeated runs; tagging a new test as mature weakens that signal.
 
 - Never tag a new test `@mature` (`{ tag: '@mature' }` or inside `tag: [...]`).
-- For a non-trivial change to a mature test, keep the original untouched and add a new untagged copy with the change. The copy gets `@mature` only after proving stable.
+- Make non-trivial changes in a new untagged copy. Leave the mature test and its coverage unchanged. Tag the copy `@mature` only after it proves stable.
 
 ## Playwright CLI service
 
