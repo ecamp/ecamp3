@@ -15,9 +15,11 @@ use App\State\Util\AbstractPersistProcessor;
 class ContentNodePersistProcessor extends AbstractPersistProcessor {
     /**
      * @param T $data
+     *
+     * @return T
      */
     #[\Override]
-    public function onBefore($data, Operation $operation, array $uriVariables = [], array $context = []): T {
+    public function onBefore($data, Operation $operation, array $uriVariables = [], array $context = []) {
         $data = parent::onBefore($data, $operation, $uriVariables, $context);
 
         if ($operation instanceof Post) {
