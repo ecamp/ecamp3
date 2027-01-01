@@ -616,7 +616,7 @@ class CreateCategoryTest extends ECampApiTestCase {
         $client = static::createClientWithCredentials();
         $cacheManager = $this->mockCacheManager();
 
-        $response = $client->request('POST', '/categories', ['json' => $this->getExampleWritePayload()]);
+        $client->request('POST', '/categories', ['json' => $this->getExampleWritePayload()]);
 
         $this->assertResponseStatusCodeSame(201);
 

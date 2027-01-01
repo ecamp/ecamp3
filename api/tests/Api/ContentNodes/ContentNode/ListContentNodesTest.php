@@ -277,7 +277,7 @@ class ListContentNodesTest extends ECampApiTestCase {
 
     public function testListContentNodesFilteredByCampIsAllowedForCollaborator() {
         $camp = static::getFixture('camp1');
-        $response = static::createClientWithCredentials()
+        static::createClientWithCredentials()
             ->request('GET', '/content_nodes?camp=%2Fcamps%2F'.$camp->getId())
         ;
         $this->assertResponseStatusCodeSame(200);
