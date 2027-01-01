@@ -10,7 +10,7 @@ use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 use Symfony\Component\Validator\Exception\UnexpectedValueException;
 
 class NotPwnedPasswordValidator extends ConstraintValidator {
-    private const LIST_PATH = __DIR__.'/password-list.txt';
+    private const string LIST_PATH = __DIR__.'/password-list.txt';
 
     public function validate(mixed $value, Constraint $constraint): void {
         if (!$constraint instanceof NotPwnedPassword) {
