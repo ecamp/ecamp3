@@ -80,7 +80,7 @@ class JWTStateOAuth2Client extends OAuth2Client implements OAuth2ClientInterface
                         'exp' => $expires,
                     ])))
                     ->withHttpOnly()
-                    ->withSameSite('lax')
+                    ->withSameSite(Cookie::SAMESITE_LAX)
                     ->withSecure('dev' !== $this->appEnv) // in local development, we don't use https
                     ->withExpires($expires)
             );
