@@ -25,7 +25,7 @@ readonly class ExampleExtractor {
         }
         $reflectionProperty = $this->reflectionClass->getProperty($propertyName);
         $reflectionAttributes = $reflectionProperty->getAttributes(ApiProperty::class);
-        if (empty($reflectionAttributes)) {
+        if ([] === $reflectionAttributes) {
             return null;
         }
         if (count($reflectionAttributes) > 1) {

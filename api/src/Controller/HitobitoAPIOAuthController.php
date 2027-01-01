@@ -86,7 +86,7 @@ class HitobitoAPIOAuthController extends AbstractController {
             $accessToken = $client->getAccessToken();
             $hitobitoUserId = $client->fetchUserFromToken($accessToken)->getId();
             $additionalData = $this->getAdditionalData($request);
-        } catch (IdentityProviderException|InvalidStateException|JWTDecodeFailureException $e) {
+        } catch (IdentityProviderException|InvalidStateException|JWTDecodeFailureException) {
             // Invalid/expired state, or the user rejected the authorization request
             // Redirect back to the frontend
             return new RedirectResponse($this->frontendBaseUrl);

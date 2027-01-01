@@ -34,8 +34,8 @@ use Symfony\Component\Routing\RouterInterface;
  */
 #[AllowMockObjectsWithoutExpectations]
 class ResourceReadAccessCheckerTest extends TestCase {
-    private const ITEM_IRI = '/api/activities/abc';
-    private const COLLECTION_IRI = '/api/camps/c1/activities';
+    private const string ITEM_IRI = '/api/activities/abc';
+    private const string COLLECTION_IRI = '/api/camps/c1/activities';
 
     private MockObject|RouterInterface $router;
     private MockObject|ResourceMetadataCollectionFactoryInterface $metadataFactory;

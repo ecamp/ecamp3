@@ -26,14 +26,14 @@ use App\Tests\Api\ECampApiTestCase;
  * @internal
  */
 class CacheSecurityDelegateOperationsTest extends ECampApiTestCase {
-    private const PRIVATE_CAMP_FIXTURES = [
+    private const array PRIVATE_CAMP_FIXTURES = [
         Camp::class => 'camp1',
         Period::class => 'period1',
         Activity::class => 'activity1',
         CampCollaboration::class => 'campCollaboration2member',
     ];
 
-    private const PUBLIC_CAMP_FIXTURES = [
+    private const array PUBLIC_CAMP_FIXTURES = [
         Camp::class => 'campPrototype',
         Period::class => 'period1campPrototype',
         Activity::class => 'activity1campPrototype',

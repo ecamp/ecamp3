@@ -19,7 +19,7 @@ class TrimFilter extends InputFilter {
             return $data;
         }
 
-        if (!is_scalar($value) && !(\is_object($value) && method_exists($value, '__toString'))) {
+        if (!is_scalar($value) && (!\is_object($value) || !method_exists($value, '__toString'))) {
             throw new UnexpectedValueException('Cannot convert value to string for trimming.');
         }
 

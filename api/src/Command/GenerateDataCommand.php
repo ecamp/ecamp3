@@ -19,18 +19,13 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 )]
 class GenerateDataCommand extends Command {
     public const string APP_GENERATE_DATA_COMMAND = 'app:generate-data';
-    private EntityManagerInterface $entityManager;
-    private DataGeneratorService $dataGeneratorService;
 
-    public function __construct(EntityManagerInterface $entityManager, DataGeneratorService $dataGeneratorService) {
+    public function __construct(private EntityManagerInterface $entityManager, private DataGeneratorService $dataGeneratorService) {
         parent::__construct();
-        $this->entityManager = $entityManager;
-        $this->dataGeneratorService = $dataGeneratorService;
     }
 
     protected function configure(): void {
         $this
-            ->setDescription('Generate realistic test data for development')
             ->addArgument('num-camps', InputArgument::OPTIONAL, 'Number of camps to generate', 250)
             ->addOption('seed', 's', InputOption::VALUE_OPTIONAL, 'Random seed for reproducible data', 12345)
             ->addOption('activities-per-camp', 'a', InputOption::VALUE_OPTIONAL, 'Number of activities per camp', 20)

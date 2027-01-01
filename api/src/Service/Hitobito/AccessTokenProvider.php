@@ -43,7 +43,7 @@ class AccessTokenProvider {
         return Cookie::create(self::getCookieName($this->cookiePrefix, $provider))
             ->withValue(base64_encode($nonce.$cipherText))
             ->withHttpOnly()
-            ->withSameSite('strict')
+            ->withSameSite(Cookie::SAMESITE_STRICT)
             ->withSecure($this->cookieSecure)
             ->withExpires($expires)
         ;

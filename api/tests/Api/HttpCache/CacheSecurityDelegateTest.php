@@ -9,8 +9,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * @internal
  */
 class CacheSecurityDelegateTest extends ECampApiTestCase {
-    private const HEADER_SECURITY_DELEGATE = 'x-cache-security-delegate';
-    private const HEADER_MODE = 'x-cache-mode';
+    private const string HEADER_SECURITY_DELEGATE = 'x-cache-security-delegate';
+    private const string HEADER_MODE = 'x-cache-mode';
 
     #[DataProvider('delegatingRequests')]
     public function testResponseDelegatesSecurityToCampOfResource(string $urlTemplate, string $fixture, string $campFixture) {
