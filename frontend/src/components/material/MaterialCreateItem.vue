@@ -81,6 +81,11 @@ export default {
       creatingMaterialList: false,
     }
   },
+  watch: {
+    'materialList._meta.self'(materialListUri) {
+      this.materialItem.materialList = materialListUri
+    },
+  },
   created() {
     this.initEntity()
   },
