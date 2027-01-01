@@ -22,7 +22,7 @@ class CacheManagerMock extends CacheManager {
      */
     #[\Override]
     public function invalidateTags(array $tags): static {
-        if (!$tags) {
+        if ([] === $tags) {
             return $this;
         }
 

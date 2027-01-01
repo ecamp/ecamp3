@@ -25,7 +25,7 @@ class ChecklistNodePersistProcessor extends ContentNodePersistProcessor {
 
         $allIds = array_unique(array_merge($data->addChecklistItemIds ?? [], $data->removeChecklistItemIds ?? []));
         $checklistItems = [];
-        if (!empty($allIds)) {
+        if ([] !== $allIds) {
             $fetchedItems = $this->checklistItemRepository->findBy(['id' => $allIds]);
             foreach ($fetchedItems as $item) {
                 $checklistItems[$item->getId()] = $item;

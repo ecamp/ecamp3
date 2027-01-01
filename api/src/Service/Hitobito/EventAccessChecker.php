@@ -74,15 +74,7 @@ class EventAccessChecker {
         if ([] === $participations) {
             throw new NotFoundHttpException("Event \"{$eventId}\" not found");
         }
-
-        $hasAccess = false;
-        foreach ($participations as $participation) {
-            if ($this->isActiveLeaderParticipation($provider, $participation)) {
-                $hasAccess = true;
-
-                break;
-            }
-        }
+        $hasAccess = array_any($participations, fn ($participation) => $this->isActiveLeaderParticipation($provider, $participation));
 
         if (!$hasAccess) {
             throw new AccessDeniedHttpException("No access to event \"{$eventId}\"");
