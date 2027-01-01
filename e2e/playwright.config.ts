@@ -2,6 +2,13 @@ import { defineConfig, devices } from '@playwright/test'
 
 // noinspection JSUnusedGlobalSymbols
 const multipleBrowserTests = ['0-snapshot-tests/**/*', '5-cross-browser-tests/**/*']
+const defaultUseSettings = {
+  viewport: {
+    width: 1920,
+    height: 1080,
+  },
+}
+
 export default defineConfig({
   testDir: './tests',
   timeout: 120000,
@@ -27,22 +34,34 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        ...devices['Desktop Chrome'],
+        ...defaultUseSettings,
+      },
       testMatch: multipleBrowserTests,
     },
     {
       name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
+      use: {
+        ...devices['Desktop Firefox'],
+        ...defaultUseSettings,
+      },
       testMatch: multipleBrowserTests,
     },
     {
       name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+      use: {
+        ...devices['Desktop Safari'],
+        ...defaultUseSettings,
+      },
       testMatch: multipleBrowserTests,
     },
     {
       name: 'behavior-tests',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        ...devices['Desktop Chrome'],
+        ...defaultUseSettings,
+      },
       testMatch: ['9-behavior-tests/**/*'],
       fullyParallel: false,
       workers: 1,
