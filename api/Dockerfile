@@ -2,8 +2,13 @@
 
 # Adapted from https://github.com/api-platform/api-platform/blob/fa1c5808305d7cadbf7b8392e0fddb6e80fb2092/api/Dockerfile
 
+# renovate: datasource=github-releases depName=php/frankenphp
+ARG FRANKENPHP_VERSION=1.14.3
+# renovate: datasource=docker depName=php
+ARG PHP_VERSION=8.5.14
+
 # Versions
-FROM dunglas/frankenphp:1.14-php8.5.14 AS frankenphp_upstream
+FROM dunglas/frankenphp:${FRANKENPHP_VERSION}-php${PHP_VERSION} AS frankenphp_upstream
 
 # the different stages of this Dockerfile are meant to be built into separate images
 # https://docs.docker.com/develop/develop-images/multistage-build/#stop-at-a-specific-build-stage
