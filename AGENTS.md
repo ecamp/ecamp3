@@ -111,6 +111,13 @@ NEVER CHANGE THIS
 Playwright end-to-end tests. The service uses the `e2e` Docker profile, so start it when needed.
 See [README.md](e2e/README.md)
 
+### Test maturity (`@mature`)
+
+`@mature` marks e2e tests proven stable by repeated runs; tagging a new test as mature weakens that signal.
+
+- Never tag a new test `@mature` (`{ tag: '@mature' }` or inside `tag: [...]`).
+- Make non-trivial changes in a new untagged copy. Leave the mature test and its coverage unchanged. Tag the copy `@mature` only after it proves stable.
+
 ## Playwright CLI service
 
 The `playwright-cli` Docker service provides Playwright browser automation.
