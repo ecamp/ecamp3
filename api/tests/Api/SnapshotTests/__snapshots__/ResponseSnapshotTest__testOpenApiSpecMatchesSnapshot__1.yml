@@ -13866,13 +13866,10 @@ components:
           type: integer
         materialItems:
           description: 'The items that are part of this list.'
-          example: '["/material_items/1a2b3c4d"]'
-          items:
-            example: 'https://example.com/'
-            format: iri-reference
-            type: string
+          example: /material_lists/1a2b3c4d/material_items
+          format: iri-reference
           readOnly: true
-          type: array
+          type: string
         name:
           description: 'The human readable name of the material list.'
           example: Lebensmittel
@@ -13914,15 +13911,12 @@ components:
           type: integer
         materialItems:
           description: 'The items that are part of this list.'
-          example: '["/material_items/1a2b3c4d"]'
-          items:
-            example: 'https://example.com/'
-            format: iri-reference
-            type: string
+          example: /material_lists/1a2b3c4d/material_items
+          format: iri-reference
           maxItems: 0
           minItems: 0
           readOnly: true
-          type: array
+          type: string
         name:
           description: 'The human readable name of the material list.'
           example: Lebensmittel
@@ -14010,13 +14004,10 @@ components:
           type: integer
         materialItems:
           description: 'The items that are part of this list.'
-          example: '["/material_items/1a2b3c4d"]'
-          items:
-            example: 'https://example.com/'
-            format: iri-reference
-            type: string
+          example: /material_lists/1a2b3c4d/material_items
+          format: iri-reference
           readOnly: true
-          type: array
+          type: string
         name:
           description: 'The human readable name of the material list.'
           example: Lebensmittel
@@ -14058,15 +14049,12 @@ components:
           type: integer
         materialItems:
           description: 'The items that are part of this list.'
-          example: '["/material_items/1a2b3c4d"]'
-          items:
-            example: 'https://example.com/'
-            format: iri-reference
-            type: string
+          example: /material_lists/1a2b3c4d/material_items
+          format: iri-reference
           maxItems: 0
           minItems: 0
           readOnly: true
-          type: array
+          type: string
         name:
           description: 'The human readable name of the material list.'
           example: Lebensmittel
@@ -14192,6 +14180,7 @@ components:
         materialItems:
           items:
             $ref: '#/components/schemas/MaterialItem-read'
+          readOnly: true
           type: array
         parent:
           description: |-
@@ -14284,6 +14273,7 @@ components:
         materialItems:
           items:
             $ref: '#/components/schemas/MaterialItem-read'
+          readOnly: true
           type: array
         parent:
           description: |-
@@ -14377,6 +14367,7 @@ components:
         materialItems:
           items:
             $ref: '#/components/schemas/MaterialItem-read'
+          readOnly: true
           type: array
         parent:
           description: |-
@@ -14675,6 +14666,7 @@ components:
         materialItems:
           items:
             $ref: '#/components/schemas/MaterialItem.html-read'
+          readOnly: true
           type: array
         parent:
           description: |-
@@ -14767,6 +14759,7 @@ components:
         materialItems:
           items:
             $ref: '#/components/schemas/MaterialItem.html-read'
+          readOnly: true
           type: array
         parent:
           description: |-
@@ -14860,6 +14853,7 @@ components:
         materialItems:
           items:
             $ref: '#/components/schemas/MaterialItem.html-read'
+          readOnly: true
           type: array
         parent:
           description: |-
@@ -27942,6 +27936,54 @@ paths:
       summary: 'Updates the MaterialNode resource.'
       tags:
         - MaterialNode
+  '/content_node/material_nodes/{materialNodeId}/material_items':
+    get:
+      description: 'Retrieves the collection of MaterialItem resources.'
+      operationId: api_content_nodematerial_nodes_materialNodeIdmaterial_items_get_collection
+      parameters:
+        -
+          deprecated: false
+          description: 'MaterialNode identifier'
+          explode: false
+          in: path
+          name: materialNodeId
+          required: true
+          schema:
+            type: string
+          style: simple
+      responses:
+        200:
+          content:
+            application/hal+json:
+              schema:
+                allOf:
+                  - { $ref: '#/components/schemas/HalCollectionBaseSchemaNoPagination' }
+                  - { properties: { _embedded: { additionalProperties: { items: { $ref: '#/components/schemas/MaterialItem.jsonhal-read' }, type: array } } }, type: object }
+                description: 'MaterialItem.jsonhal-read collection.'
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/MaterialItem-read'
+                type: array
+            text/html:
+              schema:
+                items:
+                  $ref: '#/components/schemas/MaterialItem.html-read'
+                type: array
+          description: 'MaterialItem collection'
+        403:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Forbidden
+          links: []
+      summary: 'Retrieves the collection of MaterialItem resources.'
+      tags:
+        - MaterialItem
   /content_node/multi_selects:
     get:
       description: 'Retrieves the collection of MultiSelect resources.'
@@ -31367,6 +31409,54 @@ paths:
       summary: 'Updates the MaterialList resource.'
       tags:
         - MaterialList
+  '/material_lists/{materialListId}/material_items':
+    get:
+      description: 'Retrieves the collection of MaterialItem resources.'
+      operationId: api_material_lists_materialListIdmaterial_items_get_collection
+      parameters:
+        -
+          deprecated: false
+          description: 'MaterialList identifier'
+          explode: false
+          in: path
+          name: materialListId
+          required: true
+          schema:
+            type: string
+          style: simple
+      responses:
+        200:
+          content:
+            application/hal+json:
+              schema:
+                allOf:
+                  - { $ref: '#/components/schemas/HalCollectionBaseSchemaNoPagination' }
+                  - { properties: { _embedded: { additionalProperties: { items: { $ref: '#/components/schemas/MaterialItem.jsonhal-read' }, type: array } } }, type: object }
+                description: 'MaterialItem.jsonhal-read collection.'
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/MaterialItem-read'
+                type: array
+            text/html:
+              schema:
+                items:
+                  $ref: '#/components/schemas/MaterialItem.html-read'
+                type: array
+          description: 'MaterialItem collection'
+        403:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Forbidden
+          links: []
+      summary: 'Retrieves the collection of MaterialItem resources.'
+      tags:
+        - MaterialItem
   /periods:
     get:
       description: 'Retrieves the collection of Period resources.'

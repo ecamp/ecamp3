@@ -8,6 +8,7 @@ use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
@@ -54,6 +55,36 @@ use Symfony\Component\Validator\Constraints as Assert;
                 'scoping_filters' => ['camp', 'period', 'materialList', 'materialNode'],
             ]
         ),
+        new GetCollection(
+            uriTemplate: self::MATERIALLIST_SUBRESOURCE_URI_TEMPLATE,
+            uriVariables: [
+                'materialListId' => new Link(
+                    toProperty: 'materialList',
+                    fromClass: MaterialList::class,
+                    security: 'is_granted("CAMP_COLLABORATOR", materialList) or
+                               is_granted("CAMP_IS_PUBLIC", materialList)'
+                ),
+            ],
+            extraProperties: [
+                'filter_by_current_user' => false,
+                'http_cache' => ['mode' => 'shared', 'security_delegate' => 'materialList.getCamp()'],
+            ]
+        ),
+        new GetCollection(
+            uriTemplate: self::MATERIALNODE_SUBRESOURCE_URI_TEMPLATE,
+            uriVariables: [
+                'materialNodeId' => new Link(
+                    toProperty: 'materialNode',
+                    fromClass: MaterialNode::class,
+                    security: 'is_granted("CAMP_COLLABORATOR", materialNode) or
+                               is_granted("CAMP_IS_PUBLIC", materialNode)'
+                ),
+            ],
+            extraProperties: [
+                'filter_by_current_user' => false,
+                'http_cache' => ['mode' => 'shared', 'security_delegate' => 'materialNode.getCamp()'],
+            ]
+        ),
         new Post(
             denormalizationContext: ['groups' => ['write', 'create']],
             securityPostDenormalize: 'is_granted("CAMP_MEMBER", object) or is_granted("CAMP_MANAGER", object) or (object.period === null and object.materialNode === null)',
@@ -65,6 +96,9 @@ use Symfony\Component\Validator\Constraints as Assert;
 )]
 #[ORM\Entity(repositoryClass: MaterialItemRepository::class)]
 class MaterialItem extends BaseEntity implements BelongsToCampInterface, CopyFromPrototypeInterface {
+    public const MATERIALLIST_SUBRESOURCE_URI_TEMPLATE = '/material_lists/{materialListId}/material_items{._format}';
+    public const MATERIALNODE_SUBRESOURCE_URI_TEMPLATE = '/content_node/material_nodes/{materialNodeId}/material_items{._format}';
+
     /**
      * The Camp to which this item belongs.
      *

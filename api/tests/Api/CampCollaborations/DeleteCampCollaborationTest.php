@@ -93,6 +93,8 @@ class DeleteCampCollaborationTest extends ECampApiTestCase {
             $camp->getId().'#campCollaborations',
             $user->getId().'#collaborations',
             $authoredComment->getId(),
+            '/comments',
+            '/activities/'.$authoredComment->activity->getId().'/comments',
         ], $cacheManager->getInvalidatedTags());
     }
 

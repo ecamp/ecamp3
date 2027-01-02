@@ -46,6 +46,7 @@ final readonly class PurgeHttpCacheListener {
         private CacheManager $cacheManager,
         private EntityManagerInterface $em,
         private RelationTagResolver $relationTagResolver,
+        private DatabaseCascadeResolver $databaseCascadeResolver,
     ) {}
 
     /**
@@ -87,11 +88,23 @@ final readonly class PurgeHttpCacheListener {
             $this->gatherResourceTags($entity, $originalEntity);
         }
 
-        foreach ($uow->getScheduledEntityDeletions() as $entity) {
+        $deletions = $uow->getScheduledEntityDeletions();
+        foreach ($deletions as $entity) {
             $originalEntity = $this->getOriginalEntity($entity);
             $this->addTagForItem($originalEntity);
             $this->gatherResourceTags($originalEntity);
             $this->gatherRelationTags($originalEntity);
+        }
+
+        $affectedByDatabase = $this->databaseCascadeResolver->findAffectedEntities($deletions);
+        foreach ($affectedByDatabase['deleted'] as $entity) {
+            $this->addTagForItem($entity);
+            $this->gatherResourceTags($entity);
+            $this->gatherRelationTags($entity);
+        }
+        foreach ($affectedByDatabase['unlinked'] as $entity) {
+            $this->addTagForItem($entity);
+            $this->gatherResourceTags($entity);
         }
 
         // trigger cache purges for changes on many-to-many relations
