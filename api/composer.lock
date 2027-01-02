@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "caa68e4c5a5de5ebb82173a284c38d22",
+    "content-hash": "b50b42d87057a378f25f75c918ac5f4e",
     "packages": [
         {
             "name": "api-platform/doctrine-common",
@@ -3276,16 +3276,16 @@
         },
         {
             "name": "google/recaptcha",
-            "version": "2.3.0",
+            "version": "2.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/google/recaptcha.git",
-                "reference": "65288f22274185436608ddea9d7aa8282e6eff45"
+                "reference": "458a61e8a3aa4ffd05cedf2f933b8a2f39503870"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/google/recaptcha/zipball/65288f22274185436608ddea9d7aa8282e6eff45",
-                "reference": "65288f22274185436608ddea9d7aa8282e6eff45",
+                "url": "https://api.github.com/repos/google/recaptcha/zipball/458a61e8a3aa4ffd05cedf2f933b8a2f39503870",
+                "reference": "458a61e8a3aa4ffd05cedf2f933b8a2f39503870",
                 "shasum": ""
             },
             "require": {
@@ -3305,7 +3305,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "2.3.x-dev"
+                    "dev-main": "2.4.x-dev"
                 }
             },
             "autoload": {
@@ -3317,7 +3317,7 @@
             "license": [
                 "BSD-3-Clause"
             ],
-            "description": "Client library for reCAPTCHA, a free service that protects websites from spam and abuse.",
+            "description": "Client library for the Google reCAPTCHA siteverify API.",
             "homepage": "https://www.google.com/recaptcha/",
             "keywords": [
                 "Abuse",
@@ -3326,12 +3326,12 @@
                 "spam"
             ],
             "support": {
-                "forum": "https://groups.google.com/forum/#!forum/recaptcha",
+                "docs": "https://developers.google.com/recaptcha/",
                 "issues": "https://github.com/google/recaptcha/issues",
                 "source": "https://github.com/google/recaptcha"
             },
-            "time": "2026-12-16T13:42:04+00:00",
-            "published-time": "2026-12-16T13:46:05+00:00"
+            "time": "2026-12-23T22:06:21+00:00",
+            "published-time": "2026-12-23T22:09:39+00:00"
         },
         {
             "name": "guzzlehttp/guzzle",
