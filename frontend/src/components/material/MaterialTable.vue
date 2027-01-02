@@ -106,6 +106,7 @@
         :uri="item.uri"
         path="materialList"
         :items="materialLists"
+        @saved="reloadFilteredItems"
       />
       <span v-if="item.readonly">{{ item.listName }}</span>
     </template>
@@ -138,6 +139,7 @@
           v-else
           :material-item-uri="item.uri"
           :delete-success-handler="() => reloadMaterialList(item)"
+          @success="reloadFilteredItems"
         >
           <template #activator="{ props }">
             <ButtonEdit v-bind="props" variant="tonal" small text />
@@ -446,6 +448,11 @@ export default {
   methods: {
     reloadMaterialList(item) {
       return item.materialList?.().$reload()
+    },
+    reloadFilteredItems() {
+      if (this.materialList) {
+        return this.api.reload(this.materialItemCollection)
+      }
     },
     onResize({ width }) {
       this.clientWidth = width

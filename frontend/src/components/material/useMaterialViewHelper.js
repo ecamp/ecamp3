@@ -1,4 +1,4 @@
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import * as XLSX from 'xlsx'
 import { slugify } from '@/plugins/slugify.js'
 import { componentI18n } from '@/plugins/i18n/index.js'
@@ -155,6 +155,11 @@ export function useMaterialViewHelper(camp, materialList = null) {
   }
   const openPeriods = loadPeriods(camp)
 
+  const reloadMaterialItems = () =>
+    Promise.all(collection.value.map(({ materialItems }) => materialItems.$reload()))
+
+  watch(materialListUri, reloadMaterialItems)
+
   onMounted(async () => {
     await Promise.all([
       apiStore
@@ -164,7 +169,7 @@ export function useMaterialViewHelper(camp, materialList = null) {
           camp: camp._meta.self,
         })
         .$loadItems(),
-      ...collection.value.map(({ materialItems }) => materialItems.$reload()),
+      reloadMaterialItems(),
       camp.categories().$loadItems(),
     ])
   })
