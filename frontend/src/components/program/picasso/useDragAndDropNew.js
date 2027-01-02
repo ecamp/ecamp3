@@ -1,13 +1,18 @@
-import { toTime, roundTimeToNearestQuarterHour } from '@/helpers/vCalendarDragAndDrop.js'
+import {
+  toTime,
+  roundTimeToNearestQuarterHour,
+  ONE_HOUR_IN_MILLISECONDS,
+} from '@/helpers/vCalendarDragAndDrop.js'
 
 /**
  *
  * @param enabled {Ref<boolean>} drag & drop is disabled if enabled=false
  * @param updatePlaceholder {(startTime:number, endTime:number) => void}
  * @param createEntry {(startTime:number, endTime:number) => void}
+ * @param maxTimestamp {Ref<number>}  maximum allowed end timestamp (calendar end)
  * @returns
  */
-export function useDragAndDropNew(enabled, updatePlaceholder, createEntry) {
+export function useDragAndDropNew(enabled, updatePlaceholder, createEntry, maxTimestamp) {
   /**
    * internal data (not exposed)
    */
@@ -90,6 +95,15 @@ export function useDragAndDropNew(enabled, updatePlaceholder, createEntry) {
       const mouseTime = toTime(tms)
       mouseStartTimestamp = roundTimeToNearestQuarterHour(mouseTime)
       startDragOperation(mouseStartTimestamp)
+
+      // after a long press, start with a visible default duration
+      if (nativeEvent.pointerType !== 'mouse') {
+        newEntry.endTimestamp = Math.min(
+          mouseStartTimestamp + ONE_HOUR_IN_MILLISECONDS,
+          maxTimestamp.value
+        )
+        updatePlaceholder(newEntry.startTimestamp, newEntry.endTimestamp)
+      }
     }
   }
 
@@ -137,5 +151,6 @@ export function useDragAndDropNew(enabled, updatePlaceholder, createEntry) {
       timeMouseUp,
     },
     nativeMouseLeave,
+    cancel: clear,
   }
 }

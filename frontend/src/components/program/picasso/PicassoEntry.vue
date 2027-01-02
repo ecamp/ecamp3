@@ -20,6 +20,8 @@
       variant="text"
       class="e-picasso-entry__copy-url rounded-sm pr-0"
       @click.prevent="copyUrlToClipboard"
+      @pointerdown.stop=""
+      @pointerup.stop=""
       @mousedown.stop=""
       @mouseup.stop=""
     >
@@ -46,6 +48,8 @@
           variant="text"
           class="e-picasso-entry__quickedit rounded-sm pr-0"
           @click.prevent="props.onClick"
+          @pointerdown.stop=""
+          @pointerup.stop=""
           @mousedown.stop=""
           @mouseup.stop=""
         >
@@ -97,7 +101,8 @@
     <div
       v-if="!scheduleEntry.tmpEvent"
       class="e-picasso-entry__drag-bottom"
-      @mousedown.stop="$emit('startResize')"
+      @pointerdown.stop="$emit('startResize', $event)"
+      @mousedown.stop=""
     />
 
     <!-- Duration Display -->

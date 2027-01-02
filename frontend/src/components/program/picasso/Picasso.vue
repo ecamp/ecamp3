@@ -29,11 +29,12 @@ Listing all given activity schedule entries in a calendar view.
       :weekday-format="() => null"
       color="primary"
       :event-ripple="false"
-      @mousedown:event="vCalendarListeners.entryMouseDown"
-      @mousedown:time="vCalendarListeners.timeMouseDown"
-      @mouseleave="onMouseleave"
-      @mousemove:time="vCalendarListeners.timeMouseMove"
-      @mouseup:time="vCalendarListeners.timeMouseUp"
+      @pointerdown:event="vCalendarListeners.entryMouseDown"
+      @pointerdown:time="vCalendarListeners.timeMouseDown"
+      @pointerleave="onMouseleave"
+      @pointermove:time="vCalendarListeners.timeMouseMove"
+      @pointerup:time="vCalendarListeners.timeMouseUp"
+      @touchmove="allowToPreventScrollingOnIos"
       @mousedown.prevent="preventMiddleButtonFromStartingScrollBehaviour"
     >
       <!-- day header -->
@@ -65,7 +66,7 @@ Listing all given activity schedule entries in a calendar view.
           :schedule-entry="event"
           :editable="editable"
           :show-physical-activity-duration="showPhysicalActivityDuration"
-          @start-resize="startResize(event)"
+          @start-resize="startResize($event, event)"
           @finish-edit="reloadScheduleEntries"
         />
       </template>
@@ -83,6 +84,7 @@ import { useDragAndDropMove } from './useDragAndDropMove.js'
 import { useDragAndDropResize } from './useDragAndDropResize.js'
 import { useDragAndDropNew } from './useDragAndDropNew.js'
 import { useDragAndDropReminder } from './useDragAndDropReminder.js'
+import { useLongPress } from './useLongPress.js'
 import { apiStore as api } from '@/plugins/store'
 import mergeListeners from '@/helpers/mergeListeners.js'
 import { timestampToUtcString, utcStringToTimestamp } from './dateHelperVCalendar.js'
@@ -231,26 +233,45 @@ export default {
     const dragAndDropNew = useDragAndDropNew(
       dragAndDropNewEnabled,
       updatePlaceholder,
-      createEntry
+      createEntry,
+      calendarEndTimestamp
     )
     const dragAndDropReminder = useDragAndDropReminder(editable, showReminder)
 
     // merge mouseleave handlers
     // this is needed, because .native modifiers doesn't work with v-on property
     // https://github.com/vuejs/vue/issues/5578#issuecomment-516932359
-    const onMouseleave = () => {
+    const onMouseleave = (nativeEvent) => {
+      // touch and pen are handled by useLongPress
+      if (nativeEvent.pointerType !== 'mouse') {
+        return
+      }
       dragAndDropMove.nativeMouseLeave()
       dragAndDropResize.nativeMouseLeave()
       dragAndDropNew.nativeMouseLeave()
     }
 
     // merge v-calendar listeners
-    const vCalendarListeners = mergeListeners([
+    const dragAndDropListeners = mergeListeners([
       dragAndDropMove.vCalendarListeners,
       dragAndDropResize.vCalendarListeners,
       dragAndDropNew.vCalendarListeners,
       dragAndDropReminder.vCalendarListeners,
     ])
+
+    const { vCalendarListeners, startResize } = useLongPress(
+      editable,
+      dragAndDropNewEnabled,
+      {
+        listeners: dragAndDropListeners,
+        startResize: dragAndDropResize.startResize,
+        cancel: () => {
+          dragAndDropMove.cancel()
+          dragAndDropResize.cancel()
+          dragAndDropNew.cancel()
+        },
+      }
+    )
 
     // make events a reactive array + load event array from schedule entries
     const events = ref([])
@@ -290,19 +311,23 @@ export default {
 
     function preventMiddleButtonFromStartingScrollBehaviour() {}
 
+    // iOS ignores preventDefault on touchmove, unless a listener existed before the touch started
+    function allowToPreventScrollingOnIos() {}
+
     function getEventColor(event) {
       return event.color
     }
 
     return {
       vCalendarListeners,
-      startResize: dragAndDropResize.startResize,
+      startResize,
       onMouseleave,
       isSaving,
       reloadScheduleEntries,
       loadCalenderEventsFromScheduleEntries,
       events,
       preventMiddleButtonFromStartingScrollBehaviour,
+      allowToPreventScrollingOnIos,
       getEventColor,
     }
   },
