@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { toWorkbook } from '@/components/material/useMaterialViewHelper.js'
+import { getSheets, toWorkbook } from '@/components/material/useMaterialViewHelper.js'
 
 describe('toWorkBook', () => {
   it('replaces invalid characters', () => {
@@ -38,6 +38,47 @@ describe('toWorkBook', () => {
     expect(Object.entries(workbook.Sheets)).toHaveLength(sheets.length)
   })
 })
+
+describe('getSheets', () => {
+  it('keeps the order of the material items, regardless of how long loading their activities takes', async () => {
+    const collection = [
+      {
+        period: { description: 'Hauptlager' },
+        materialItems: {
+          items: [
+            createMaterialItem('Apfel', 20),
+            createMaterialItem('Blachen'),
+            createMaterialItem('Mehl', 5),
+          ],
+        },
+      },
+    ]
+
+    const [{ data }] = await getSheets(createCamp(), collection, 'Küche')
+
+    const articles = data.slice(2).map(([, , article]) => article)
+    expect(articles).toEqual(['Apfel', 'Blachen', 'Mehl'])
+  })
+})
+
+function createCamp() {
+  const activity = {
+    title: 'Kochen',
+    category: () => ({ short: 'LA' }),
+    rootContentNode: () => ({ _meta: { self: '/root' } }),
+    scheduleEntries: () => ({ items: [] }),
+  }
+  return { activities: () => ({ items: [activity] }) }
+}
+
+function createMaterialItem(article, activityDelay = null) {
+  const $href = () =>
+    new Promise((resolve) => setTimeout(() => resolve('/root'), activityDelay))
+  return {
+    article,
+    materialNode: activityDelay === null ? null : () => ({ $href }),
+  }
+}
 
 const data = [['row1']]
 

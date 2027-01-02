@@ -25,10 +25,10 @@ async function getActivity(camp, materialItem) {
     .items.find((activity) => activity.rootContentNode()._meta.self === root)
 }
 
-async function getSheets(camp, collection, materialList) {
+export async function getSheets(camp, collection, materialList) {
   return await Promise.all(
     collection.map(async ({ period, materialItems }) => {
-      const data = [
+      const headerRows = [
         [
           `${
             materialList ??
@@ -43,7 +43,7 @@ async function getSheets(camp, collection, materialList) {
           componentI18n.t('entity.materialItem.fields.reference'),
         ],
       ]
-      await Promise.all(
+      const itemRows = await Promise.all(
         materialItems.items.map(async (materialItem) => {
           const activity = await getActivity(camp, materialItem)
           const scheduleEntries = activity
@@ -52,7 +52,7 @@ async function getSheets(camp, collection, materialList) {
               shortScheduleEntryDescription(item, componentI18n.t.bind(componentI18n))
             )
             .join(', ')
-          data.push([
+          return [
             materialItem.quantity,
             materialItem.unit,
             materialItem.article,
@@ -60,10 +60,10 @@ async function getSheets(camp, collection, materialList) {
             activity?.title
               ? `${activity.category().short} ${activity?.title}: ${scheduleEntries}`
               : period.description,
-          ])
+          ]
         })
       )
-      return { sheetName: period.description, data }
+      return { sheetName: period.description, data: [...headerRows, ...itemRows] }
     })
   )
 }

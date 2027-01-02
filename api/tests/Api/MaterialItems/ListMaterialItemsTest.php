@@ -159,6 +159,54 @@ class ListMaterialItemsTest extends ECampApiTestCase {
         ], $response->toArray()['_links']['items']);
     }
 
+    public function testListMaterialItemsIsSortedByArticleThenCreateTime() {
+        $period = static::getFixture('period1');
+        $client = static::createClientWithCredentials();
+        $client->disableReboot();
+        foreach (['Zelt', 'Blachen', 'Apfel'] as $article) {
+            $client->request('POST', '/material_items', ['json' => [
+                'article' => $article,
+                'period' => $this->getIriFor('period1'),
+                'materialList' => $this->getIriFor('materialList1'),
+            ]]);
+            $this->assertResponseStatusCodeSame(201);
+        }
+        $this->getEntityManager()->getConnection()->executeStatement(
+            "UPDATE material_item SET createtime = '2020-01-01 00:00:00' WHERE id = :id",
+            ['id' => static::getFixture('materialItem1period1')->getId()]
+        );
+
+        $response = $client->request('GET', '/material_items?period=%2Fperiods%2F'.$period->getId());
+
+        $items = $response->toArray()['_embedded']['items'];
+        $this->assertEquals(
+            ['Apfel', 'Blachen', 'Blachen', 'Mehl', 'Zelt'],
+            array_column($items, 'article')
+        );
+        $this->assertEquals(static::getFixture('materialItem1period1')->getId(), $items[1]['id']);
+    }
+
+    public function testListMaterialItemsSortsUmlautsAndLowercaseAlphabetically() {
+        $period = static::getFixture('period1');
+        $client = static::createClientWithCredentials();
+        $client->disableReboot();
+        foreach (['Zelt', 'Äpfel', 'apfelmus', 'Öl'] as $article) {
+            $client->request('POST', '/material_items', ['json' => [
+                'article' => $article,
+                'period' => $this->getIriFor('period1'),
+                'materialList' => $this->getIriFor('materialList1'),
+            ]]);
+            $this->assertResponseStatusCodeSame(201);
+        }
+
+        $response = $client->request('GET', '/material_items?period=%2Fperiods%2F'.$period->getId());
+
+        $this->assertEquals(
+            ['Äpfel', 'apfelmus', 'Blachen', 'Mehl', 'Öl', 'Zelt'],
+            array_column($response->toArray()['_embedded']['items'], 'article')
+        );
+    }
+
     public function testListMaterialItemsFilteredByPeriodIsDeniedForUnrelatedUser() {
         $period = static::getFixture('period1');
         static::createClientWithCredentials(['email' => static::$fixtures['user4unrelated']->getEmail()])
