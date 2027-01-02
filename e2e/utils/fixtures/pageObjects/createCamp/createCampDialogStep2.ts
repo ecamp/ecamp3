@@ -59,6 +59,13 @@ export class CreateCampDialogStep2 {
   }
 
   @boxedStep
+  async expectPrototypeOptionCount(prototype: string, count: number) {
+    await this._prototypeSelect.open()
+    await expect(this._prototypeSelect.option(prototype)).toHaveCount(count)
+    return this
+  }
+
+  @boxedStep
   async selectOtherCampPrototype() {
     return this.selectPrototype(OTHER_PROTOTYPE_OPTION)
   }
@@ -87,6 +94,35 @@ export class CreateCampDialogStep2 {
   @boxedStep
   async fillManualPrototypeUrl(url: string) {
     await this._manualPrototypeUrlField.fill(url)
+    return this
+  }
+
+  @boxedStep
+  async typeManualPrototypeUrl(url: string) {
+    await this._manualPrototypeUrlField.pressSequentially(url)
+    return this
+  }
+
+  @boxedStep
+  async expectManualPrototypeUrl(url: string) {
+    await expect(this._manualPrototypeUrlField).toHaveValue(url)
+    return this
+  }
+
+  @boxedStep
+  async fillUnknownManualPrototypeUrl(campId: string) {
+    const waitForFailedCampResponse = this._page.waitForResponse(
+      (response) =>
+        new URL(response.url()).pathname === `/api/camps/${campId}` && !response.ok()
+    )
+    await this.fillManualPrototypeUrl(`http://localhost:3000/camps/${campId}`)
+    await waitForFailedCampResponse
+    return this
+  }
+
+  @boxedStep
+  async expectCreateCampBlocked() {
+    await expect(this._createCampButton).toBeHidden()
     return this
   }
 

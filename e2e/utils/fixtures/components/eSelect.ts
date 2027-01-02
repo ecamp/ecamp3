@@ -19,13 +19,17 @@ export class ESelect {
 
   @boxedStep
   async select(value: string) {
-    const option = this._page
-      .getByRole('option')
-      .filter({ has: this._page.getByText(value, { exact: true }) })
+    const option = this.option(value)
     await expect(option).toBeVisible()
     await option.click()
     await expect(this._selectActivator).toHaveAttribute('aria-expanded', 'false')
     return this
+  }
+
+  option(value: string): Locator {
+    return this._page
+      .getByRole('option')
+      .filter({ has: this._page.getByText(value, { exact: true }) })
   }
 
   get locator(): Locator {
